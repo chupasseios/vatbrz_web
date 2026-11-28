@@ -1,32 +1,19 @@
+const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/vatbrz_web";
+const basePath = rawBasePath === "/" ? "" : rawBasePath.replace(/\/+$/, "");
+
+/** @type {import("next").NextConfig} */
 const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  ...(basePath ? { basePath } : {}),
+  images: {
+    unoptimized: true,
+  },
+  experimental: {
+    globalNotFound: true,
+  },
   turbopack: {
     root: process.cwd(),
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "vatsim-my.nyc3.digitaloceanspaces.com",
-        port: "",
-        pathname: "/**",
-      },
-    ],
-  },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-    ];
   },
 };
 

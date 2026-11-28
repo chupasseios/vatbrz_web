@@ -26,11 +26,12 @@ npm run dev -- --port 3001
 | Arquivo | Responsabilidade |
 | --- | --- |
 | [package.json](../package.json) | Dependências e scripts |
-| [next.config.mjs](../next.config.mjs) | Imagens remotas, cabeçalhos HTTP e raiz Turbopack |
+| [next.config.mjs](../next.config.mjs) | Exportação estática (`output: "export"`), `basePath` e imagens sem otimizador |
 | [tsconfig.json](../tsconfig.json) | TypeScript estrito; alias `@/*` → `src/*` |
 | [eslint.config.mjs](../eslint.config.mjs) | Regras Next.js/TypeScript |
-| [src/proxy.ts](../src/proxy.ts) | Idioma e redirecionamento |
-| [layout.tsx](../src/app/%5Blang%5D/layout.tsx) | Fontes, metadados, tema, cabeçalho e rodapé |
+| [src/lib/base-path.ts](../src/lib/base-path.ts) | `BASE_PATH`, `SITE_ORIGIN` e `assetPath()` |
+| [(root)/page.tsx](../src/app/%28root%29/page.tsx) | Redirecionamento inicial de idioma na raiz `/` |
+| [layout.tsx](../src/app/%5Blang%5D/layout.tsx) | Fontes, `generateStaticParams`, metadados localizados, tema, cabeçalho e rodapé |
 
 Não há variáveis próprias lidas por `process.env` em `src` ou na configuração Next atual. Não é necessário criar um `.env` vazio. Destinos externos ficam nos arquivos descritos em [APIs](API.md) e [Conteúdo](CONTENT.md).
 

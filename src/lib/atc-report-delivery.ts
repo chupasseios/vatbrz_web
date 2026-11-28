@@ -24,16 +24,21 @@ export function toGoogleForm(data: AtcReport) {
   });
 }
 
-export function isReportConfirmed(html: string) {
-  // Google's form configuration also contains the success message. Only accept
-  // visible confirmation text, never scripts or a form returned with errors.
-  const visible = html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
-  return (
-    !/<form\b/i.test(visible) &&
-    /Seu feedback foi registrado|Your feedback has been recorded/i.test(
-      visible.replace(/<[^>]*>/g, " "),
-    )
-  );
+/**
+ * Submits once directly to Google Forms in `no-cors` mode (required for static
+ * hosting without a proxy server). Google Forms does not send CORS headers, so
+ * the browser receives an opaque response and cannot inspect the HTML body.
+ */
+export async function submitAtcReport(
+  data: AtcReport,
+  fetchImpl: typeof fetch = fetch,
+): Promise<{ sentAt: string }> {
+  await fetchImpl(ATC_REPORT_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    cache: "no-store",
+    body: toGoogleForm(data),
+    signal: AbortSignal.timeout(15000),
+  });
+  return { sentAt: new Date().toISOString() };
 }

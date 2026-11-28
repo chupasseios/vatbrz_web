@@ -1,25 +1,33 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
 import { getResources, t } from "@/lib/portal";
-export default function ResourceDirectory({
-  lang,
-  initialQuery = "",
-  initialCategory = "all",
-}: {
-  lang: string;
-  initialQuery?: string;
-  initialCategory?: string;
-}) {
-  const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState(
-    ["all", "pilot", "atc", "community", "favorites"].includes(initialCategory)
-      ? initialCategory
-      : "all",
-  );
+
+const validCategories = ["all", "pilot", "atc", "community", "favorites"];
+
+export default function ResourceDirectory({ lang }: { lang: string }) {
+  const searchParams = useSearchParams();
+  const paramQuery = searchParams.get("q") || "";
+  const rawCategory = searchParams.get("category") || "all";
+  const paramCategory = validCategories.includes(rawCategory)
+    ? rawCategory
+    : "all";
+
+  const [query, setQuery] = useState(paramQuery);
+  const [category, setCategory] = useState(paramCategory);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setQuery(paramQuery);
+      setCategory(paramCategory);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [paramQuery, paramCategory]);
+
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try {
@@ -35,6 +43,7 @@ export default function ResourceDirectory({
     });
     return () => cancelAnimationFrame(frame);
   }, []);
+
   const toggle = (id: string) => {
     const next = favorites.includes(id)
       ? favorites.filter((item) => item !== id)
@@ -44,11 +53,13 @@ export default function ResourceDirectory({
       localStorage.setItem("vatbrz-favorites", JSON.stringify(next));
     } catch {}
   };
+
   const normalize = (value: string) =>
     value
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
+
   const resources = getResources(lang).filter(
     (resource) =>
       (category === "all" ||
@@ -58,6 +69,7 @@ export default function ResourceDirectory({
         resource.title + resource.description + resource.provider,
       ).includes(normalize(query)),
   );
+
   const categories = [
     ["all", t(lang, "Todos", "All")],
     ["pilot", t(lang, "Pilotos", "Pilots")],
@@ -65,6 +77,7 @@ export default function ResourceDirectory({
     ["community", t(lang, "Comunidade", "Community")],
     ["favorites", t(lang, "Meus favoritos", "My favorites")],
   ];
+
   return (
     <div className="resource-directory">
       <div className="directory-toolbar">
@@ -108,7 +121,14 @@ export default function ResourceDirectory({
         ))}
       </div>
       <p className="result-count" role="status">
-        {resources.length} {t(lang, "recursos encontrados", "resources found")}
+        {resources.length}{" "}
+        {t(
+          lang,
+          resources.length === 1
+            ? "recurso encontrado"
+            : "recursos encontrados",
+          resources.length === 1 ? "resource found" : "resources found",
+        )}
       </p>
       <div className="resource-grid">
         {resources.map((resource) => (
@@ -181,6 +201,7 @@ export default function ResourceDirectory({
             )}
           </p>
           <button
+            type="button"
             className="button button-secondary"
             onClick={() => {
               setQuery("");

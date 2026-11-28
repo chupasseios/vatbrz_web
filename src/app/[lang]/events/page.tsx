@@ -1,22 +1,23 @@
-import { getBrazilianEventsResult } from "@/services/vatsim";
+import type { Metadata } from "next";
 import EventsClient from "./EventsClient";
 import { PageHeading, HelpBanner } from "@/components/PortalUI";
 import { t } from "@/lib/portal";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
-}) {
+}): Promise<Metadata> {
   const { lang } = await params;
   return { title: t(lang, "Agenda de eventos", "Events calendar") };
 }
+
 export default async function EventsPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const result = await getBrazilianEventsResult();
   return (
     <main id="main-content">
       <PageHeading
@@ -35,12 +36,7 @@ export default async function EventsPage({
         icon="calendar"
       />
       <div className="container page-body">
-        <EventsClient
-          initialEvents={result.events}
-          unavailable={result.unavailable}
-          lang={lang}
-          referenceTime={result.referenceTime}
-        />
+        <EventsClient lang={lang} />
         <HelpBanner lang={lang} />
       </div>
     </main>

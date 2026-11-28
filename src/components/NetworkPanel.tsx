@@ -2,35 +2,30 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import { ActionLink } from "./PortalUI";
+import { assetPath } from "@/lib/base-path";
 import { links, t } from "@/lib/portal";
-interface Stats {
-  pilotCount: number;
-  atcCount: number;
-  updatedAt: string;
-  controllers: { callsign: string; frequency: string; name: string }[];
-}
+import {
+  fetchBrazilLiveStats,
+  formatUtcTime,
+  type LiveStats,
+} from "@/lib/vatsim-live";
+
 export default function NetworkPanel({ lang }: { lang: string }) {
-  const [data, setData] = useState<Stats | null>(null);
+  const [data, setData] = useState<LiveStats | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
   const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     const abort = new AbortController();
     const get = async () => {
       try {
-        const response = await fetch("/api/live-stats", {
-          signal: abort.signal,
-        });
-        if (!response.ok) throw new Error("Network data unavailable");
-        const next: Stats = await response.json();
-        if (
-          typeof next.pilotCount !== "number" ||
-          !Array.isArray(next.controllers)
-        )
-          throw new Error("Invalid data");
-        setData(next);
-        setStatus("ready");
+        const next = await fetchBrazilLiveStats(abort.signal);
+        if (!abort.signal.aborted) {
+          setData(next);
+          setStatus("ready");
+        }
       } catch {
         if (!abort.signal.aborted) setStatus("error");
       }
@@ -42,6 +37,10 @@ export default function NetworkPanel({ lang }: { lang: string }) {
       abort.abort();
     };
   }, [attempt]);
+
+  const mapMask = `url("${assetPath("/assets/brazil-map.svg")}") center/contain no-repeat`;
+  const updatedTime = formatUtcTime(data?.updatedAt);
+
   return (
     <section className="network-panel" aria-labelledby="network-title">
       <div className="network-map" aria-hidden="true">
@@ -51,7 +50,10 @@ export default function NetworkPanel({ lang }: { lang: string }) {
           05° N<br />
           34° W
         </span>
-        <div className="brazil-map" />
+        <div
+          className="brazil-map"
+          style={{ mask: mapMask, WebkitMask: mapMask }}
+        />
         <div className="map-label">
           BRASIL<span>VATSIM AIRSPACE</span>
         </div>
@@ -111,20 +113,22 @@ export default function NetworkPanel({ lang }: { lang: string }) {
               <>
                 {t(lang, "Dados indisponíveis.", "Data unavailable.")}{" "}
                 <button
+                  type="button"
                   className="text-button"
                   onClick={() => {
                     setStatus("loading");
-                    setAttempt(attempt + 1);
+                    setAttempt((current) => current + 1);
                   }}
                 >
                   {t(lang, "Tentar novamente", "Try again")}
                 </button>
               </>
             ) : (
-              t(lang, "Atualização a cada 60 s · ", "Refreshes every 60 s · ") +
-              (data?.updatedAt
-                ? new Date(data.updatedAt).toISOString().slice(11, 16) + " UTC"
-                : "")
+              t(
+                lang,
+                "Atualização a cada 60 s",
+                "Refreshes every 60 s",
+              ) + (updatedTime ? ` · ${updatedTime}` : "")
             )}
           </span>
         </div>

@@ -60,6 +60,10 @@ const roles: Record<string, string> = {
   Examinador: "Examiner",
   Mentor: "Mentor",
 };
+const subDepartmentLabels: Record<string, [string, string]> = {
+  "instrucao-atc": ["Formação de controladores", "Controller training"],
+  "instrucao-voo": ["Formação de pilotos", "Pilot training"],
+};
 export default function StaffClient({
   staffData,
   lang,
@@ -76,10 +80,18 @@ export default function StaffClient({
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
+  const displayName = (m: StaffMember) =>
+    !demo && !m.vacant
+      ? m.name
+      : t(
+          lang,
+          m.vacant ? "Posição a preencher" : "Responsável a confirmar",
+          m.vacant ? "Position to be filled" : "Lead to be confirmed",
+        );
   const memberMatches = (m: StaffMember) =>
-    normalize(m.name + " " + m.role + " " + (roles[m.role] || "")).includes(
-      normalize(query),
-    );
+    normalize(
+      `${displayName(m)} ${m.name} ${m.role} ${roles[m.role] || ""}`,
+    ).includes(normalize(query));
   const count = (d: StaffDepartment) =>
     d.members.length +
     (d.subDepartments?.reduce((n, s) => n + s.members.length, 0) || 0);
@@ -115,15 +127,7 @@ export default function StaffClient({
         <span className="eyebrow">
           {lang === "en" ? roles[m.role] || m.role : m.role}
         </span>
-        <h3>
-          {!demo && !m.vacant
-            ? m.name
-            : t(
-                lang,
-                m.vacant ? "Posição a preencher" : "Responsável a confirmar",
-                m.vacant ? "Position to be filled" : "Lead to be confirmed",
-              )}
-        </h3>
+        <h3>{displayName(m)}</h3>
         {demo && <p>{t(lang, "Modelo de apresentação", "Display template")}</p>}
       </div>
     </article>
@@ -225,7 +229,15 @@ export default function StaffClient({
           </label>
           <p className="result-count" role="status" style={{ marginTop: 12 }}>
             {departments.length}{" "}
-            {t(lang, "departamentos encontrados", "departments found")}
+            {t(
+              lang,
+              departments.length === 1
+                ? "departamento encontrado"
+                : "departamentos encontrados",
+              departments.length === 1
+                ? "department found"
+                : "departments found",
+            )}
           </p>
           {departments.map((d) => {
             const all = normalize(labels[d.id]?.join(" ") || d.name).includes(
@@ -255,13 +267,8 @@ export default function StaffClient({
                   return members.length > 0 ? (
                     <div className="subdepartment" key={s.id}>
                       <h3>
-                        {s.id === "instrucao-atc"
-                          ? t(
-                              lang,
-                              "Formação de controladores",
-                              "Controller training",
-                            )
-                          : t(lang, "Formação de pilotos", "Pilot training")}
+                        {subDepartmentLabels[s.id]?.[lang === "en" ? 1 : 0] ||
+                          s.name}
                       </h3>
                       <div className="staff-grid">{members.map(card)}</div>
                     </div>

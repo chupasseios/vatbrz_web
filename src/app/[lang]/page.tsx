@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import NetworkPanel from "@/components/NetworkPanel";
 import { ActionLink, SectionHeading } from "@/components/PortalUI";
+import { assetPath } from "@/lib/base-path";
 import { links, t, getResources } from "@/lib/portal";
 import { getDictionary } from "@/getDictionary";
 export default async function Home({
@@ -20,7 +21,7 @@ export default async function Home({
       <section className="home-hero">
         <div className="hero-photo">
           <Image
-            src="/assets/pilot_home_v2.png"
+            src={assetPath("/assets/pilot_home.webp")}
             alt={t(
               lang,
               "Vista do cockpit alinhado à pista em um simulador de voo",
@@ -152,7 +153,7 @@ export default async function Home({
               </div>
               <div className="journey-visual">
                 <Image
-                  src="/assets/pilot_home_v2.png"
+                  src={assetPath("/assets/pilot_home.webp")}
                   alt=""
                   fill
                   sizes="(max-width: 760px) 50vw, 25vw"
@@ -187,7 +188,7 @@ export default async function Home({
               </div>
               <div className="journey-visual">
                 <Image
-                  src="/assets/atc_home.png"
+                  src={assetPath("/assets/atc_home.webp")}
                   alt=""
                   fill
                   sizes="(max-width: 760px) 50vw, 25vw"

@@ -5,6 +5,7 @@ import path from "node:path";
 import vm from "node:vm";
 import ts from "typescript";
 import { fileURLToPath } from "node:url";
+
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 
 // Execute the actual TypeScript modules with an isolated, mocked transport.
@@ -31,10 +32,16 @@ function load(
       Response,
       URLSearchParams,
       AbortSignal,
+      Date,
       fetch: fetchMock,
       require: (name) => {
         if (name.startsWith("@/"))
           return load("src/" + name.slice(2) + ".ts", fetchMock);
+        if (name.startsWith("./"))
+          return load(
+            path.join(path.dirname(file), name + ".ts"),
+            fetchMock,
+          );
         throw new Error("Unexpected import: " + name);
       },
     },
@@ -42,6 +49,7 @@ function load(
   );
   return exports;
 }
+
 const sample = {
   cid: "1234567",
   name: "Membro de Teste",
@@ -54,14 +62,8 @@ const sample = {
   rating: "Bom / Good",
   comments: "Relato fictício; teste local, sem transmissão.",
 };
-const request = (data = sample, headers = {}) =>
-  new Request("http://localhost/api/atc-report", {
-    method: "POST",
-    headers: { "content-type": "application/json", ...headers },
-    body: JSON.stringify(data),
-  });
 
-test("validates official CID limits, real dates, UTC time, rating and optional fields", () => {
+test("validates official CID limits, real dates, UTC time, position callsign and rating", () => {
   const { validateAtcReport } = load("src/lib/atc-report.ts");
   assert.equal(validateAtcReport(sample).valid, true);
   assert.equal(validateAtcReport(sample).data.position, "SBGR_APP");
@@ -74,6 +76,8 @@ test("validates official CID limits, real dates, UTC time, rating and optional f
     { rating: "five stars" },
     { comments: " " },
     { position: "Controle Rio" },
+    { position: "_" },
+    { position: "_TWR" },
   ]) {
     assert.equal(
       validateAtcReport({ ...sample, ...fields }).valid,
@@ -84,6 +88,7 @@ test("validates official CID limits, real dates, UTC time, rating and optional f
   assert.equal(
     validateAtcReport({
       ...sample,
+      position: "SBGR_N_APP",
       date: "2024-02-29",
       controllerCid: "2100000",
     }).valid,
@@ -113,95 +118,34 @@ test("maps every field to the authorised form, including UTC components", () => 
   );
 });
 
-test("never mistakes embedded configuration or a validation page for success", () => {
-  const { isReportConfirmed } = load("src/lib/atc-report-delivery.ts");
-  assert.equal(
-    isReportConfirmed(
-      '<script>const message="Your feedback has been recorded";</script><div>Try again</div>',
-    ),
-    false,
-  );
-  assert.equal(
-    isReportConfirmed("<form>Your feedback has been recorded</form>"),
-    false,
-  );
-  assert.equal(isReportConfirmed("<div>Sign in to Google</div>"), false);
-  assert.equal(
-    isReportConfirmed(
-      '<div class="vHW8K">Seu feedback foi registrado e encaminhado à liderança responsável.</div>',
-    ),
-    true,
-  );
-});
-
-test("rejects invalid requests without contacting Google", async () => {
-  let calls = 0;
-  const { POST } = load("src/app/api/atc-report/route.ts", () => {
-    calls++;
-    throw new Error("Unexpected network");
-  });
-  assert.equal((await POST(request({ ...sample, cid: "bad" }))).status, 400);
-  assert.equal(
-    (await POST(request(sample, { "sec-fetch-site": "cross-site" }))).status,
-    403,
-  );
-  assert.equal(
-    (await POST(request(sample, { "content-type": "text/plain" }))).status,
-    415,
-  );
-  assert.equal(
-    (await POST(request({ ...sample, comments: "a".repeat(21000) }))).status,
-    413,
-  );
-  assert.equal(calls, 0);
-});
-
-test("forwards once and returns a receipt only on confirmed success", async () => {
+test("submits once directly to Google Forms in no-cors mode and never retries on network error", async () => {
   const calls = [];
-  const { POST } = load(
-    "src/app/api/atc-report/route.ts",
+  const { submitAtcReport, ATC_REPORT_ENDPOINT } = load(
+    "src/lib/atc-report-delivery.ts",
+  );
+  const receipt = await submitAtcReport(
+    { ...sample, position: "SBGR_APP" },
     async (url, options) => {
       calls.push({ url, options });
-      return new Response(
-        '<div class="vHW8K">Your feedback has been recorded and forwarded to the responsible leadership.</div>',
-      );
+      return new Response(null, { status: 200 });
     },
   );
-  const result = await POST(request());
-  assert.equal(result.status, 200);
-  assert.equal(result.headers.get("cache-control"), "no-store");
-  const receipt = await result.json();
-  assert.equal(receipt.ok, true);
-  assert.equal(Number.isNaN(Date.parse(receipt.receivedAt)), false);
   assert.equal(calls.length, 1);
-  assert.equal(
-    calls[0].url,
-    "https://docs.google.com/forms/d/e/1FAIpQLSfg3W9ivSToH9wdz8RXPb082jBUBxnTP4vGq2tz0lsipvsm_w/formResponse?hl=en",
-  );
+  assert.equal(calls[0].url, ATC_REPORT_ENDPOINT);
   assert.equal(calls[0].options.method, "POST");
+  assert.equal(calls[0].options.mode, "no-cors");
+  assert.equal(calls[0].options.cache, "no-store");
   assert.equal(calls[0].options.body.get("entry.641875680"), "SBGR_APP");
-  assert(!JSON.stringify(receipt).includes(sample.email));
-});
+  assert.equal(Number.isNaN(Date.parse(receipt.sentAt)), false);
 
-test("upstream failures and ambiguous replies never retry or claim success", async () => {
-  for (const upstream of [
-    async () => new Response("Unavailable", { status: 503 }),
-    async () =>
-      new Response(
-        '<script>const message="Your feedback has been recorded";</script>',
-      ),
-    async () => {
-      throw new Error("timeout");
-    },
-  ]) {
-    let calls = 0;
-    const { POST } = load("src/app/api/atc-report/route.ts", () => {
-      calls++;
-      return upstream();
-    });
-    const response = await POST(request());
-    assert.equal(response.status, 502);
-    assert.equal((await response.json()).error, "unconfirmed");
-    assert.equal(calls, 1);
-  }
+  let failedCalls = 0;
+  await assert.rejects(
+    () =>
+      submitAtcReport({ ...sample, position: "SBGR_APP" }, async () => {
+        failedCalls++;
+        throw new Error("offline");
+      }),
+    /offline/,
+  );
+  assert.equal(failedCalls, 1);
 });

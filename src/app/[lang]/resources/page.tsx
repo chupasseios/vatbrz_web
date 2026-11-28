@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ResourceDirectory from "@/components/ResourceDirectory";
 import { PageHeading, HelpBanner } from "@/components/PortalUI";
 import { t } from "@/lib/portal";
+
 export async function generateMetadata({
   params,
 }: {
@@ -10,15 +12,13 @@ export async function generateMetadata({
   const { lang } = await params;
   return { title: t(lang, "Central de recursos", "Resource centre") };
 }
+
 export default async function ResourcesPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ q?: string; category?: string }>;
 }) {
   const { lang } = await params;
-  const { q, category } = await searchParams;
   return (
     <main id="main-content">
       <PageHeading
@@ -33,11 +33,18 @@ export default async function ResourcesPage({
         icon="compass"
       />
       <div className="container page-body">
-        <ResourceDirectory
-          lang={lang}
-          initialQuery={q || ""}
-          initialCategory={category}
-        />
+        <Suspense
+          fallback={
+            <div className="empty-state" aria-busy="true">
+              <span className="eyebrow">VATBRZ</span>
+              <p role="status">
+                {t(lang, "Carregando recursos…", "Loading resources…")}
+              </p>
+            </div>
+          }
+        >
+          <ResourceDirectory lang={lang} />
+        </Suspense>
         <HelpBanner lang={lang} />
       </div>
     </main>

@@ -8,6 +8,7 @@ import {
   SectionHeading,
   HelpBanner,
 } from "./PortalUI";
+import { assetPath } from "@/lib/base-path";
 import { links, t, getResources } from "@/lib/portal";
 
 export default function CareerPage({
@@ -114,7 +115,9 @@ export default function CareerPage({
         <div className="career-intro">
           <div className="career-photo">
             <Image
-              src={atc ? "/assets/atc_home.png" : "/assets/pilot_home_v2.png"}
+              src={assetPath(
+                atc ? "/assets/atc_home.webp" : "/assets/pilot_home.webp",
+              )}
               alt={t(
                 lang,
                 atc

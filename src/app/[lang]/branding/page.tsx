@@ -2,6 +2,7 @@ import Image from "next/image";
 import Icon from "@/components/Icon";
 import BrandPalette from "@/components/BrandPalette";
 import { PageHeading, SectionHeading, HelpBanner } from "@/components/PortalUI";
+import { assetPath } from "@/lib/base-path";
 import { t } from "@/lib/portal";
 export async function generateMetadata({
   params,
@@ -55,7 +56,7 @@ export default async function BrandingPage({
         <section className="brand-showcase">
           <div className="brand-hero">
             <Image
-              src="/logos/vatbrz_logowhite.svg"
+              src={assetPath("/logos/vatbrz_logowhite.svg")}
               alt="VATBRZ"
               width={350}
               height={116}
@@ -100,7 +101,7 @@ export default async function BrandingPage({
               <article className="logo-card panel" key={logo.file}>
                 <div className="logo-preview" style={{ background: logo.bg }}>
                   <Image
-                    src={"/logos/" + logo.file + ".svg"}
+                    src={assetPath("/logos/" + logo.file + ".svg")}
                     alt={logo.label}
                     width={210}
                     height={70}
@@ -112,7 +113,7 @@ export default async function BrandingPage({
                     {["svg", "png"].map((ext) => (
                       <a
                         key={ext}
-                        href={"/logos/" + logo.file + "." + ext}
+                        href={assetPath("/logos/" + logo.file + "." + ext)}
                         download
                       >
                         <Icon name="download" size={14} />

@@ -16,6 +16,8 @@ import {
   type AtcReport,
   type ReportErrors,
 } from "@/lib/atc-report";
+import { submitAtcReport } from "@/lib/atc-report-delivery";
+import { zonedNow } from "@/lib/date-time";
 import styles from "./AtcReportForm.module.css";
 import { DatePicker, TimePicker } from "@/components/ui/date-time";
 
@@ -51,11 +53,11 @@ export default function AtcReportForm({ lang }: { lang: string }) {
   const focusPanel = () =>
     requestAnimationFrame(() => panelRef.current?.focus());
   const fillNow = () => {
-    const now = new Date().toISOString();
+    const now = zonedNow("UTC");
     setData((current) => ({
       ...current,
-      date: now.slice(0, 10),
-      time: now.slice(11, 16),
+      date: now.date,
+      time: now.time,
     }));
     setErrors((current) => ({ ...current, date: undefined, time: undefined }));
   };
@@ -76,25 +78,18 @@ export default function AtcReportForm({ lang }: { lang: string }) {
   };
   const sendReport = async () => {
     if (sendingRef.current || receivedAt) return;
+    const validated = validateAtcReport(data, lang);
+    if (!validated.valid) {
+      setErrors(validated.errors);
+      setReview(false);
+      return;
+    }
     sendingRef.current = true;
     setSending(true);
     setSendError(false);
     try {
-      const response = await fetch("/api/atc-report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(25000),
-      });
-      const result = await response.json();
-      if (
-        !response.ok ||
-        result.ok !== true ||
-        typeof result.receivedAt !== "string" ||
-        Number.isNaN(Date.parse(result.receivedAt))
-      )
-        throw new Error("unconfirmed");
-      setReceivedAt(result.receivedAt);
+      const result = await submitAtcReport(validated.data);
+      setReceivedAt(result.sentAt);
       focusPanel();
     } catch {
       setSendError(true);
@@ -169,7 +164,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               </span>
               <h2>
                 {receivedAt
-                  ? tr("Reporte recebido", "Report received")
+                  ? tr("Reporte enviado", "Report sent")
                   : review
                     ? tr("Confira seu reporte", "Review your report")
                     : tr("Conte como foi seu voo", "Tell us about your flight")}
@@ -185,7 +180,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               )}
               <small>
                 {receivedAt
-                  ? tr("Concluído", "Complete")
+                  ? tr("Enviado", "Sent")
                   : review
                     ? tr("Revisão", "Review")
                     : tr("Preenchimento", "Details")}
@@ -195,14 +190,14 @@ export default function AtcReportForm({ lang }: { lang: string }) {
           {receivedAt ? (
             <section
               className={styles.review}
-              aria-label={tr("Confirmação do envio", "Submission confirmation")}
+              aria-label={tr("Resumo do envio", "Submission summary")}
             >
               <div className={styles.notice} role="status">
                 <Icon name="check" size={24} />
                 <p>
                   {tr(
-                    "Seu feedback foi registrado e encaminhado à liderança responsável. Obrigado por contribuir com o treinamento ATC.",
-                    "Your feedback has been recorded and forwarded to the responsible leadership. Thank you for helping improve ATC training.",
+                    "Seu feedback foi enviado diretamente ao formulário oficial de feedback ATC da VATBRZ. Obrigado por contribuir com o treinamento ATC.",
+                    "Your feedback was sent directly to the official VATBRZ ATC feedback form. Thank you for helping improve ATC training.",
                   )}
                 </p>
               </div>
@@ -216,12 +211,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   <dd>{ratingLabels[ratingIndex]}</dd>
                 </div>
                 <div>
-                  <dt>
-                    {tr(
-                      "Recebimento confirmado em UTC",
-                      "Receipt confirmed at UTC",
-                    )}
-                  </dt>
+                  <dt>{tr("Enviado em UTC", "Sent at UTC")}</dt>
                   <dd>
                     {new Date(receivedAt)
                       .toISOString()
@@ -295,8 +285,8 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                 <Icon name="users" size={20} />
                 <p>
                   {tr(
-                    "Ao enviar, estas informações serão encaminhadas ao formulário oficial de feedback ATC da VATBRZ, hospedado no Google Forms.",
-                    "Sending forwards these details to the official VATBRZ ATC feedback form, hosted on Google Forms.",
+                    "Ao enviar, seu navegador encaminhará estas informações diretamente ao formulário oficial de feedback ATC da VATBRZ, hospedado no Google Forms.",
+                    "Sending submits these details directly from your browser to the official VATBRZ ATC feedback form, hosted on Google Forms.",
                   )}
                 </p>
               </div>
@@ -305,8 +295,8 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   <Icon name="clock" size={20} />
                   <p>
                     {tr(
-                      "Não foi possível confirmar o recebimento. Seus dados continuam aqui. Para evitar um reporte duplicado, confirme com a equipe antes de tentar novamente.",
-                      "Receipt could not be confirmed. Your details are still here. To avoid a duplicate report, check with the team before trying again.",
+                      "Não foi possível concluir o envio. Seus dados continuam aqui. Verifique sua conexão e, se estiver em dúvida, confirme com a equipe antes de reenviar.",
+                      "The submission could not be completed. Your details are still here. Check your connection and, if unsure, confirm with the team before sending again.",
                     )}{" "}
                     <Link
                       className={styles.supportLink}
@@ -322,8 +312,8 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               {sending && (
                 <p className={styles.sendingStatus} role="status">
                   {tr(
-                    "Enviando seu reporte. Aguarde a confirmação antes de sair desta página.",
-                    "Sending your report. Please wait for confirmation before leaving this page.",
+                    "Enviando seu reporte. Aguarde a conclusão antes de sair desta página.",
+                    "Sending your report. Please wait until it finishes before leaving this page.",
                   )}
                 </p>
               )}
@@ -610,7 +600,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               <span>VATBRZ / ATC</span>
               <span className={styles.draft}>
                 {receivedAt
-                  ? tr("RECEBIDO", "RECEIVED")
+                  ? tr("ENVIADO", "SENT")
                   : tr("RASCUNHO", "DRAFT")}
               </span>
             </div>

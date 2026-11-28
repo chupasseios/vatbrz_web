@@ -56,7 +56,7 @@ O exemplo é um modelo; a rota `/guias` não existe no projeto atual. Ao criar u
 | `CareerPage` | `lang`, `atc?: boolean = false` | Modelo de página piloto/ATC; compõe recursos e checklist |
 | `FlightChecklist` | `lang`, `atc?: boolean = false` | Quatro itens por perfil; progresso e reinício; `sessionStorage` |
 | `ResourceDirectory` | `lang`, `initialQuery?: string = ""`, `initialCategory?: string = "all"` | Catálogo de `getResources`; busca, filtros e favoritos |
-| `NetworkPanel` | `lang` | Estados loading/ready/error; consulta `/api/live-stats` a cada 60 s |
+| `NetworkPanel` | `lang` | Estados loading/ready/error; consulta `data.vatsim.net` direto no navegador a cada 60 s |
 | `BrandPalette` | `lang` | Cinco cores e cópia por Clipboard; trata falhas |
 | `AtcReportForm` | `lang` | Preenchimento, revisão, envio, falha preservando dados e confirmação |
 | `EventsClient` | `initialEvents: VatsimEvent[]`, `unavailable: boolean`, `lang`, `referenceTime: number` | Filtros, fuso, briefing e `.ics`; localizado em `app/[lang]/events` |

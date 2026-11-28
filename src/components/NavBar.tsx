@@ -1,15 +1,41 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useRef, useState } from "react";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import UtcClock from "./UtcClock";
+import { assetPath } from "@/lib/base-path";
 import { links, t } from "@/lib/portal";
 
+function LanguageSwitcher({
+  otherLang,
+  otherPath,
+}: {
+  otherLang: string;
+  otherPath: string;
+}) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  const href = query ? `${otherPath}?${query}` : otherPath;
+  return (
+    <Link
+      className="language-link"
+      href={href}
+      hrefLang={otherLang}
+      lang={otherLang}
+      aria-label={
+        otherLang === "en" ? "Switch to English" : "Mudar para português"
+      }
+    >
+      {otherLang === "en" ? "EN" : "PT"}
+    </Link>
+  );
+}
+
 export default function NavBar({ lang }: { lang: string }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/" + lang;
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const pages = [
@@ -20,8 +46,16 @@ export default function NavBar({ lang }: { lang: string }) {
     ["resources", t(lang, "Recursos", "Resources")],
     ["staff", t(lang, "Nossa equipe", "Our team")],
   ];
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const isCurrent = (path: string) => {
+    const target = "/" + lang + (path ? "/" + path : "");
+    return path
+      ? cleanPath === target || cleanPath.startsWith(target + "/")
+      : cleanPath === target;
+  };
   const otherLang = lang === "en" ? "pt-br" : "en";
   const otherPath = pathname.replace(/^\/(pt-br|en)(?=\/|$)/, "/" + otherLang);
+
   return (
     <header
       className="site-header"
@@ -56,7 +90,7 @@ export default function NavBar({ lang }: { lang: string }) {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/logos/vatbrz_logodark.svg"
+            src={assetPath("/logos/vatbrz_logodark.svg")}
             alt="VATBRZ"
             width={128}
             height={43}
@@ -72,11 +106,7 @@ export default function NavBar({ lang }: { lang: string }) {
             <Link
               href={"/" + lang + (path ? "/" + path : "")}
               key={path}
-              aria-current={
-                pathname === "/" + lang + (path ? "/" + path : "")
-                  ? "page"
-                  : undefined
-              }
+              aria-current={isCurrent(path) ? "page" : undefined}
             >
               {label}
             </Link>
@@ -84,17 +114,25 @@ export default function NavBar({ lang }: { lang: string }) {
         </nav>
         <div className="nav-actions">
           <ThemeToggle lang={lang} />
-          <Link
-            className="language-link"
-            href={otherPath}
-            hrefLang={otherLang}
-            lang={otherLang}
-            aria-label={
-              otherLang === "en" ? "Switch to English" : "Mudar para português"
+          <Suspense
+            fallback={
+              <Link
+                className="language-link"
+                href={otherPath}
+                hrefLang={otherLang}
+                lang={otherLang}
+                aria-label={
+                  otherLang === "en"
+                    ? "Switch to English"
+                    : "Mudar para português"
+                }
+              >
+                {otherLang === "en" ? "EN" : "PT"}
+              </Link>
             }
           >
-            {otherLang === "en" ? "EN" : "PT"}
-          </Link>
+            <LanguageSwitcher otherLang={otherLang} otherPath={otherPath} />
+          </Suspense>
           <a
             className="member-button"
             href={links.account}
@@ -132,11 +170,7 @@ export default function NavBar({ lang }: { lang: string }) {
               key={path}
               onClick={() => setOpen(false)}
               href={"/" + lang + (path ? "/" + path : "")}
-              aria-current={
-                pathname === "/" + lang + (path ? "/" + path : "")
-                  ? "page"
-                  : undefined
-              }
+              aria-current={isCurrent(path) ? "page" : undefined}
             >
               {label}
               <Icon name="chevron" size={16} />

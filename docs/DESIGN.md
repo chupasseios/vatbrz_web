@@ -33,7 +33,7 @@ PortalUI.tsx contém PageHeading, SectionHeading, ActionLink e HelpBanner. Caree
 - Eventos: consulta à API VATSIM, filtros, UTC/Brasília, briefing sanitizado e arquivo iCalendar.
 - Rede: atualização a cada 60 segundos, frequências reais retornadas pela API e tratamento de indisponibilidade.
 - Marca: downloads SVG/PNG e cópia dos códigos de cor.
-- Reporte ATC: acesso em Recursos → ATC, campos equivalentes ao projeto vatbrz_forms, atalhos de posição, preenchimento de data/hora UTC e revisão dos dados. Disponível em /[lang]/resources/atc-report. Após autorização do responsável, o envio foi habilitado por /api/atc-report para o mesmo Google Forms. O servidor valida os campos, faz uma única requisição e só confirma sucesso ao reconhecer a mensagem de recebimento do formulário. Falhas preservam o rascunho na página, sem reenvio automático. Não há gravação local nem registro dos dados em logs. Validações e mapeamento seguem o formulário oficial verificado em 10/10/2026. Se o Google alterar os campos ou a mensagem de confirmação, atualize src/lib/atc-report-delivery.ts. Testes da integração usam respostas simuladas e não criam reportes oficiais: node --test tests/atc-report.test.mjs.
+- Reporte ATC: acesso em Recursos → ATC, campos equivalentes ao projeto vatbrz_forms, atalhos de posição, preenchimento de data/hora UTC e revisão dos dados. Disponível em `/{lang}/resources/atc-report`. O navegador valida os campos e envia uma única requisição `POST` (`mode: "no-cors"`) diretamente ao Google Forms oficial autorizado. Falhas de rede preservam o rascunho na página, sem reenvio automático. Se o Google alterar os campos do formulário, atualize `src/lib/atc-report-delivery.ts`. Testes da integração usam mocks e não criam reportes oficiais: `npm test`.
 
 ## Fontes e limites dos dados
 
@@ -47,7 +47,7 @@ O mapa do Brasil é ilustrativo. A contagem de pilotos é regional e aproximada,
 
 ## Compatibilidade
 
-O projeto usa a convenção proxy.ts do Next.js 16. A configuração está em next.config.mjs. Os comandos padrão usam Webpack para evitar o erro de criação de junctions do Turbopack/jsdom encontrado neste ambiente Windows/OneDrive.
+O projeto usa exportação estática (`output: "export"`, `trailingSlash: true`, `basePath: "/vatbrz_web"`) em `next.config.mjs` para hospedagem no GitHub Pages. Os comandos padrão usam Webpack para evitar o erro de criação de junctions do Turbopack/jsdom encontrado neste ambiente Windows/OneDrive.
 
 As fontes são hospedadas pelo próprio Next.js após a compilação; o primeiro build precisa de acesso ao Google Fonts. As APIs de rede e eventos também precisam de acesso externo.
 

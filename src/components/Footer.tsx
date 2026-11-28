@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { assetPath } from "@/lib/base-path";
 import { links, t } from "@/lib/portal";
 import Icon from "./Icon";
 export default function Footer({ lang }: { lang: string }) {
@@ -9,7 +10,7 @@ export default function Footer({ lang }: { lang: string }) {
         <div className="footer-main">
           <div className="footer-brand">
             <Image
-              src="/logos/vatbrz_logowhite.svg"
+              src={assetPath("/logos/vatbrz_logowhite.svg")}
               alt="VATBRZ"
               width={142}
               height={48}

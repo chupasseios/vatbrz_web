@@ -7,61 +7,56 @@
 ```text
 src/
   app/
-    [lang]/                 Layout, páginas e interfaces locais
-      events/               Página e EventsClient
+    (root)/                 Layout mínimo e redirecionamento de idioma na raiz /
+    [lang]/                 Layout localizado, páginas SSG, loading, not-found e error
+      events/               Página estática e EventsClient (fetch ao vivo no navegador)
       staff/                Página e StaffClient
       resources/atc-report/ Formulário público de reporte
-    api/                    events, live-stats e atc-report
+    global-not-found.tsx    Página 404.html global para GitHub Pages
     globals.css             Tokens e estilos compartilhados
   components/
     ui/date-time/           DatePicker, TimePicker e base comum
     PortalUI.tsx            Títulos, links e ajuda
     ...                     Navegação e funcionalidades
-  dictionaries/             Conteúdo JSON PT/EN
-  lib/                      Regras e contratos auxiliares
-  services/                 Dados VATSIM e modelo de equipe
-  getDictionary.ts          Dicionários no servidor
-  proxy.ts                  Prefixo de idioma
-public/                     Assets acessíveis por URL
-tests/                      Testes com transporte externo simulado
+  dictionaries/             Contatos e FAQ em JSON PT/EN
+  lib/                      base-path, portal, date-time, vatsim-live e atc-report
+  services/                 Filtro/consulta VATSIM e modelo de equipe
+  getDictionary.ts          Dicionários usados no build SSG
+public/                     Assets estáticos otimizados, logos e .nojekyll
+tests/                      Testes unitários com transporte externo simulado
+.github/workflows/          Deploy automático no GitHub Pages
 docs/                       Referência técnica e de produto
 ```
 
-## Renderização e fluxos
+## Renderização SSG e fluxos
 
-O site usa App Router. Páginas recebem `params` assíncronos, definem metadados e compõem componentes. Interações de navegador ficam em componentes com `"use client"`.
+O site usa App Router em modo **exportação estática (`output: "export"`)**. Todas as rotas sob `[lang]` são pré-geradas no build via `generateStaticParams()` para `pt-br` e `en`, gerando arquivos HTML estáticos em `out/`.
 
 ```mermaid
 flowchart TD
-    Browser[Navegador] --> Proxy[Proxy de idioma]
-    Proxy --> Page[Página e layout Next]
-    Page --> UI[Componentes interativos]
-    Page --> Events[Serviço de eventos]
-    Events --> VATSIM[API VATSIM]
-    UI --> Network[GET /api/live-stats]
-    Network --> Feed[Feed global VATSIM]
-    UI --> Report[POST /api/atc-report]
-    Report --> Google[Google Forms autorizado]
-    UI --> Storage[Preferências locais]
+    Browser[Navegador] --> Pages[GitHub Pages / out/]
+    Pages --> UI[Componentes interativos]
+    UI --> Live[VATSIM Data JSON - CORS]
+    UI --> Events[VATSIM Events API - CORS]
+    UI --> Report[Google Forms - POST no-cors]
+    UI --> Storage[localStorage / sessionStorage]
 ```
-
-A agenda consulta diretamente o serviço VATSIM no servidor. `/api/events` reutiliza o mesmo serviço, mas a página não chama essa rota internamente. `NetworkPanel` consulta `/api/live-stats` no navegador. O reporte é validado no servidor antes do encaminhamento ao Google Forms.
 
 | Camada | Exemplos | Responsabilidade |
 | --- | --- | --- |
-| Páginas/layout | `page.tsx`, `layout.tsx`, `CareerPage` | Estrutura, textos e dados iniciais |
-| UI interativa | `ResourceDirectory`, `EventsClient`, `StaffClient`, `AtcReportForm` | Estado e eventos de usuário |
-| Base de UI | `PortalUI`, `Icon`, `ui/date-time` | Reutilização visual e comportamento |
-| Utilitários | `portal`, `date-time`, `atc-report` | Regras e transformações |
-| Serviços/rotas | `services/vatsim`, `app/api/*` | Fontes externas e respostas HTTP |
+| Páginas/layouts SSG | `layout.tsx`, `page.tsx`, `(root)/page.tsx`, `global-not-found.tsx` | HTML estático, metadados localizados e estrutura |
+| UI interativa | `NetworkPanel`, `EventsClient`, `ResourceDirectory`, `StaffClient`, `AtcReportForm` | Estado, busca/filtros e chamadas diretas às APIs externas |
+| Base de UI | `PortalUI`, `Icon`, `ui/date-time` | Reutilização visual e acessibilidade |
+| Utilitários | `base-path`, `portal`, `date-time`, `vatsim-live`, `atc-report` | Prefixos de assets, regras puras e validações |
+| Serviços | `services/vatsim`, `services/staff` | Integração VATSIM e modelo de equipe |
 
-`getDictionary.ts` importa `server-only`. Não o importe em componentes de cliente. Passe textos pela página ou use `t(lang, pt, en)` para textos curtos.
+## Idiomas e subcaminho (`basePath`)
 
-## Idiomas
-
-As rotas aceitam `pt-br` e `en`. Sem prefixo, `proxy.ts` usa `Accept-Language`, `negotiator` e `intl-localematcher`, com fallback `pt-br`. APIs, caminhos internos do Next e determinados assets são ignorados. O layout rejeita idiomas não suportados.
-
-Há traduções em JSON e em `t()` nos componentes. Novos textos devem contemplar ambos os idiomas. O seletor troca o prefixo e preserva o caminho; atualmente não preserva parâmetros de busca nem o rascunho de formulário ao navegar.
+- As rotas aceitam `pt-br` e `en` (`dynamicParams = false`).
+- A página raiz `(root)/page.tsx` detecta `navigator.languages` no navegador e redireciona para `/pt-br/` ou `/en/`, com fallback `<noscript>` e links visíveis.
+- `global-not-found.tsx` gera `out/404.html` e também normaliza URLs digitadas em maiúsculas (ex.: `/PT-BR/...` → `/pt-br/...`).
+- O subcaminho padrão para GitHub Pages é `/vatbrz_web` (`src/lib/base-path.ts`), aplicado automaticamente em links `<Link>` pelo Next.js e via `assetPath()` em imagens, downloads e máscara SVG.
+- O seletor de idioma em `NavBar.tsx` preserva o caminho atual e query strings (`?category=...`).
 
 ## Estado e persistência
 
@@ -71,17 +66,6 @@ Há traduções em JSON e em `t()` nos componentes. Novos textos devem contempla
 | Favoritos | `localStorage`: `vatbrz-favorites` | Mesmo navegador e origem |
 | Checklist piloto | `sessionStorage`: `vatbrz-checklist-pilot` | Sessão da aba |
 | Checklist ATC | `sessionStorage`: `vatbrz-checklist-atc` | Sessão da aba |
-| Busca/filtros | React; recursos podem receber `q`/`category` inicialmente | Instância da página |
+| Busca/filtros | React (`ResourceDirectory` lê `?q`/`?category` via `useSearchParams`) | Instância da página |
 | Reporte ATC | Estado React | Enquanto a página permanece montada |
-| Seletores | Valor controlado pelo pai; edição temporária no painel | Instância aberta |
-| Rede regional | Memória do processo e cache HTTP | 60 segundos no processo; ver API |
-
-Não há banco de dados, sincronização entre dispositivos ou sessão autenticada.
-
-## Página e assets
-
-O layout adiciona navegação e rodapé uma vez. Cada página fornece `<main id="main-content">`, normalmente com `PageHeading` e `container page-body`. `loading.tsx` e `not-found.tsx` fornecem estados de rota; não há `error.tsx` customizado.
-
-`public/logos` contém três versões do logotipo em PNG/SVG. Qualquer arquivo em `public` pode ser servido diretamente, inclusive arquivos legados não usados pelos componentes.
-
-O layout define `metadataBase` como `https://vatbrz.net`, template de título e Open Graph. Páginas têm títulos localizados; descrição e locale Open Graph do layout permanecem em português. Não há sitemap, robots ou alternates canônicos específicos implementados. Confira domínio e necessidades de metadados antes de publicar.
+| Rede regional e eventos | Estado React atualizado diretamente da VATSIM | Sessão ativa |

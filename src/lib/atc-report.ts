@@ -70,7 +70,10 @@ export function validateAtcReport(input: unknown, lang = "pt-br") {
       "O formulário oficial aceita CIDs entre 800000 e 2100000 neste campo.",
       "The official form accepts CIDs between 800000 and 2100000 in this field.",
     );
-  if (!data.position.includes("_") || data.position.length > 40)
+  if (
+    !/^[A-Z0-9]{2,}_[A-Z0-9_]+$/.test(data.position) ||
+    data.position.length > 40
+  )
     errors.position = text(
       "Use o indicativo da posição, como SBSP_TWR ou SBGR_APP.",
       "Use the position callsign, such as SBSP_TWR or SBGR_APP.",

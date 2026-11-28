@@ -698,7 +698,6 @@ html[data-theme="dark"] .brand img {
   position: absolute;
   inset: 34px 20px 35px;
   background: #649ab5;
-  mask: url("/assets/brazil-map.svg") center/contain no-repeat;
   opacity: 0.65;
 }
 .map-label {

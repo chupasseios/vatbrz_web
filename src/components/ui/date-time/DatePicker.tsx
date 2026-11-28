@@ -44,6 +44,10 @@ function Calendar({
     year: "numeric",
     timeZone: "UTC",
   }).format(parseDate(month + "-01")!);
+  const fullDateFormatter = new Intl.DateTimeFormat(locale, {
+    dateStyle: "full",
+    timeZone: "UTC",
+  });
   const weekdays = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" })
       .format(parseDate(addDays("2024-01-07", i + weekStartsOn))!)
@@ -163,10 +167,7 @@ function Calendar({
                     data-picker-autofocus={date === initial || undefined}
                     tabIndex={date === focused ? 0 : -1}
                     disabled={disabled(date)}
-                    aria-label={new Intl.DateTimeFormat(locale, {
-                      dateStyle: "full",
-                      timeZone: "UTC",
-                    }).format(parseDate(date)!)}
+                    aria-label={fullDateFormatter.format(parseDate(date)!)}
                     aria-current={date === today ? "date" : undefined}
                     className={[
                       styles.day,
