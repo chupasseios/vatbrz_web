@@ -1,20 +1,7 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Manrope } from "next/font/google";
 import { SITE_ORIGIN } from "@/lib/base-path";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const displayFont = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
@@ -29,8 +16,13 @@ export default function RootEntryLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" data-theme="light" suppressHydrationWarning>
-      <body className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html
+      lang="pt-BR"
+      className={fontVariables}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html:

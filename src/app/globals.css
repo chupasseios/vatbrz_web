@@ -11,7 +11,7 @@
   --teal: #087c73;
   --yellow: #f4c65b;
   --radius: 12px;
-  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --font-mono: var(--font-mono-face), monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
@@ -38,7 +38,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-family: var(--font-body), var(--font-display), sans-serif;
   font-size: 14px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -82,17 +82,17 @@ p {
 }
 h1,
 h2 {
-  font-family: var(--font-display), "Arial Narrow", sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.06;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(45px, 5vw, 66px);
+  font-size: clamp(36px, 4.2vw, 54px);
 }
 h2 {
-  font-size: clamp(32px, 3.1vw, 43px);
+  font-size: clamp(28px, 2.7vw, 38px);
 }
 h3 {
   font-size: 19px;
@@ -447,11 +447,11 @@ html[data-theme="dark"] .brand img {
   padding: 63px 0 54px;
 }
 .hero-copy h1 {
-  font-size: clamp(63px, 6.5vw, 91px);
-  letter-spacing: -0.012em;
-  line-height: 1;
+  font-size: clamp(44px, 4.8vw, 66px);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
   margin-top: 24px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .hero-copy h1 em {
   font-style: normal;
@@ -553,9 +553,10 @@ html[data-theme="dark"] .brand img {
 .quick-label strong {
   display: block;
   color: var(--foreground);
-  font-size: 22px;
-  letter-spacing: 0;
-  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-family: var(--font-display), var(--font-body), sans-serif;
   margin-top: 4px;
 }
 .quick-access > a {
@@ -630,10 +631,10 @@ html[data-theme="dark"] .brand img {
   padding: 28px;
 }
 .journey-copy h3 {
-  font-size: 31px;
-  font-family: var(--font-display);
-  line-height: 1.12;
-  font-weight: 600;
+  font-size: 26px;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  line-height: 1.18;
+  font-weight: 700;
   margin-top: 15px;
 }
 .journey-copy p {
@@ -704,9 +705,10 @@ html[data-theme="dark"] .brand img {
   position: absolute;
   left: 53%;
   top: 49%;
-  font-family: var(--font-display);
-  font-size: 25px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   color: #e2edf2;
 }
 .map-label span {
@@ -788,10 +790,10 @@ html[data-theme="dark"] .brand img {
 }
 .network-stats strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-display), var(--font-body), sans-serif;
   line-height: 1.05;
-  font-size: 49px;
-  font-weight: 500;
+  font-size: 44px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .network-stats > div:nth-child(2) strong {
@@ -865,7 +867,7 @@ html[data-theme="dark"] .brand img {
 }
 .community-feature h2 {
   margin-top: 14px;
-  font-size: 47px;
+  font-size: 38px;
 }
 .community-feature p {
   font-size: 13px;
@@ -896,8 +898,9 @@ html[data-theme="dark"] .brand img {
   background: var(--surface);
 }
 .welcome-panel h3 {
-  font-family: var(--font-display);
-  font-size: 32px;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 26px;
+  font-weight: 700;
   margin-top: 16px;
 }
 .welcome-panel p {
@@ -1273,8 +1276,8 @@ html[data-theme="dark"] .brand img {
   right: 32px;
 }
 .career-photo h2 {
-  font-size: 44px;
-  max-width: 330px;
+  font-size: 36px;
+  max-width: 340px;
   margin: 13px 0 25px;
 }
 .career-photo .button {
@@ -1288,7 +1291,7 @@ html[data-theme="dark"] .brand img {
   margin-bottom: 20px;
 }
 .checklist h2 {
-  font-size: 34px;
+  font-size: 28px;
 }
 .checklist > p {
   font-size: 12px;
@@ -1353,8 +1356,9 @@ html[data-theme="dark"] .brand img {
   padding-top: 23px;
 }
 .step-number {
-  font-family: var(--font-display);
-  font-size: 33px;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 28px;
+  font-weight: 700;
   color: var(--teal);
 }
 .step-card h3 {
@@ -1472,7 +1476,7 @@ html[data-theme="dark"] .notice {
   margin-bottom: 18px;
 }
 .department-heading h2 {
-  font-family: var(--font-body);
+  font-family: var(--font-body), var(--font-display), sans-serif;
   font-size: 20px;
   font-weight: 800;
 }
@@ -1503,7 +1507,7 @@ html[data-theme="dark"] .notice {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-family: var(--font-display);
+  font-family: var(--font-display), var(--font-body), sans-serif;
   font-size: 21px;
   flex-shrink: 0;
   position: relative;
@@ -1554,8 +1558,9 @@ html[data-theme="dark"] .notice {
   gap: 12px;
 }
 .staff-metrics strong {
-  font-size: 30px;
-  font-family: var(--font-display);
+  font-size: 28px;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 700;
   line-height: 1;
 }
 .staff-metrics span {
@@ -1614,7 +1619,7 @@ html[data-theme="dark"] .notice {
   padding: 29px;
 }
 .event-content h2 {
-  font-family: var(--font-body);
+  font-family: var(--font-body), var(--font-display), sans-serif;
   font-size: 23px;
   line-height: 1.3;
   margin: 12px 0;
@@ -1701,7 +1706,7 @@ html[data-theme="dark"] .notice {
 }
 .contact-feature h2 {
   margin: 25px 0 15px;
-  font-size: 38px;
+  font-size: 32px;
 }
 .contact-feature p {
   font-size: 13px;
@@ -1764,7 +1769,7 @@ html[data-theme="dark"] .notice {
   height: auto;
 }
 .brand-story h2 {
-  font-size: 36px;
+  font-size: 30px;
   margin-bottom: 17px;
 }
 .brand-story p {
@@ -1932,7 +1937,7 @@ html[data-theme="dark"] .notice {
     padding: 24px;
   }
   .journey-copy h3 {
-    font-size: 28px;
+    font-size: 24px;
   }
   .network-content {
     padding: 34px;
@@ -1958,7 +1963,7 @@ html[data-theme="dark"] .notice {
     max-width: 500px;
   }
   .hero-copy h1 {
-    font-size: 77px;
+    font-size: 56px;
   }
   .quick-access {
     grid-template-columns: repeat(4, 1fr);
@@ -2016,7 +2021,7 @@ html[data-theme="dark"] .notice {
       linear-gradient(0deg, #0b2c4388, transparent);
   }
   .hero-copy h1 {
-    font-size: 76px;
+    font-size: 52px;
   }
   .hero-copy > p {
     max-width: 350px;
@@ -2065,7 +2070,7 @@ html[data-theme="dark"] .notice {
     display: none;
   }
   .journey-copy h3 {
-    font-size: 29px;
+    font-size: 24px;
   }
   .journey-copy p {
     max-width: none;
@@ -2106,7 +2111,7 @@ html[data-theme="dark"] .notice {
     gap: 25px;
   }
   .community-feature h2 {
-    font-size: 40px;
+    font-size: 34px;
   }
   .welcome-panel {
     padding: 25px;
@@ -2270,7 +2275,7 @@ html[data-theme="dark"] .notice {
     padding: 40px 0 87px;
   }
   .hero-copy h1 {
-    font-size: 66px;
+    font-size: 44px;
     margin-top: 24px;
   }
   .hero-copy > .eyebrow {
@@ -2332,7 +2337,7 @@ html[data-theme="dark"] .notice {
     margin-bottom: 22px;
   }
   .section-heading h2 {
-    font-size: 34px;
+    font-size: 28px;
   }
   .section-heading p {
     font-size: 12px;
@@ -2354,7 +2359,7 @@ html[data-theme="dark"] .notice {
     padding: 23px 21px;
   }
   .journey-copy h3 {
-    font-size: 29px;
+    font-size: 24px;
   }
   .journey-copy h3 br {
     display: block;
@@ -2399,7 +2404,7 @@ html[data-theme="dark"] .notice {
     padding: 27px 24px;
   }
   .network-content h2 {
-    font-size: 35px;
+    font-size: 29px;
   }
   .network-stats {
     gap: 42px;
@@ -2409,7 +2414,7 @@ html[data-theme="dark"] .notice {
     width: 33px;
   }
   .network-stats strong {
-    font-size: 47px;
+    font-size: 40px;
   }
   .network-footer {
     align-items: flex-start;
@@ -2423,7 +2428,7 @@ html[data-theme="dark"] .notice {
     gap: 28px;
   }
   .community-feature h2 {
-    font-size: 41px;
+    font-size: 32px;
   }
   .community-feature p {
     font-size: 13px;
@@ -2471,7 +2476,7 @@ html[data-theme="dark"] .notice {
     padding-top: 27px;
   }
   .page-heading h1 {
-    font-size: 44px;
+    font-size: 36px;
   }
   .page-heading p {
     font-size: 13px;
@@ -2526,13 +2531,13 @@ html[data-theme="dark"] .notice {
     bottom: 26px;
   }
   .career-photo h2 {
-    font-size: 38px;
+    font-size: 30px;
   }
   .checklist {
     padding: 23px;
   }
   .checklist h2 {
-    font-size: 33px;
+    font-size: 26px;
   }
   .checklist-items label {
     font-size: 12px;
@@ -2661,7 +2666,7 @@ html[data-theme="dark"] .notice {
     min-height: 200px;
   }
   .brand-story h2 {
-    font-size: 32px;
+    font-size: 26px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

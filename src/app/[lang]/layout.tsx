@@ -1,23 +1,10 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { assetPath, SITE_ORIGIN } from "@/lib/base-path";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const displayFont = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const dynamicParams = false;
 
@@ -79,10 +66,11 @@ export default async function LangLayout({
   return (
     <html
       lang={lang === "pt-br" ? "pt-BR" : "en"}
+      className={fontVariables}
       data-theme="light"
       suppressHydrationWarning
     >
-      <body className={`${bodyFont.variable} ${displayFont.variable}`}>
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html:

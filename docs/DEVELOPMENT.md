@@ -35,7 +35,7 @@ npm run dev -- --port 3001
 
 Não há variáveis próprias lidas por `process.env` em `src` ou na configuração Next atual. Não é necessário criar um `.env` vazio. Destinos externos ficam nos arquivos descritos em [APIs](API.md) e [Conteúdo](CONTENT.md).
 
-As fontes Manrope e Barlow Condensed são obtidas pelo `next/font/google` durante o build e depois servidas pelo aplicativo. Permita o acesso ao Google Fonts na compilação. Consultas VATSIM e envio de reportes exigem saída HTTPS no servidor em execução.
+As fontes Ubuntu, Ubuntu Sans e Ubuntu Sans Mono são obtidas pelo `next/font/google` (`src/lib/fonts.ts`) durante o build e depois servidas estaticamente pelo aplicativo. Permita o acesso ao Google Fonts na compilação. Consultas VATSIM e envio de reportes ocorrem diretamente no navegador.
 
 ## Produção local
 

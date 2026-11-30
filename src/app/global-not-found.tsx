@@ -1,20 +1,7 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Manrope } from "next/font/google";
 import { assetPath, BASE_PATH } from "@/lib/base-path";
+import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
-
-const bodyFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const displayFont = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "404 · Fora da rota | VATBRZ",
@@ -28,8 +15,13 @@ export default function GlobalNotFound() {
   const normalizeLocaleScript = `(function(){try{var base=${JSON.stringify(BASE_PATH)};var p=window.location.pathname;var rel=base&&p.indexOf(base)===0?p.slice(base.length):p;var m=rel.match(/^\\/(pt-br|en)(\\/.*)?$/i);if(m&&m[1]!==m[1].toLowerCase()){window.location.replace(base+'/'+m[1].toLowerCase()+(m[2]||'/')+window.location.search+window.location.hash)}}catch(e){}})();`;
 
   return (
-    <html lang="pt-BR" data-theme="light" suppressHydrationWarning>
-      <body className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html
+      lang="pt-BR"
+      className={fontVariables}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html:

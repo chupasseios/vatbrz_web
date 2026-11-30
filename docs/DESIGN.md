@@ -6,9 +6,9 @@
 
 O portal combina o azul aeronáutico com superfícies claras e um destaque amarelo discreto. A fotografia de simulação, o mapa do Brasil e as referências de frequência dão contexto sem simular instrumentos operacionais.
 
-- Títulos: Barlow Condensed, pesos 500–700.
-- Texto e navegação: Manrope.
-- Dados e referências: fonte monoespaçada do sistema.
+- Títulos: Ubuntu, pesos 400, 500 e 700 (`--font-display`).
+- Texto e navegação: Ubuntu Sans, fonte variável (`--font-body`).
+- Dados e referências: Ubuntu Sans Mono, fonte variável (`--font-mono`).
 - Tokens de cor, espaçamento e estados: início de src/app/globals.css.
 - Tema escuro: o mesmo sistema, com contraste próprio e preferência salva no navegador.
 
@@ -70,7 +70,7 @@ Fonte de verdade: [globals.css](../src/app/globals.css). O tema é selecionado p
 | `--yellow` | `#f4c65b` | Mesmo valor | Destaques |
 | `--radius` | `12px` | Mesmo valor | Raio principal |
 
-As famílias são injetadas por `next/font` em `--font-body` e `--font-display`. `--font-mono` usa Cascadia Code, SFMono-Regular ou Consolas. O corpo parte de 14 px; títulos `h1` usam `clamp(45px, 5vw, 66px)` e `h2` usam `clamp(32px, 3.1vw, 43px)`, com ajustes específicos nas seções.
+As famílias são injetadas por `next/font` em `--font-body` (Ubuntu Sans), `--font-display` (Ubuntu) e `--font-mono` (Ubuntu Sans Mono), centralizadas em `src/lib/fonts.ts`. O corpo parte de 14 px; títulos `h1` usam `clamp(36px, 4.2vw, 54px)` e `h2` usam `clamp(28px, 2.7vw, 38px)`, com ajustes específicos nas seções.
 
 ## Layout e responsividade
 
