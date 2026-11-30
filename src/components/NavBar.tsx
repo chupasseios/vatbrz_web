@@ -79,7 +79,6 @@ export default function NavBar({ lang }: { lang: string }) {
             height={43}
             priority
           />
-          <span>BRASIL</span>
         </Link>
         <nav
           className="desktop-nav"

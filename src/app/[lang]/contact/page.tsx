@@ -75,7 +75,6 @@ export default async function ContactPage({
           "Uma dúvida, uma ideia ou uma ajuda para começar. Encontre o canal certo para falar com a gente.",
           "A question, an idea or some help getting started. Find the right way to reach us.",
         )}
-        icon="headset"
       />
       <div className="container page-body">
         <div className="contact-grid">

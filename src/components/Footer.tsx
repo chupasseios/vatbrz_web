@@ -83,7 +83,14 @@ export default function Footer({ lang }: { lang: string }) {
           </p>
           <span className="footer-signoff">
             BRZ
-            <span className="brazil-mark" aria-hidden="true" />
+            <Image
+              src={assetPath("/assets/flag_brasil.svg")}
+              alt=""
+              width={20}
+              height={14}
+              className="brazil-flag"
+              aria-hidden="true"
+            />
           </span>
         </div>
       </div>

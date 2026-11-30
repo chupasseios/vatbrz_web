@@ -109,7 +109,6 @@ export default function CareerPage({
             ? "Guidance, materials and tools to connect Brazilian airspace."
             : "Plan your route, check conditions and find everything you need to fly online.",
         )}
-        icon={atc ? "tower" : "plane"}
       />
       <div className="container page-body">
         <div className="career-intro">

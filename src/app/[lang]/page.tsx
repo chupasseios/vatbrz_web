@@ -32,7 +32,14 @@ export default async function Home({
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="eyebrow light">
-              <span className="brazil-mark" />
+              <Image
+                src={assetPath("/assets/flag_brasil.svg")}
+                alt=""
+                width={20}
+                height={14}
+                className="brazil-flag"
+                aria-hidden="true"
+              />
               {t(lang, "BEM-VINDO À VATSIM BRASIL", "WELCOME TO VATSIM BRAZIL")}
             </span>
             <h1>

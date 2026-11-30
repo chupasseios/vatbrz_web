@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Icon, { type IconName } from "./Icon";
+import Icon from "./Icon";
 import { t } from "@/lib/portal";
 
 export function ActionLink({
@@ -53,13 +53,11 @@ export function PageHeading({
   label,
   title,
   description,
-  icon,
 }: {
   lang: string;
   label: string;
   title: string;
   description: string;
-  icon: IconName;
 }) {
   return (
     <header className="page-heading">
@@ -74,9 +72,6 @@ export function PageHeading({
             <span className="eyebrow">{label}</span>
             <h1>{title}</h1>
             <p>{description}</p>
-          </div>
-          <div className="page-emblem">
-            <Icon name={icon} size={50} />
           </div>
         </div>
       </div>

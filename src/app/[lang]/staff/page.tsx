@@ -32,7 +32,6 @@ export default async function StaffPage({
           "Conheça os departamentos, entenda o papel de cada área e encontre a equipe certa para ajudar.",
           "Explore our departments, understand each team and find the right people to help.",
         )}
-        icon="users"
       />
       <div className="container page-body">
         <StaffClient

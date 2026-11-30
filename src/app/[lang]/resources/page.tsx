@@ -30,7 +30,6 @@ export default async function ResourcesPage({
           "Suas ferramentas de voo e controle, organizadas em um só lugar.",
           "Your flying and controlling tools, organised in one place.",
         )}
-        icon="compass"
       />
       <div className="container page-body">
         <Suspense

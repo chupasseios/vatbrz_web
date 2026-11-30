@@ -33,7 +33,6 @@ export default async function AtcReportPage({
           "Reconheça um bom atendimento ou conte o que pode melhorar. Seu feedback contribui para a formação dos nossos controladores.",
           "Recognise great service or tell us what could improve. Your feedback helps train our controllers.",
         )}
-        icon="headset"
       />
       <div className="container page-body">
         <AtcReportForm lang={lang} />

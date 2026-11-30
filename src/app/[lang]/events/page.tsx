@@ -33,7 +33,6 @@ export default async function EventsPage({
           "Rotas especiais, aeroportos movimentados e a comunidade reunida na mesma frequência.",
           "Special routes, busy airports and the community together on the same frequency.",
         )}
-        icon="calendar"
       />
       <div className="container page-body">
         <EventsClient lang={lang} />

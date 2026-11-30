@@ -19,7 +19,7 @@ O layout já renderiza `NavBar` e `Footer`. Não adicione uma segunda instância
 
 | Export | Propriedades obrigatórias | Opcionais |
 | --- | --- | --- |
-| `PageHeading` | `lang`, `label`, `title`, `description`, `icon: IconName` | — |
+| `PageHeading` | `lang`, `label`, `title`, `description` | — |
 | `SectionHeading` | `title` | `eyebrow`, `children`, `action` |
 | `ActionLink` | `href`, `children` | `secondary = false`, `className = ""` |
 | `HelpBanner` | `lang` | — |
@@ -35,8 +35,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   return <main id="main-content">
     <PageHeading lang={lang} label={t(lang, "Guias", "Guides")}
       title={t(lang, "Prepare sua sessão", "Prepare your session")}
-      description={t(lang, "Orientações para começar.", "Guidance to get started.")}
-      icon="book" />
+      description={t(lang, "Orientações para começar.", "Guidance to get started.")} />
     <div className="container page-body">
       <SectionHeading title={t(lang, "Materiais", "Materials")}
         action={<ActionLink href={`/${lang}/resources`}>{t(lang, "Ver recursos", "View resources")}</ActionLink>} />

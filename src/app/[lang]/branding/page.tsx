@@ -50,7 +50,6 @@ export default async function BrandingPage({
           "Os arquivos e as cores da VATBRZ para manter nossa comunicação consistente.",
           "VATBRZ files and colours to keep our communication consistent.",
         )}
-        icon="compass"
       />
       <div className="container page-body">
         <section className="brand-showcase">
