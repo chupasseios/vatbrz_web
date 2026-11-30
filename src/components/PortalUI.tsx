@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Icon from "./Icon";
-import { t } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
 
 export function ActionLink({
   href,
@@ -26,6 +26,7 @@ export function ActionLink({
     </Link>
   );
 }
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -48,13 +49,16 @@ export function SectionHeading({
     </div>
   );
 }
+
 export function PageHeading({
   lang,
+  homeLabel,
   label,
   title,
   description,
 }: {
   lang: string;
+  homeLabel: string;
   label: string;
   title: string;
   description: string;
@@ -63,7 +67,7 @@ export function PageHeading({
     <header className="page-heading">
       <div className="container">
         <div className="breadcrumb">
-          <Link href={"/" + lang}>{t(lang, "Início", "Home")}</Link>
+          <Link href={"/" + lang}>{homeLabel}</Link>
           <Icon name="chevron" size={13} />
           <span>{label}</span>
         </div>
@@ -78,26 +82,25 @@ export function PageHeading({
     </header>
   );
 }
-export function HelpBanner({ lang }: { lang: string }) {
+
+export function HelpBanner({
+  lang,
+  dict,
+}: {
+  lang: string;
+  dict: Dictionary["common"]["helpBanner"];
+}) {
   return (
     <aside className="help-banner">
       <div className="icon-box">
         <Icon name="headset" size={25} />
       </div>
       <div>
-        <h3>
-          {t(lang, "Ficou com alguma dúvida?", "Have a question?")}
-        </h3>
-        <p>
-          {t(
-            lang,
-            "Fale com o departamento responsável para tirar dúvidas sobre voo, controle ou eventos.",
-            "Reach the right department for questions about flying, controlling or events.",
-          )}
-        </p>
+        <h3>{dict.title}</h3>
+        <p>{dict.description}</p>
       </div>
       <ActionLink href={"/" + lang + "/contact"} secondary>
-        {t(lang, "Fale com a equipe", "Talk to the team")}
+        {dict.cta}
       </ActionLink>
     </aside>
   );

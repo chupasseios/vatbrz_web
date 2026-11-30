@@ -1,22 +1,27 @@
+import type { Metadata } from "next";
 import Icon, { type IconName } from "@/components/Icon";
 import { ActionLink, PageHeading } from "@/components/PortalUI";
-import { links, t } from "@/lib/portal";
 import { getDictionary } from "@/getDictionary";
+import { links } from "@/lib/portal";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
-}) {
+}): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "Fale conosco", "Contact us") };
+  const dict = await getDictionary(lang);
+  return { title: dict.meta.pages.contact };
 }
+
 export default async function ContactPage({
   params,
 }: {
   params: Promise<{ lang: "pt-br" | "en" }>;
 }) {
   const { lang } = await params;
-  const { contact } = await getDictionary(lang);
+  const dict = await getDictionary(lang);
+  const { contact } = dict;
   const departments: {
     label: string;
     email: string;
@@ -24,57 +29,39 @@ export default async function ContactPage({
     icon: IconName;
   }[] = [
     {
-      label: t(lang, "Atendimento ao membro", "Member support"),
+      label: contact.departments.support.label,
       email: contact.supportEmail,
-      description: t(
-        lang,
-        "Dúvidas gerais e suporte para novos e atuais membros.",
-        "General questions and support for new and existing members.",
-      ),
+      description: contact.departments.support.description,
       icon: "headset",
     },
     {
-      label: t(lang, "Treinamento", "Training"),
+      label: contact.departments.training.label,
       email: contact.trainingEmail,
-      description: t(
-        lang,
-        "Primeiros passos, formação e desenvolvimento na rede.",
-        "First steps, training and development in the network.",
-      ),
+      description: contact.departments.training.description,
       icon: "book",
     },
     {
-      label: t(lang, "Operações", "Operations"),
+      label: contact.departments.ops.label,
       email: contact.opsEmail,
-      description: t(
-        lang,
-        "Procedimentos locais e operação no espaço aéreo brasileiro.",
-        "Local procedures and Brazilian airspace operations.",
-      ),
+      description: contact.departments.ops.description,
       icon: "tower",
     },
     {
-      label: t(lang, "Diretoria", "Leadership"),
+      label: contact.departments.director.label,
       email: contact.directorEmail,
-      description: t(
-        lang,
-        "Assuntos institucionais, sugestões e contato com a direção.",
-        "Institutional matters, suggestions and leadership contact.",
-      ),
+      description: contact.departments.director.description,
       icon: "users",
     },
   ];
+
   return (
     <main id="main-content">
       <PageHeading
         lang={lang}
-        label={t(lang, "Central de ajuda", "Help centre")}
-        title={t(lang, "Fale com a equipe", "Contact the team")}
-        description={t(
-          lang,
-          "Escolha o departamento certo para enviar sua dúvida, sugestão ou pedido de suporte.",
-          "Pick the right department for questions, suggestions or support.",
-        )}
+        homeLabel={dict.common.breadcrumbHome}
+        label={contact.page.label}
+        title={contact.page.title}
+        description={contact.page.description}
       />
       <div className="container page-body">
         <div className="contact-grid">
@@ -82,26 +69,12 @@ export default async function ContactPage({
             <span className="icon-box">
               <Icon name="users" size={28} />
             </span>
-            <h2>
-              {t(lang, "Comunidade VATSIM", "VATSIM community")}
-            </h2>
-            <p>
-              {t(
-                lang,
-                "Participe dos fóruns oficiais da VATSIM para tirar dúvidas, trocar experiências e acompanhar discussões com outros membros.",
-                "Join the official VATSIM forums to ask questions, share experiences and follow discussions with other members.",
-              )}
-            </p>
+            <h2>{contact.community.title}</h2>
+            <p>{contact.community.description}</p>
             <ActionLink href={links.community}>
-              {t(lang, "Acessar a comunidade", "Open the community")}
+              {contact.community.cta}
             </ActionLink>
-            <small>
-              {t(
-                lang,
-                "Para assuntos com a divisão, use o contato do departamento ao lado.",
-                "For division matters, use the department contacts listed here.",
-              )}
-            </small>
+            <small>{contact.community.note}</small>
           </aside>
           <div className="contact-cards">
             {departments.map((d) => (
@@ -124,20 +97,8 @@ export default async function ContactPage({
             <Icon name="mail" />
           </span>
           <div>
-            <h3>
-              {t(
-                lang,
-                "Ajude a equipe a entender seu pedido.",
-                "Help the team understand your request.",
-              )}
-            </h3>
-            <p>
-              {t(
-                lang,
-                "Ao escrever, inclua seu nome, CID e uma descrição do assunto. Nunca envie senhas.",
-                "When writing, include your name, CID and a description of the issue. Never send passwords.",
-              )}
-            </p>
+            <h3>{contact.tips.title}</h3>
+            <p>{contact.tips.description}</p>
           </div>
         </div>
       </div>

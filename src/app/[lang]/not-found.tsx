@@ -1,18 +1,23 @@
 import Link from "next/link";
+import { getDictionarySync } from "@/lib/i18n";
 
 export default function NotFound() {
+  const pt = getDictionarySync("pt-br").common.notFoundPage;
+  const en = getDictionarySync("en").common.notFoundPage;
   return (
     <main id="main-content" className="container page-body">
       <div className="empty-state">
-        <span className="eyebrow">404 · VATBRZ</span>
-        <h1>Fora da rota.</h1>
-        <p>Esta página não foi encontrada. / This page could not be found.</p>
+        <span className="eyebrow">{pt.eyebrow}</span>
+        <h1>{pt.title}</h1>
+        <p>
+          {pt.description} / {en.description}
+        </p>
         <div className="event-actions" style={{ justifyContent: "center" }}>
           <Link className="button" href="/pt-br/">
-            Voltar ao início (PT-BR)
+            {pt.homeLabel}
           </Link>
           <Link className="button button-secondary" href="/en/">
-            Back to home (EN)
+            {en.homeLabel}
           </Link>
         </div>
       </div>

@@ -1,9 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-import { t } from "@/lib/portal";
-export default function ThemeToggle({ lang = "pt-br" }: { lang?: string }) {
+import type { Dictionary } from "@/lib/i18n";
+
+export default function ThemeToggle({
+  lang = "pt-br",
+  labels,
+}: {
+  lang?: string;
+  labels: Dictionary["nav"]["theme"];
+}) {
   const [dark, setDark] = useState(false);
+
   useEffect(() => {
     let stored: string | null = null;
     try {
@@ -16,6 +24,7 @@ export default function ThemeToggle({ lang = "pt-br" }: { lang?: string }) {
     const frame = requestAnimationFrame(() => setDark(isDark));
     return () => cancelAnimationFrame(frame);
   }, [lang]);
+
   const toggle = () => {
     const next = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = next ? "dark" : "light";
@@ -24,16 +33,13 @@ export default function ThemeToggle({ lang = "pt-br" }: { lang?: string }) {
     } catch {}
     setDark(next);
   };
+
   return (
     <button
       type="button"
       className="icon-button"
       onClick={toggle}
-      aria-label={t(
-        lang,
-        dark ? "Ativar tema claro" : "Ativar tema escuro",
-        dark ? "Use light theme" : "Use dark theme",
-      )}
+      aria-label={dark ? labels.toLight : labels.toDark}
     >
       <Icon name={dark ? "sun" : "moon"} size={18} />
     </button>

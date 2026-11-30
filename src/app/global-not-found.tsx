@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { assetPath, BASE_PATH } from "@/lib/base-path";
 import { fontVariables } from "@/lib/fonts";
+import { getDictionarySync } from "@/lib/i18n";
 import "./globals.css";
 
+const ptDict = getDictionarySync("pt-br");
+const enDict = getDictionarySync("en");
+
 export const metadata: Metadata = {
-  title: "404 · Fora da rota | VATBRZ",
-  description:
-    "Esta página não foi encontrada. / This page could not be found.",
+  title: ptDict.meta.pages.notFound,
+  description: `${ptDict.meta.pages.notFoundDescription} / ${enDict.meta.pages.notFoundDescription}`,
 };
 
 export default function GlobalNotFound() {
@@ -15,11 +18,7 @@ export default function GlobalNotFound() {
   const normalizeLocaleScript = `(function(){try{var base=${JSON.stringify(BASE_PATH)};var p=window.location.pathname;var rel=base&&p.indexOf(base)===0?p.slice(base.length):p;var m=rel.match(/^\\/(pt-br|en)(\\/.*)?$/i);if(m&&m[1]!==m[1].toLowerCase()){window.location.replace(base+'/'+m[1].toLowerCase()+(m[2]||'/')+window.location.search+window.location.hash)}}catch(e){}})();`;
 
   return (
-    <html
-      lang="pt-BR"
-      className={fontVariables}
-      suppressHydrationWarning
-    >
+    <html lang="pt-BR" className={fontVariables} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -30,17 +29,18 @@ export default function GlobalNotFound() {
         />
         <main id="main-content" className="container page-body">
           <div className="empty-state">
-            <span className="eyebrow">404 · VATBRZ</span>
-            <h1>Fora da rota.</h1>
+            <span className="eyebrow">{ptDict.common.notFoundPage.eyebrow}</span>
+            <h1>{ptDict.common.notFoundPage.title}</h1>
             <p>
-              Esta página não foi encontrada. / This page could not be found.
+              {ptDict.common.notFoundPage.description} /{" "}
+              {enDict.common.notFoundPage.description}
             </p>
             <div className="event-actions" style={{ justifyContent: "center" }}>
               <a className="button" href={ptUrl}>
-                Voltar ao início (PT-BR)
+                {ptDict.common.notFoundPage.homeLabel}
               </a>
               <a className="button button-secondary" href={enUrl}>
-                Back to home (EN)
+                {enDict.common.notFoundPage.homeLabel}
               </a>
             </div>
           </div>

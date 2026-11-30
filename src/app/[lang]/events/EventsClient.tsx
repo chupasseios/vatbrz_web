@@ -1,21 +1,30 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import DOMPurify from "isomorphic-dompurify";
+import DOMPurify from "dompurify";
 import {
   getBrazilianEventsResult,
   type VatsimEvent,
 } from "@/services/vatsim";
 import Icon from "@/components/Icon";
 import { ActionLink } from "@/components/PortalUI";
-import { t, safeExternalUrl } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
+import { safeExternalUrl } from "@/lib/portal";
+
+function sanitizeExcerpt(html: string) {
+  if (typeof window === "undefined") return "";
+  return DOMPurify.sanitize(html || "", {
+    ALLOWED_TAGS: ["p", "br", "strong", "em"],
+    ALLOWED_ATTR: [],
+  });
+}
 
 function sanitizeBriefing(html: string) {
+  if (typeof window === "undefined") return "";
   const clean = DOMPurify.sanitize(html || "", {
     FORBID_TAGS: ["style", "iframe", "form", "input", "button"],
     FORBID_ATTR: ["style"],
   });
-  if (typeof DOMParser === "undefined") return clean;
   const doc = new DOMParser().parseFromString(clean, "text/html");
   for (const link of doc.querySelectorAll("a[href]")) {
     const href = link.getAttribute("href") || "";
@@ -27,7 +36,13 @@ function sanitizeBriefing(html: string) {
   return doc.body.innerHTML;
 }
 
-export default function EventsClient({ lang }: { lang: string }) {
+export default function EventsClient({
+  lang,
+  dict,
+}: {
+  lang: string;
+  dict: Dictionary["events"];
+}) {
   const [allEvents, setAllEvents] = useState<VatsimEvent[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
@@ -46,26 +61,48 @@ export default function EventsClient({ lang }: { lang: string }) {
       setReferenceTime(result.referenceTime);
       setStatus(result.unavailable ? "error" : "ready");
     };
-    load();
+    void load();
     return () => abort.abort();
   }, [attempt]);
 
-  const events = allEvents.filter(
-    (e) =>
-      filter === "all" ||
-      (filter === "live"
-        ? Date.parse(e.start_time) <= referenceTime
-        : Date.parse(e.start_time) > referenceTime),
+  const preparedEvents = useMemo(
+    () =>
+      allEvents.map((event) => ({
+        event,
+        startMs: Date.parse(event.start_time),
+        safeBanner: event.banner ? safeExternalUrl(event.banner) : undefined,
+        safeLink: safeExternalUrl(event.link),
+        excerptHtml: sanitizeExcerpt(event.short_description),
+        briefingHtml: sanitizeBriefing(event.description),
+      })),
+    [allEvents],
   );
 
-  const date = (value: string) =>
-    new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "pt-BR", {
-      day: "2-digit",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: zone,
-    }).format(new Date(value));
+  const events = useMemo(
+    () =>
+      preparedEvents.filter(
+        ({ startMs }) =>
+          filter === "all" ||
+          (filter === "live"
+            ? startMs <= referenceTime
+            : startMs > referenceTime),
+      ),
+    [preparedEvents, filter, referenceTime],
+  );
+
+  const dateFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "pt-BR", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: zone,
+      }),
+    [lang, zone],
+  );
+
+  const formatDate = (value: string) => dateFormatter.format(new Date(value));
 
   const calendar = (event: VatsimEvent) => {
     const description =
@@ -103,13 +140,14 @@ export default function EventsClient({ lang }: { lang: string }) {
       "END:VEVENT",
       "END:VCALENDAR",
     ];
+    const encoder = new TextEncoder();
     // Fold by UTF-8 byte length as required by iCalendar, without splitting a character.
     const fold = (line: string) => {
       let out = "",
         current = "",
         length = 0;
       for (const char of line) {
-        const bytes = new TextEncoder().encode(char).length;
+        const bytes = encoder.encode(char).length;
         if (length + bytes > 74) {
           out += current + "\r\n";
           current = " ";
@@ -129,20 +167,17 @@ export default function EventsClient({ lang }: { lang: string }) {
     anchor.href = url;
     anchor.download = "vatbrz-event-" + event.id + ".ics";
     anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
     <>
       <div className="events-toolbar">
-        <div
-          className="filter-row"
-          aria-label={t(lang, "Filtrar eventos", "Filter events")}
-        >
+        <div className="filter-row" aria-label={dict.filterAria}>
           {[
-            ["all", t(lang, "Todos os eventos", "All events")],
-            ["live", t(lang, "Em andamento", "In progress")],
-            ["upcoming", t(lang, "Próximos", "Upcoming")],
+            ["all", dict.filters.all],
+            ["live", dict.filters.live],
+            ["upcoming", dict.filters.upcoming],
           ].map(([id, label]) => (
             <button
               type="button"
@@ -156,27 +191,19 @@ export default function EventsClient({ lang }: { lang: string }) {
         </div>
         <label className="timezone-select">
           <Icon name="clock" size={16} />
-          {t(lang, "Horários em", "Times in")}
+          {dict.timesIn}
           <select value={zone} onChange={(e) => setZone(e.target.value)}>
-            <option value="America/Sao_Paulo">
-              {t(lang, "Brasília (UTC−3)", "Brasília (UTC−3)")}
-            </option>
-            <option value="UTC">UTC / Zulu</option>
+            <option value="America/Sao_Paulo">{dict.timezoneBrasilia}</option>
+            <option value="UTC">{dict.timezoneUtc}</option>
           </select>
         </label>
       </div>
       <p className="result-count" role="status">
         {status === "loading"
-          ? t(
-              lang,
-              "Consultando a agenda na VATSIM…",
-              "Checking the VATSIM calendar…",
-            )
-          : `${events.length} ${t(
-              lang,
-              events.length === 1 ? "evento encontrado" : "eventos encontrados",
-              events.length === 1 ? "event found" : "events found",
-            )}`}
+          ? dict.checking
+          : `${events.length} ${
+              events.length === 1 ? dict.countSingular : dict.countPlural
+            }`}
       </p>
       {status === "loading" ? (
         <div className="empty-state" aria-busy="true">
@@ -185,16 +212,10 @@ export default function EventsClient({ lang }: { lang: string }) {
             className="eyebrow"
             style={{ display: "block", marginBottom: 12 }}
           >
-            {t(lang, "AGENDA VATBRZ", "VATBRZ CALENDAR")}
+            {dict.eyebrow}
           </span>
-          <h3>{t(lang, "Carregando eventos…", "Loading events…")}</h3>
-          <p>
-            {t(
-              lang,
-              "Buscando os próximos encontros brasileiros direto da VATSIM.",
-              "Fetching upcoming Brazilian events directly from VATSIM.",
-            )}
-          </p>
+          <h3>{dict.loadingTitle}</h3>
+          <p>{dict.loadingDescription}</p>
         </div>
       ) : events.length === 0 ? (
         <div className="empty-state">
@@ -203,29 +224,11 @@ export default function EventsClient({ lang }: { lang: string }) {
             className="eyebrow"
             style={{ display: "block", marginBottom: 12 }}
           >
-            {t(lang, "AGENDA VATBRZ", "VATBRZ CALENDAR")}
+            {dict.eyebrow}
           </span>
-          <h3>
-            {t(
-              lang,
-              status === "error"
-                ? "A agenda está temporariamente indisponível."
-                : "Nenhum evento neste momento.",
-              status === "error"
-                ? "The calendar is temporarily unavailable."
-                : "No events right now.",
-            )}
-          </h3>
+          <h3>{status === "error" ? dict.errorTitle : dict.emptyTitle}</h3>
           <p>
-            {t(
-              lang,
-              status === "error"
-                ? "Não foi possível consultar a VATSIM. Tente novamente ou confira a agenda oficial."
-                : "Assim que um novo evento brasileiro for publicado, ele aparecerá aqui. Enquanto isso, consulte a agenda global da rede.",
-              status === "error"
-                ? "Could not reach VATSIM. Try again or check the official calendar."
-                : "New Brazilian events will appear here when published. In the meantime, check the network's global calendar.",
-            )}
+            {status === "error" ? dict.errorDescription : dict.emptyDescription}
           </p>
           <div className="event-actions" style={{ justifyContent: "center" }}>
             {status === "error" && (
@@ -238,11 +241,11 @@ export default function EventsClient({ lang }: { lang: string }) {
                 }}
               >
                 <Icon name="refresh" size={16} />
-                {t(lang, "Tentar novamente", "Try again")}
+                {dict.retry}
               </button>
             )}
             <ActionLink href="https://my.vatsim.net/events">
-              {t(lang, "Agenda global VATSIM", "VATSIM global calendar")}
+              {dict.globalCalendar}
             </ActionLink>
             {filter !== "all" && (
               <button
@@ -250,19 +253,22 @@ export default function EventsClient({ lang }: { lang: string }) {
                 className="button button-secondary"
                 onClick={() => setFilter("all")}
               >
-                {t(lang, "Limpar filtro", "Clear filter")}
+                {dict.clearFilter}
               </button>
             )}
           </div>
         </div>
       ) : (
         <div className="event-list">
-          {events.map((event) => {
-            const safeBanner = event.banner
-              ? safeExternalUrl(event.banner)
-              : undefined;
-            const safeLink = safeExternalUrl(event.link);
-            return (
+          {events.map(
+            ({
+              event,
+              startMs,
+              safeBanner,
+              safeLink,
+              excerptHtml,
+              briefingHtml,
+            }) => (
               <article
                 className="event-card"
                 key={event.id}
@@ -283,32 +289,24 @@ export default function EventsClient({ lang }: { lang: string }) {
                 </div>
                 <div className="event-content">
                   <span className="eyebrow">
-                    {Date.parse(event.start_time) <= referenceTime
-                      ? t(lang, "EM ANDAMENTO", "IN PROGRESS")
-                      : t(lang, "PRÓXIMO ENCONTRO", "UPCOMING EVENT")}
+                    {startMs <= referenceTime
+                      ? dict.statusLive
+                      : dict.statusUpcoming}
                   </span>
                   <h2>{event.name}</h2>
                   <div
                     className="event-excerpt"
-                    dangerouslySetInnerHTML={{
-                      __html: DOMPurify.sanitize(
-                        event.short_description || "",
-                        {
-                          ALLOWED_TAGS: ["p", "br", "strong", "em"],
-                          ALLOWED_ATTR: [],
-                        },
-                      ),
-                    }}
+                    dangerouslySetInnerHTML={{ __html: excerptHtml }}
                   />
                   <div className="event-meta">
                     <span>
                       <Icon name="calendar" size={16} />
-                      {date(event.start_time)}
+                      {formatDate(event.start_time)}
                     </span>
                     <span>
                       <Icon name="clock" size={16} />
-                      {t(lang, "Até ", "Until ")}
-                      {date(event.end_time)}
+                      {dict.untilPrefix}
+                      {formatDate(event.end_time)}
                     </span>
                   </div>
                   <div className="event-airports">
@@ -318,9 +316,7 @@ export default function EventsClient({ lang }: { lang: string }) {
                   </div>
                   <div className="event-actions">
                     {safeLink && (
-                      <ActionLink href={safeLink}>
-                        {t(lang, "Página do evento", "Event page")}
-                      </ActionLink>
+                      <ActionLink href={safeLink}>{dict.eventPage}</ActionLink>
                     )}
                     <button
                       type="button"
@@ -328,28 +324,20 @@ export default function EventsClient({ lang }: { lang: string }) {
                       onClick={() => calendar(event)}
                     >
                       <Icon name="download" size={16} />
-                      {t(lang, "Salvar no calendário", "Save to calendar")}
+                      {dict.saveToCalendar}
                     </button>
                   </div>
                 </div>
                 <details className="event-details">
-                  <summary>
-                    {t(
-                      lang,
-                      "Briefing e informações do evento",
-                      "Event briefing and details",
-                    )}
-                  </summary>
+                  <summary>{dict.briefingSummary}</summary>
                   <div
                     className="event-description"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeBriefing(event.description || ""),
-                    }}
+                    dangerouslySetInnerHTML={{ __html: briefingHtml }}
                   />
                 </details>
               </article>
-            );
-          })}
+            ),
+          )}
         </div>
       )}
     </>

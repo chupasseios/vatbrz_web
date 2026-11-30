@@ -22,6 +22,8 @@ function load(
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
+      resolveJsonModule: true,
     },
   }).outputText;
   vm.runInNewContext(
@@ -35,13 +37,24 @@ function load(
       Date,
       fetch: fetchMock,
       require: (name) => {
-        if (name.startsWith("@/"))
-          return load("src/" + name.slice(2) + ".ts", fetchMock);
-        if (name.startsWith("./"))
-          return load(
-            path.join(path.dirname(file), name + ".ts"),
-            fetchMock,
-          );
+        if (name.startsWith("@/")) {
+          const target = "src/" + name.slice(2);
+          if (target.endsWith(".json")) {
+            return JSON.parse(
+              fs.readFileSync(path.resolve(testDirectory, "..", target), "utf8"),
+            );
+          }
+          return load(target + ".ts", fetchMock);
+        }
+        if (name.startsWith("./")) {
+          const target = path.join(path.dirname(file), name);
+          if (target.endsWith(".json")) {
+            return JSON.parse(
+              fs.readFileSync(path.resolve(testDirectory, "..", target), "utf8"),
+            );
+          }
+          return load(target + ".ts", fetchMock);
+        }
         throw new Error("Unexpected import: " + name);
       },
     },

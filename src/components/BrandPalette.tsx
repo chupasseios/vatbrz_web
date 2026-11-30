@@ -1,16 +1,23 @@
 "use client";
 import { useState } from "react";
-import { t } from "@/lib/portal";
-const colors = [
-  ["Azul institucional", "Brand navy", "#050A2D"],
-  ["Azul primário", "Primary blue", "#010EDB"],
-  ["Azul de apoio", "Supporting blue", "#0054DB"],
-  ["Verde", "Green", "#0DDB6E"],
-  ["Amarelo", "Yellow", "#FEDF00"],
+import type { Dictionary } from "@/lib/i18n";
+
+const COLOR_SWATCHES: [keyof Dictionary["branding"]["palette"]["colors"], string][] = [
+  ["navy", "#050A2D"],
+  ["primaryBlue", "#010EDB"],
+  ["supportingBlue", "#0054DB"],
+  ["green", "#0DDB6E"],
+  ["yellow", "#FEDF00"],
 ];
-export default function BrandPalette({ lang }: { lang: string }) {
+
+export default function BrandPalette({
+  dict,
+}: {
+  dict: Dictionary["branding"]["palette"];
+}) {
   const [copied, setCopied] = useState("");
   const [error, setError] = useState(false);
+
   const copy = async (hex: string) => {
     try {
       await navigator.clipboard.writeText(hex);
@@ -20,22 +27,21 @@ export default function BrandPalette({ lang }: { lang: string }) {
       setError(true);
     }
   };
+
   return (
     <>
       <div className="palette-grid">
-        {colors.map(([pt, en, hex]) => (
+        {COLOR_SWATCHES.map(([key, hex]) => (
           <article className="color-card panel" key={hex}>
             <div className="color-swatch" style={{ background: hex }} />
             <div className="color-info">
-              <h3>{t(lang, pt, en)}</h3>
+              <h3>{dict.colors[key]}</h3>
               <button
                 type="button"
                 onClick={() => copy(hex)}
-                aria-label={t(lang, "Copiar cor ", "Copy colour ") + hex}
+                aria-label={dict.copyAriaPrefix + hex}
               >
-                {copied === hex
-                  ? t(lang, "Copiado ✓", "Copied ✓")
-                  : hex + " ↗"}
+                {copied === hex ? dict.copiedBadge : hex + " ↗"}
               </button>
             </div>
           </article>
@@ -47,13 +53,9 @@ export default function BrandPalette({ lang }: { lang: string }) {
         style={{ minHeight: 24, marginTop: 10 }}
       >
         {error
-          ? t(
-              lang,
-              "Não foi possível copiar. Selecione o código da cor manualmente.",
-              "Could not copy. Select the colour code manually.",
-            )
+          ? dict.copyError
           : copied
-            ? t(lang, "Cor copiada: ", "Colour copied: ") + copied
+            ? dict.copiedStatusPrefix + copied
             : ""}
       </p>
     </>

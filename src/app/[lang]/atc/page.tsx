@@ -1,18 +1,23 @@
+import type { Metadata } from "next";
 import CareerPage from "@/components/CareerPage";
-import { t } from "@/lib/portal";
+import { getDictionary } from "@/getDictionary";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
-}) {
+}): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "Área do controlador", "Controller hub") };
+  const dict = await getDictionary(lang);
+  return { title: dict.meta.pages.atc };
 }
+
 export default async function AtcPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  return <CareerPage lang={lang} atc />;
+  const dict = await getDictionary(lang);
+  return <CareerPage lang={lang} dict={dict} atc />;
 }

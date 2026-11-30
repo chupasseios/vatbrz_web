@@ -1,55 +1,55 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Icon from "@/components/Icon";
 import BrandPalette from "@/components/BrandPalette";
 import { PageHeading, SectionHeading, HelpBanner } from "@/components/PortalUI";
+import { getDictionary } from "@/getDictionary";
 import { assetPath } from "@/lib/base-path";
-import { t } from "@/lib/portal";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
-}) {
+}): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "Identidade visual", "Brand assets") };
+  const dict = await getDictionary(lang);
+  return { title: dict.meta.pages.branding };
 }
+
 export default async function BrandingPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  const dict = await getDictionary(lang);
+  const { branding } = dict;
   const logos = [
     {
       file: "vatbrz_logodark",
-      label: t(lang, "Versão escura", "Dark version"),
+      label: branding.files.dark,
       bg: "#eff4f7",
     },
     {
       file: "vatbrz_logowhite",
-      label: t(lang, "Versão branca", "White version"),
+      label: branding.files.white,
       bg: "#050A2D",
     },
     {
       file: "vatbrz_logoblue",
-      label: t(lang, "Versão azul", "Blue version"),
+      label: branding.files.blue,
       bg: "#fff",
     },
   ];
+
   return (
     <main id="main-content">
       <PageHeading
         lang={lang}
-        label={t(lang, "Identidade visual", "Brand assets")}
-        title={t(
-          lang,
-          "Identidade visual da VATBRZ",
-          "VATBRZ brand assets",
-        )}
-        description={t(
-          lang,
-          "Logotipos oficiais e paleta de cores da divisão para download.",
-          "Official division logos and colour palette for download.",
-        )}
+        homeLabel={dict.common.breadcrumbHome}
+        label={branding.page.label}
+        title={branding.page.title}
+        description={branding.page.description}
       />
       <div className="container page-body">
         <section className="brand-showcase">
@@ -59,37 +59,22 @@ export default async function BrandingPage({
               alt="VATBRZ"
               width={350}
               height={116}
-              priority
+              preload
+              loading="eager"
             />
           </div>
           <div className="brand-story">
-            <span className="eyebrow">VATBRZ · BRAND ASSETS</span>
-            <h2>
-              {t(lang, "Sobre a marca", "About the mark")}
-            </h2>
-            <p>
-              {t(
-                lang,
-                "O logotipo combina o Cruzeiro do Sul com trilhas de radar, representando a aviação virtual no Brasil.",
-                "The logo combines the Southern Cross with radar tracks to represent virtual aviation in Brazil.",
-              )}
-            </p>
+            <span className="eyebrow">{branding.story.eyebrow}</span>
+            <h2>{branding.story.title}</h2>
+            <p>{branding.story.description}</p>
           </div>
         </section>
         <section className="content-section">
           <SectionHeading
-            eyebrow={t(lang, "ARQUIVOS DA MARCA", "BRAND FILES")}
-            title={t(
-              lang,
-              "Arquivos para download",
-              "Downloadable files",
-            )}
+            eyebrow={branding.files.eyebrow}
+            title={branding.files.title}
           >
-            {t(
-              lang,
-              "Baixe em SVG para uso vetorial ou em PNG com fundo transparente.",
-              "Download SVG for vector use or PNG with a transparent background.",
-            )}
+            {branding.files.description}
           </SectionHeading>
           <div className="logo-grid">
             {logos.map((logo) => (
@@ -124,60 +109,25 @@ export default async function BrandingPage({
         </section>
         <section className="content-section">
           <SectionHeading
-            eyebrow={t(lang, "PALETA DA MARCA", "BRAND PALETTE")}
-            title={t(
-              lang,
-              "As cores que nos representam.",
-              "The colours that represent us.",
-            )}
+            eyebrow={branding.palette.eyebrow}
+            title={branding.palette.title}
           >
-            {t(
-              lang,
-              "Clique no código para copiar a cor.",
-              "Click a code to copy the colour.",
-            )}
+            {branding.palette.description}
           </SectionHeading>
-          <BrandPalette lang={lang} />
+          <BrandPalette dict={branding.palette} />
         </section>
         <section className="content-section">
-          <SectionHeading
-            title={t(lang, "Boas práticas de uso", "Usage guidelines")}
-          />
+          <SectionHeading title={branding.guidelines.title} />
           <div className="brand-guidelines">
-            {[
-              [
-                t(lang, "Preserve a proporção", "Preserve proportions"),
-                t(
-                  lang,
-                  "Redimensione a marca sem esticar, inclinar ou alterar os elementos do arquivo.",
-                  "Resize the mark without stretching, tilting or changing its elements.",
-                ),
-              ],
-              [
-                t(lang, "Dê espaço à marca", "Give the mark space"),
-                t(
-                  lang,
-                  "Mantenha uma área livre ao redor para que ela continue legível em qualquer aplicação.",
-                  "Leave a clear area around the mark to keep it legible in every application.",
-                ),
-              ],
-              [
-                t(lang, "Escolha o contraste", "Choose contrast"),
-                t(
-                  lang,
-                  "Prefira a versão branca em fundos escuros e as versões azul ou escura em fundos claros.",
-                  "Use the white version on dark backgrounds and blue or dark versions on light backgrounds.",
-                ),
-              ],
-            ].map(([title, text]) => (
+            {branding.guidelines.items.map(({ title, description }) => (
               <div key={title}>
                 <h3>{title}</h3>
-                <p>{text}</p>
+                <p>{description}</p>
               </div>
             ))}
           </div>
         </section>
-        <HelpBanner lang={lang} />
+        <HelpBanner lang={lang} dict={dict.common.helpBanner} />
       </div>
     </main>
   );

@@ -34,8 +34,8 @@ public/                        Assets estáticos otimizados, logos e .nojekyll
 src/
   app/                         Root layout, redirect raiz, 404 global, CSS e rotas /[lang]
   components/                  Componentes compartilhados e seletores de data/hora
-  dictionaries/                Contatos e FAQ (pt-br.json e en.json)
-  lib/                         basePath, fontes, catálogo de recursos, VATSIM live e reporte ATC
+  dictionaries/                Todos os textos e traduções (pt-br.json e en.json)
+  lib/                         basePath, fontes, i18n, recursos, VATSIM live e reporte ATC
   services/                    Filtro de eventos VATSIM e dados da equipe
 tests/                         Testes unitários isolados (sem chamadas externas)
 ```

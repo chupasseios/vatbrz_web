@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import HtmlLangSync from "@/components/HtmlLangSync";
 import NavBar from "@/components/NavBar";
+import { getDictionary } from "@/getDictionary";
 import { assetPath, SITE_ORIGIN } from "@/lib/base-path";
 
 export const dynamicParams = false;
@@ -18,17 +19,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const isEn = lang === "en";
+  const dict = await getDictionary(lang);
   return {
     metadataBase: new URL(SITE_ORIGIN),
     title: {
-      default: isEn
-        ? "VATBRZ | Brazil on your frequency"
-        : "VATBRZ | O Brasil na sua frequência",
-      template: "%s | VATBRZ",
+      default: dict.meta.defaultTitle,
+      template: dict.meta.titleTemplate,
     },
-    description: isEn
-      ? "The Brazilian division of VATSIM. Resources for pilots and controllers, division events and virtual aviation community."
-      : "A divisão brasileira da VATSIM. Recursos para pilotos e controladores, eventos da divisão e comunidade de aviação virtual.",
+    description: dict.meta.description,
     alternates: {
       languages: {
         "pt-BR": assetPath("/pt-br/"),
@@ -44,9 +42,7 @@ export async function generateMetadata({
           url: assetPath("/assets/og-home.jpg"),
           width: 1200,
           height: 630,
-          alt: isEn
-            ? "Virtual aviation in Brazil"
-            : "Aviação virtual no Brasil",
+          alt: dict.meta.ogAlt,
         },
       ],
     },
@@ -62,15 +58,16 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   if (!["pt-br", "en"].includes(lang)) notFound();
+  const dict = await getDictionary(lang);
   return (
     <>
       <HtmlLangSync lang={lang} />
       <a href="#main-content" className="skip-link">
-        {lang === "en" ? "Skip to content" : "Pular para o conteúdo"}
+        {dict.common.skipToContent}
       </a>
-      <NavBar lang={lang} />
+      <NavBar lang={lang} dict={dict.nav} />
       {children}
-      <Footer lang={lang} />
+      <Footer lang={lang} dict={dict.footer} />
     </>
   );
 }

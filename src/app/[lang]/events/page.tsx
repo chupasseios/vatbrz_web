@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EventsClient from "./EventsClient";
 import { PageHeading, HelpBanner } from "@/components/PortalUI";
-import { t } from "@/lib/portal";
+import { getDictionary } from "@/getDictionary";
 
 export async function generateMetadata({
   params,
@@ -9,7 +9,8 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: t(lang, "Agenda de eventos", "Events calendar") };
+  const dict = await getDictionary(lang);
+  return { title: dict.meta.pages.events };
 }
 
 export default async function EventsPage({
@@ -18,25 +19,19 @@ export default async function EventsPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  const dict = await getDictionary(lang);
   return (
     <main id="main-content">
       <PageHeading
         lang={lang}
-        label={t(lang, "Agenda de eventos", "Events calendar")}
-        title={t(
-          lang,
-          "Próximos eventos da divisão",
-          "Upcoming division events",
-        )}
-        description={t(
-          lang,
-          "Veja os próximos voos em grupo e eventos com controle publicados na VATSIM Brasil.",
-          "See upcoming group flights and staffed events published by VATSIM Brazil.",
-        )}
+        homeLabel={dict.common.breadcrumbHome}
+        label={dict.events.page.label}
+        title={dict.events.page.title}
+        description={dict.events.page.description}
       />
       <div className="container page-body">
-        <EventsClient lang={lang} />
-        <HelpBanner lang={lang} />
+        <EventsClient lang={lang} dict={dict.events} />
+        <HelpBanner lang={lang} dict={dict.common.helpBanner} />
       </div>
     </main>
   );

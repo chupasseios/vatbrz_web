@@ -6,14 +6,21 @@ import { Suspense, useRef, useState } from "react";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import { assetPath } from "@/lib/base-path";
-import { links, t } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
+import { links } from "@/lib/portal";
 
 function LanguageSwitcher({
   otherLang,
   otherPath,
+  ariaLabel,
+  label,
+  onSelect,
 }: {
   otherLang: string;
   otherPath: string;
+  ariaLabel: string;
+  label: string;
+  onSelect: () => void;
 }) {
   const searchParams = useSearchParams();
   const query = searchParams.toString();
@@ -24,26 +31,31 @@ function LanguageSwitcher({
       href={href}
       hrefLang={otherLang}
       lang={otherLang}
-      aria-label={
-        otherLang === "en" ? "Switch to English" : "Mudar para português"
-      }
+      aria-label={ariaLabel}
+      onClick={onSelect}
     >
-      {otherLang === "en" ? "EN" : "PT"}
+      {label}
     </Link>
   );
 }
 
-export default function NavBar({ lang }: { lang: string }) {
+export default function NavBar({
+  lang,
+  dict,
+}: {
+  lang: string;
+  dict: Dictionary["nav"];
+}) {
   const pathname = usePathname() || "/" + lang;
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const pages = [
-    ["", t(lang, "Início", "Home")],
-    ["piloto", t(lang, "Pilotos", "Pilots")],
-    ["atc", "ATC"],
-    ["events", t(lang, "Eventos", "Events")],
-    ["resources", t(lang, "Recursos", "Resources")],
-    ["staff", t(lang, "Nossa equipe", "Our team")],
+    ["", dict.home],
+    ["piloto", dict.pilots],
+    ["atc", dict.atc],
+    ["events", dict.events],
+    ["resources", dict.resources],
+    ["staff", dict.staff],
   ];
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const isCurrent = (path: string) => {
@@ -69,7 +81,7 @@ export default function NavBar({ lang }: { lang: string }) {
         <Link
           href={"/" + lang}
           className="brand"
-          aria-label={t(lang, "VATBRZ: início", "VATBRZ: home")}
+          aria-label={dict.brandAria}
           onClick={() => setOpen(false)}
         >
           <Image
@@ -77,13 +89,11 @@ export default function NavBar({ lang }: { lang: string }) {
             alt="VATBRZ"
             width={128}
             height={43}
-            priority
+            preload
+            loading="eager"
           />
         </Link>
-        <nav
-          className="desktop-nav"
-          aria-label={t(lang, "Navegação principal", "Main navigation")}
-        >
+        <nav className="desktop-nav" aria-label={dict.mainNavAria}>
           {pages.map(([path, label]) => (
             <Link
               href={"/" + lang + (path ? "/" + path : "")}
@@ -95,7 +105,7 @@ export default function NavBar({ lang }: { lang: string }) {
           ))}
         </nav>
         <div className="nav-actions">
-          <ThemeToggle lang={lang} />
+          <ThemeToggle lang={lang} labels={dict.theme} />
           <Suspense
             fallback={
               <Link
@@ -103,17 +113,20 @@ export default function NavBar({ lang }: { lang: string }) {
                 href={otherPath}
                 hrefLang={otherLang}
                 lang={otherLang}
-                aria-label={
-                  otherLang === "en"
-                    ? "Switch to English"
-                    : "Mudar para português"
-                }
+                aria-label={dict.switchLanguageAria}
+                onClick={() => setOpen(false)}
               >
-                {otherLang === "en" ? "EN" : "PT"}
+                {dict.switchLanguageLabel}
               </Link>
             }
           >
-            <LanguageSwitcher otherLang={otherLang} otherPath={otherPath} />
+            <LanguageSwitcher
+              otherLang={otherLang}
+              otherPath={otherPath}
+              ariaLabel={dict.switchLanguageAria}
+              label={dict.switchLanguageLabel}
+              onSelect={() => setOpen(false)}
+            />
           </Suspense>
           <a
             className="member-button"
@@ -121,7 +134,7 @@ export default function NavBar({ lang }: { lang: string }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t(lang, "Área do membro", "Member area")}
+            {dict.memberArea}
             <Icon name="external" size={14} />
           </a>
           <button
@@ -130,12 +143,8 @@ export default function NavBar({ lang }: { lang: string }) {
             className="icon-button menu-toggle"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={t(
-              lang,
-              open ? "Fechar menu" : "Abrir menu",
-              open ? "Close menu" : "Open menu",
-            )}
-            onClick={() => setOpen(!open)}
+            aria-label={open ? dict.closeMenu : dict.openMenu}
+            onClick={() => setOpen((current) => !current)}
           >
             <Icon name={open ? "close" : "menu"} />
           </button>
@@ -145,7 +154,7 @@ export default function NavBar({ lang }: { lang: string }) {
         <nav
           id="mobile-menu"
           className="mobile-menu"
-          aria-label={t(lang, "Menu principal", "Main menu")}
+          aria-label={dict.mobileMenuAria}
         >
           {pages.map(([path, label]) => (
             <Link
@@ -159,7 +168,7 @@ export default function NavBar({ lang }: { lang: string }) {
             </Link>
           ))}
           <a href={links.account} target="_blank" rel="noopener noreferrer">
-            {t(lang, "Área do membro", "Member area")}
+            {dict.memberArea}
             <Icon name="external" size={16} />
           </a>
         </nav>

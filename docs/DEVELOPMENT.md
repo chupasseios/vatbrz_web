@@ -4,7 +4,7 @@
 
 ## Ambiente local
 
-Use Node.js **22.13+ (linha 22) ou 24+** e npm (`isomorphic-dompurify` e `jsdom` exigem essas versões).
+Use Node.js **22+** (ou 20 LTS+) e npm.
 
 ```sh
 npm ci
@@ -39,6 +39,7 @@ A suíte em `tests/` usa `node:test` com módulos TypeScript executados em conte
 | --- | --- |
 | [atc-report.test.mjs](../tests/atc-report.test.mjs) | Limites de CID, datas válidas, hora UTC, indicativo ATC, mapeamento para Google Forms e envio único `no-cors` sem reenvio em erro |
 | [date-time.test.mjs](../tests/date-time.test.mjs) | Datas inválidas, anos bissextos, mudança de mês/ano, grade semanal e meia-noite em UTC/Brasília |
+| [dictionaries.test.mjs](../tests/dictionaries.test.mjs) | Paridade completa de chaves, tipos e arrays entre `pt-br.json` e `en.json` sem valores vazios |
 | [vatsim.test.mjs](../tests/vatsim.test.mjs) | Filtro regional de pilotos e ATC no Brasil, timestamps inválidos e ordenação/filtro de eventos mesmo sem campo `airports` |
 
 ## Problemas frequentes no Windows

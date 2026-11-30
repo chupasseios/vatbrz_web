@@ -1,30 +1,45 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
-import { getResources, t, type Resource } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
+import { getResources, type Resource } from "@/lib/portal";
 
 const validCategories = ["all", "pilot", "atc", "community", "favorites"];
 
-function resourceHost(href: string, lang: string) {
-  if (!href.startsWith("https://")) {
-    return t(lang, "Neste portal", "On this portal");
-  }
+function normalizeText(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function resourceHost(
+  href: string,
+  onThisPortal: string,
+  externalLink: string,
+) {
+  if (!href.startsWith("https://")) return onThisPortal;
   try {
     return new URL(href).hostname.replace(/^www\./, "");
   } catch {
-    return t(lang, "Link externo", "External link");
+    return externalLink;
   }
 }
 
-function categoryLabel(category: Resource["category"], lang: string) {
-  if (category === "pilot") return t(lang, "Pilotos", "Pilots");
-  if (category === "atc") return "ATC";
-  return t(lang, "Comunidade", "Community");
-}
-
-export default function ResourceDirectory({ lang }: { lang: string }) {
+export default function ResourceDirectory({
+  lang,
+  dict,
+  common,
+}: {
+  lang: string;
+  dict: Dictionary["resources"];
+  common: Pick<
+    Dictionary["common"],
+    "open" | "access" | "onThisPortal" | "externalLink"
+  >;
+}) {
   const searchParams = useSearchParams();
   const paramQuery = searchParams.get("q") || "";
   const rawCategory = searchParams.get("category") || "all";
@@ -71,40 +86,67 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
     } catch {}
   };
 
-  const normalize = (value: string) =>
-    value
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-
-  const allResources = getResources(lang);
-  const matchesQuery = (resource: Resource) =>
-    normalize(
-      resource.title + resource.description + resource.provider,
-    ).includes(normalize(query));
-
-  const queryMatches = allResources.filter(matchesQuery);
-  const resources = queryMatches.filter(
-    (resource) =>
-      category === "all" ||
-      category === resource.category ||
-      (category === "favorites" && favorites.includes(resource.id)),
+  const indexedResources = useMemo(
+    () =>
+      getResources(lang, dict.items).map((resource) => ({
+        resource,
+        searchText: normalizeText(
+          `${resource.title} ${resource.description} ${resource.provider}`,
+        ),
+        host: resourceHost(
+          resource.href,
+          common.onThisPortal,
+          common.externalLink,
+        ),
+      })),
+    [lang, dict.items, common.onThisPortal, common.externalLink],
   );
 
-  const countByCategory = (id: string) => {
-    if (id === "all") return queryMatches.length;
-    if (id === "favorites") {
-      return queryMatches.filter((r) => favorites.includes(r.id)).length;
-    }
-    return queryMatches.filter((r) => r.category === id).length;
-  };
+  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
-  const categories = [
-    ["all", t(lang, "Todos", "All")],
-    ["pilot", t(lang, "Pilotos", "Pilots")],
-    ["atc", "ATC"],
-    ["community", t(lang, "Comunidade", "Community")],
-    ["favorites", t(lang, "Favoritos", "Favorites")],
+  const queryMatches = useMemo(() => {
+    const needle = normalizeText(query);
+    if (!needle) return indexedResources;
+    return indexedResources.filter((entry) =>
+      entry.searchText.includes(needle),
+    );
+  }, [indexedResources, query]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      all: queryMatches.length,
+      pilot: 0,
+      atc: 0,
+      community: 0,
+      favorites: 0,
+    };
+    for (const { resource } of queryMatches) {
+      counts[resource.category]++;
+      if (favoriteSet.has(resource.id)) counts.favorites++;
+    }
+    return counts;
+  }, [queryMatches, favoriteSet]);
+
+  const resources = useMemo(
+    () =>
+      queryMatches.filter(({ resource }) =>
+        category === "all"
+          ? true
+          : category === "favorites"
+            ? favoriteSet.has(resource.id)
+            : category === resource.category,
+      ),
+    [queryMatches, category, favoriteSet],
+  );
+
+  const categoryLabel = (cat: Resource["category"]) => dict.categories[cat];
+
+  const categories: [keyof Dictionary["resources"]["categories"], string][] = [
+    ["all", dict.categories.all],
+    ["pilot", dict.categories.pilot],
+    ["atc", dict.categories.atc],
+    ["community", dict.categories.community],
+    ["favorites", dict.categories.favorites],
   ];
 
   return (
@@ -112,42 +154,27 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
       <div className="directory-toolbar">
         <label className="search-input">
           <Icon name="search" size={18} />
-          <span className="sr-only">
-            {t(lang, "Buscar recursos", "Search resources")}
-          </span>
+          <span className="sr-only">{dict.directory.searchLabel}</span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t(
-              lang,
-              "Buscar cartas, meteorologia, manuais ou ferramentas...",
-              "Search charts, weather, manuals or tools...",
-            )}
+            placeholder={dict.directory.searchPlaceholder}
           />
           {query && (
             <button
               type="button"
               className="search-clear"
-              aria-label={t(lang, "Limpar busca", "Clear search")}
+              aria-label={dict.directory.clearSearch}
               onClick={() => setQuery("")}
             >
               <Icon name="close" size={15} />
             </button>
           )}
         </label>
-        <span className="muted small">
-          {t(
-            lang,
-            "Favoritos salvos neste navegador.",
-            "Favorites saved in this browser.",
-          )}
-        </span>
+        <span className="muted small">{dict.directory.favoritesNote}</span>
       </div>
-      <div
-        className="filter-row"
-        aria-label={t(lang, "Filtrar recursos", "Filter resources")}
-      >
+      <div className="filter-row" aria-label={dict.directory.filterAria}>
         {categories.map(([id, label]) => (
           <button
             type="button"
@@ -157,24 +184,20 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
           >
             {id === "favorites" && <Icon name="star" size={14} />}
             <span>{label}</span>
-            <span className="filter-count">{countByCategory(id)}</span>
+            <span className="filter-count">{categoryCounts[id]}</span>
           </button>
         ))}
       </div>
       <p className="result-count" role="status">
         {resources.length}{" "}
-        {t(
-          lang,
-          resources.length === 1
-            ? "recurso encontrado"
-            : "recursos encontrados",
-          resources.length === 1 ? "resource found" : "resources found",
-        )}
+        {resources.length === 1
+          ? dict.directory.countSingular
+          : dict.directory.countPlural}
       </p>
       <div className="resource-grid">
-        {resources.map((resource) => {
+        {resources.map(({ resource, host }) => {
           const external = resource.href.startsWith("https://");
-          const isFavorite = favorites.includes(resource.id);
+          const isFavorite = favoriteSet.has(resource.id);
           return (
             <article
               className="resource-card"
@@ -187,7 +210,7 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
                 </span>
                 <div className="resource-card-meta">
                   <span className="resource-badge">
-                    {categoryLabel(resource.category, lang)}
+                    {categoryLabel(resource.category)}
                   </span>
                   <button
                     disabled={!ready}
@@ -197,11 +220,9 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
                     }
                     aria-pressed={isFavorite}
                     aria-label={
-                      t(
-                        lang,
-                        isFavorite ? "Remover favorito: " : "Favoritar: ",
-                        isFavorite ? "Remove favorite: " : "Favorite: ",
-                      ) + resource.title
+                      (isFavorite
+                        ? dict.directory.favoriteRemovePrefix
+                        : dict.directory.favoriteAddPrefix) + resource.title
                     }
                     onClick={() => toggle(resource.id)}
                   >
@@ -222,13 +243,9 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
               </h3>
               <p>{resource.description}</p>
               <div className="resource-card-footer" aria-hidden="true">
-                <span className="resource-host">
-                  {resourceHost(resource.href, lang)}
-                </span>
+                <span className="resource-host">{host}</span>
                 <span className="resource-open">
-                  {external
-                    ? t(lang, "Abrir", "Open")
-                    : t(lang, "Acessar", "Open")}
+                  {external ? common.open : common.access}
                   <Icon name={external ? "external" : "arrow"} size={15} />
                 </span>
               </div>
@@ -240,26 +257,14 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
         <div className="empty-state">
           <Icon name={category === "favorites" ? "star" : "search"} size={32} />
           <h3>
-            {t(
-              lang,
-              category === "favorites"
-                ? "Nenhum favorito salvo ainda."
-                : "Nenhum recurso encontrado.",
-              category === "favorites"
-                ? "No favorites saved yet."
-                : "No resources found.",
-            )}
+            {category === "favorites"
+              ? dict.directory.emptyFavoritesTitle
+              : dict.directory.emptySearchTitle}
           </h3>
           <p>
-            {t(
-              lang,
-              category === "favorites"
-                ? "Clique na estrela de qualquer recurso para fixá-lo aqui."
-                : "Experimente outro termo de busca ou volte para todos os recursos.",
-              category === "favorites"
-                ? "Click the star on any resource to pin it here."
-                : "Try another search term or view all resources.",
-            )}
+            {category === "favorites"
+              ? dict.directory.emptyFavoritesDescription
+              : dict.directory.emptySearchDescription}
           </p>
           <button
             type="button"
@@ -269,7 +274,7 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
               setCategory("all");
             }}
           >
-            {t(lang, "Ver todos os recursos", "See all resources")}
+            {dict.directory.seeAll}
           </button>
         </div>
       )}

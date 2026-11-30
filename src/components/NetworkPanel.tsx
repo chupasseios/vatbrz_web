@@ -1,40 +1,66 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { ActionLink } from "./PortalUI";
 import { assetPath } from "@/lib/base-path";
-import { links, t } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
+import { links } from "@/lib/portal";
 import {
   fetchBrazilLiveStats,
   formatUtcTime,
   type LiveStats,
 } from "@/lib/vatsim-live";
 
-export default function NetworkPanel({ lang }: { lang: string }) {
+const REFRESH_MS = 60000;
+
+export default function NetworkPanel({
+  dict,
+}: {
+  dict: Dictionary["home"]["network"];
+}) {
   const [data, setData] = useState<LiveStats | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
   const [attempt, setAttempt] = useState(0);
+  const lastFetchedRef = useRef(0);
 
   useEffect(() => {
-    const abort = new AbortController();
+    let activeAbort: AbortController | null = null;
+    let unmounted = false;
+
     const get = async () => {
+      if (document.hidden) return;
+      activeAbort?.abort();
+      const abort = new AbortController();
+      activeAbort = abort;
       try {
         const next = await fetchBrazilLiveStats(abort.signal);
-        if (!abort.signal.aborted) {
+        if (!unmounted && !abort.signal.aborted) {
+          lastFetchedRef.current = Date.now();
           setData(next);
           setStatus("ready");
         }
       } catch {
-        if (!abort.signal.aborted) setStatus("error");
+        if (!unmounted && !abort.signal.aborted) setStatus("error");
       }
     };
-    get();
-    const timer = setInterval(get, 60000);
+
+    const handleVisibility = () => {
+      if (!document.hidden && Date.now() - lastFetchedRef.current >= REFRESH_MS) {
+        void get();
+      }
+    };
+
+    void get();
+    const timer = window.setInterval(get, REFRESH_MS);
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
-      clearInterval(timer);
-      abort.abort();
+      unmounted = true;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      activeAbort?.abort();
     };
   }, [attempt]);
 
@@ -55,7 +81,8 @@ export default function NetworkPanel({ lang }: { lang: string }) {
           style={{ mask: mapMask, WebkitMask: mapMask }}
         />
         <div className="map-label">
-          BRASIL<span>VATSIM AIRSPACE</span>
+          {dict.mapLabel}
+          <span>{dict.mapSubLabel}</span>
         </div>
         <div className="map-scale">
           <span />
@@ -67,28 +94,20 @@ export default function NetworkPanel({ lang }: { lang: string }) {
           <span
             className={"status-dot " + (status === "ready" ? "" : "status-off")}
           />
-          {t(lang, "ESPAÇO AÉREO BRASILEIRO", "BRAZILIAN AIRSPACE")}
+          {dict.eyebrow}
         </span>
-        <h2 id="network-title">
-          {t(lang, "Tráfego ao vivo no Brasil", "Live traffic in Brazil")}
-        </h2>
-        <p>
-          {t(
-            lang,
-            "Pilotos e controladores conectados agora no espaço aéreo brasileiro.",
-            "Pilots and controllers connected right now in Brazilian airspace.",
-          )}
-        </p>
+        <h2 id="network-title">{dict.title}</h2>
+        <p>{dict.description}</p>
         <div className="network-stats">
           <div>
             <strong>
               {status === "ready" && data ? data.pilotCount : "—"}
             </strong>
-            <span>{t(lang, "pilotos na região", "pilots in the region")}</span>
+            <span>{dict.pilotsLabel}</span>
           </div>
           <div>
             <strong>{status === "ready" && data ? data.atcCount : "—"}</strong>
-            <span>{t(lang, "posições ATC", "ATC positions")}</span>
+            <span>{dict.atcLabel}</span>
           </div>
           <Icon name="plane" size={42} />
         </div>
@@ -103,15 +122,13 @@ export default function NetworkPanel({ lang }: { lang: string }) {
           </div>
         )}
         <div className="network-footer">
-          <ActionLink href={links.radar}>
-            {t(lang, "Abrir radar ao vivo", "Open live radar")}
-          </ActionLink>
+          <ActionLink href={links.radar}>{dict.openRadar}</ActionLink>
           <span className="network-status" role="status">
             {status === "loading" ? (
-              t(lang, "Consultando a rede…", "Checking the network…")
+              dict.loading
             ) : status === "error" ? (
               <>
-                {t(lang, "Dados indisponíveis.", "Data unavailable.")}{" "}
+                {dict.unavailable}{" "}
                 <button
                   type="button"
                   className="text-button"
@@ -120,25 +137,15 @@ export default function NetworkPanel({ lang }: { lang: string }) {
                     setAttempt((current) => current + 1);
                   }}
                 >
-                  {t(lang, "Tentar novamente", "Try again")}
+                  {dict.retry}
                 </button>
               </>
             ) : (
-              t(
-                lang,
-                "Atualização a cada 60 s",
-                "Refreshes every 60 s",
-              ) + (updatedTime ? ` · ${updatedTime}` : "")
+              dict.refreshNote + (updatedTime ? ` · ${updatedTime}` : "")
             )}
           </span>
         </div>
-        <p className="network-note">
-          {t(
-            lang,
-            "Contagem regional aproximada. O mapa é ilustrativo.",
-            "Approximate regional count. Map is illustrative.",
-          )}
-        </p>
+        <p className="network-note">{dict.disclaimer}</p>
       </div>
     </section>
   );

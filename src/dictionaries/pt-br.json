@@ -1,14 +1,690 @@
 {
+  "meta": {
+    "defaultTitle": "VATBRZ | O Brasil na sua frequência",
+    "titleTemplate": "%s | VATBRZ",
+    "description": "A divisão brasileira da VATSIM. Recursos para pilotos e controladores, eventos da divisão e comunidade de aviação virtual.",
+    "ogAlt": "Aviação virtual no Brasil",
+    "pages": {
+      "pilot": "Área do piloto",
+      "atc": "Área do controlador",
+      "events": "Agenda de eventos",
+      "resources": "Central de recursos",
+      "atcReport": "Reporte ATC",
+      "staff": "Nossa equipe",
+      "contact": "Fale conosco",
+      "branding": "Identidade visual",
+      "notFound": "404 · Fora da rota | VATBRZ",
+      "notFoundDescription": "Esta página não foi encontrada."
+    }
+  },
+  "common": {
+    "skipToContent": "Pular para o conteúdo",
+    "breadcrumbHome": "Início",
+    "loading": "Carregando…",
+    "open": "Abrir",
+    "access": "Acessar",
+    "onThisPortal": "Neste portal",
+    "externalLink": "Link externo",
+    "tryAgain": "Tentar novamente",
+    "backToHome": "Voltar ao início",
+    "helpBanner": {
+      "title": "Ficou com alguma dúvida?",
+      "description": "Fale com o departamento responsável para tirar dúvidas sobre voo, controle ou eventos.",
+      "cta": "Fale com a equipe"
+    },
+    "errorPage": {
+      "title": "Algo inesperado aconteceu.",
+      "description": "Não foi possível exibir esta seção agora. Tente novamente ou volte à página inicial.",
+      "retry": "Tentar novamente",
+      "backToHome": "Voltar ao início"
+    },
+    "notFoundPage": {
+      "eyebrow": "404 · VATBRZ",
+      "title": "Fora da rota.",
+      "description": "Esta página não foi encontrada.",
+      "homeLabel": "Voltar ao início (PT-BR)"
+    },
+    "rootRedirect": {
+      "eyebrow": "VATBRZ · VATSIM BRASIL",
+      "title": "Escolha seu idioma",
+      "description": "Redirecionando para o portal da divisão brasileira da VATSIM. Se não for redirecionado automaticamente, selecione um idioma abaixo.",
+      "languageLabel": "Português (Brasil)"
+    }
+  },
+  "nav": {
+    "brandAria": "VATBRZ: início",
+    "mainNavAria": "Navegação principal",
+    "mobileMenuAria": "Menu principal",
+    "home": "Início",
+    "pilots": "Pilotos",
+    "atc": "ATC",
+    "events": "Eventos",
+    "resources": "Recursos",
+    "staff": "Nossa equipe",
+    "memberArea": "Área do membro",
+    "switchLanguageAria": "Switch to English",
+    "switchLanguageLabel": "EN",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "theme": {
+      "toLight": "Ativar tema claro",
+      "toDark": "Ativar tema escuro"
+    }
+  },
+  "footer": {
+    "tagline": "Simulação de voo e controle de tráfego aéreo no Brasil.",
+    "columns": {
+      "division": {
+        "title": "Divisão",
+        "home": "Início",
+        "staff": "Nossa equipe",
+        "events": "Eventos",
+        "branding": "Identidade visual",
+        "contact": "Fale conosco"
+      },
+      "systems": {
+        "title": "Sistemas",
+        "pilot": "Área do piloto",
+        "atc": "Área do controlador",
+        "resources": "Central de recursos",
+        "atcReport": "Reporte ATC",
+        "liveRadar": "Radar ao vivo"
+      },
+      "help": {
+        "title": "Ajuda",
+        "faq": "Dúvidas recorrentes",
+        "memberPortal": "Portal do membro",
+        "atcPortal": "Portal de controle",
+        "learningCentre": "Centro de aprendizagem",
+        "community": "Comunidade VATSIM"
+      }
+    },
+    "divisionSuffix": "Divisão Brasileira da VATSIM.",
+    "disclaimer": "Destinado exclusivamente à simulação de voo. Não utilizar para navegação aérea real.",
+    "socialAria": "Redes e canais",
+    "contactAria": "Fale conosco"
+  },
+  "home": {
+    "hero": {
+      "imageAlt": "Vista do cockpit alinhado à pista em um simulador de voo",
+      "eyebrow": "BEM-VINDO À VATSIM BRASIL",
+      "titleLine1": "O Brasil na sua",
+      "titleEmphasis": "frequência.",
+      "description": "Cada voo, uma nova conexão. Pilotos e controladores unidos para dar vida ao espaço aéreo brasileiro.",
+      "primaryCta": "Cadastre-se grátis",
+      "secondaryCta": "Comece agora"
+    },
+    "start": {
+      "eyebrow": "SEU LUGAR NA REDE",
+      "title": "O mesmo céu. A sua escolha.",
+      "action": "Todos os recursos",
+      "description": "Escolha como quer participar da VATSIM Brasil.",
+      "pilot": {
+        "tag": "PILOT BRIEFING",
+        "eyebrow": "PARA PILOTOS",
+        "title": "Voar no céu do Brasil",
+        "description": "Planejamento, cartas reais e fonia com controladores online em todo o país.",
+        "steps": [
+          "Crie sua conta gratuita na VATSIM",
+          "Conecte o simulador com vPilot, xPilot ou Swift",
+          "Consulte as cartas, envie o plano e decole"
+        ],
+        "cta": "Explorar área do piloto"
+      },
+      "atc": {
+        "tag": "ATC OPERATIONS",
+        "eyebrow": "PARA CONTROLADORES",
+        "title": "Controlar o espaço aéreo",
+        "description": "Da posição de solo aos centros de área, guie o tráfego virtual com procedimentos reais.",
+        "steps": [
+          "Cadastre-se na VATSIM e vincule-se à VATBRZ",
+          "Acesse o Portal ATC para manuais e softwares",
+          "Participe da instrução e assuma sua primeira posição"
+        ],
+        "cta": "Explorar área ATC"
+      },
+      "helpLabel": "Ficou em dúvida por onde começar?",
+      "helpFaq": "Perguntas frequentes",
+      "helpContact": "Fale com a equipe",
+      "helpCommunity": "Comunidade VATSIM"
+    },
+    "network": {
+      "mapLabel": "BRASIL",
+      "mapSubLabel": "VATSIM AIRSPACE",
+      "eyebrow": "ESPAÇO AÉREO BRASILEIRO",
+      "title": "Tráfego ao vivo no Brasil",
+      "description": "Pilotos e controladores conectados agora no espaço aéreo brasileiro.",
+      "pilotsLabel": "pilotos na região",
+      "atcLabel": "posições ATC",
+      "openRadar": "Abrir radar ao vivo",
+      "loading": "Consultando a rede…",
+      "unavailable": "Dados indisponíveis.",
+      "retry": "Tentar novamente",
+      "refreshNote": "Atualização a cada 60 s",
+      "disclaimer": "Contagem regional aproximada. O mapa é ilustrativo."
+    },
+    "community": {
+      "eyebrow": "EVENTOS DA DIVISÃO",
+      "titleLine1": "Voe nos eventos",
+      "titleLine2": "da VATBRZ.",
+      "description": "Participe de voos em grupo e aeroportos com controle completo organizados pela divisão.",
+      "cta": "Ver agenda de eventos",
+      "welcomeTitle": "Primeira vez na VATSIM?",
+      "welcomeDescription": "Veja o passo a passo para configurar o simulador ou entrar no treinamento de controle.",
+      "startFlying": "Como começar a voar",
+      "startControlling": "Como começar a controlar",
+      "forums": "Fóruns da VATSIM"
+    },
+    "faq": {
+      "eyebrow": "DÚVIDAS COMUNS",
+      "title": "Perguntas frequentes",
+      "description": "Respostas diretas sobre como funciona a rede e a divisão brasileira.",
+      "helpLink": "Ainda preciso de ajuda",
+      "items": [
+        {
+          "question": "O que é a VATSIM?",
+          "answer": "A VATSIM (Virtual Air Traffic Simulation Network) é uma rede mundial de aviação virtual que simula o tráfego aéreo real, onde você pode voar ou controlar em qualquer lugar do mundo."
+        },
+        {
+          "question": "Preciso pagar para participar?",
+          "answer": "A participação na VATSIM é gratuita. Você precisa de um simulador compatível e de um cliente de conexão; alguns simuladores e complementos são pagos."
+        },
+        {
+          "question": "O que é a VATBRZ?",
+          "answer": "A VATBRZ é a divisão brasileira da VATSIM, responsável pelo controle de tráfego aéreo e pelos serviços de simulação de voo no espaço aéreo brasileiro."
+        },
+        {
+          "question": "Onde encontro os materiais de treinamento?",
+          "answer": "Na área de Pilotos você encontra os primeiros passos. Para controle, a área ATC reúne o acesso ao portal de manuais e treinamento da divisão."
+        }
+      ]
+    }
+  },
+  "career": {
+    "toolsEyebrow": "À MÃO",
+    "toolsTitle": "Ferramentas da sua operação.",
+    "viewAll": "Ver todos",
+    "stepsEyebrow": "PRIMEIROS PASSOS",
+    "learnMore": "Saiba mais",
+    "pilot": {
+      "label": "Área do piloto",
+      "title": "Prepare seu voo na VATSIM Brasil",
+      "description": "Cartas, meteorologia, plano de voo e o passo a passo para voar online.",
+      "photoAlt": "Cockpit de um simulador de voo",
+      "photoEyebrow": "PILOT BRIEFING",
+      "photoTitle": "Planeje antes de conectar",
+      "photoCta": "Enviar plano de voo",
+      "stepsTitle": "Como fazer seu primeiro voo",
+      "steps": [
+        {
+          "title": "Crie sua conta",
+          "description": "Cadastre-se na VATSIM e conheça as orientações para novos membros."
+        },
+        {
+          "title": "Prepare o simulador",
+          "description": "Escolha um cliente compatível e confira os materiais de introdução."
+        },
+        {
+          "title": "Planeje um voo simples",
+          "description": "Use uma aeronave conhecida, consulte as cartas e prepare sua comunicação."
+        }
+      ]
+    },
+    "atc": {
+      "label": "Área do controlador",
+      "title": "Controle de tráfego aéreo na VATBRZ",
+      "description": "Manuais, treinamento e ferramentas para controlar na divisão brasileira.",
+      "photoAlt": "Estação de controle de tráfego aéreo virtual",
+      "photoEyebrow": "ATC OPERATIONS",
+      "photoTitle": "Manuais e setores do Brasil",
+      "photoCta": "Acessar Portal ATC",
+      "stepsTitle": "Como começar a controlar",
+      "steps": [
+        {
+          "title": "Conheça o caminho",
+          "description": "Entenda como funciona a formação de controladores na divisão."
+        },
+        {
+          "title": "Prepare suas ferramentas",
+          "description": "Consulte os guias de instalação e os materiais de estudo do Portal ATC."
+        },
+        {
+          "title": "Converse com a instrução",
+          "description": "Busque orientação sobre ingresso, requisitos e próximas etapas."
+        }
+      ],
+      "operationsTitle": "Manuais e procedimentos por setor",
+      "operationsDescription": "O Portal ATC reúne as referências de aeródromos, terminais, centros e operação oceânica. Confira sempre a publicação aplicável à sua posição.",
+      "operationsCta": "Consultar manuais"
+    },
+    "checklist": {
+      "eyebrow": "PREPARAÇÃO",
+      "description": "Uma ajuda para organizar sua sessão de simulação.",
+      "progressAria": "Preparação concluída",
+      "completeStatus": "Preparação concluída. Boa sessão!",
+      "savedStatus": "Progresso salvo nesta aba.",
+      "reset": "Reiniciar",
+      "pilot": {
+        "title": "Antes de conectar.",
+        "items": [
+          "Conferir meteorologia, cartas e NOTAM",
+          "Planejar rota, combustível e aeródromo alternativo",
+          "Enviar o plano de voo na VATSIM",
+          "Testar o áudio e conectar em uma posição de estacionamento"
+        ]
+      },
+      "atc": {
+        "title": "Antes de abrir a frequência.",
+        "items": [
+          "Revisar o manual da posição e procedimentos locais",
+          "Conferir as condições meteorológicas e pistas em uso",
+          "Preparar o cliente de radar e testar o áudio",
+          "Coordenar a abertura com os setores adjacentes"
+        ]
+      }
+    }
+  },
+  "resources": {
+    "page": {
+      "label": "Central de recursos",
+      "title": "Recursos para voo e controle",
+      "description": "Cartas, meteorologia, plano de voo, manuais ATC e links úteis da rede.",
+      "loading": "Carregando recursos…"
+    },
+    "categories": {
+      "all": "Todos",
+      "pilot": "Pilotos",
+      "atc": "ATC",
+      "community": "Comunidade",
+      "favorites": "Favoritos"
+    },
+    "directory": {
+      "searchLabel": "Buscar recursos",
+      "searchPlaceholder": "Buscar cartas, meteorologia, manuais ou ferramentas...",
+      "clearSearch": "Limpar busca",
+      "favoritesNote": "Favoritos salvos neste navegador.",
+      "filterAria": "Filtrar recursos",
+      "countSingular": "recurso encontrado",
+      "countPlural": "recursos encontrados",
+      "favoriteAddPrefix": "Favoritar: ",
+      "favoriteRemovePrefix": "Remover favorito: ",
+      "emptyFavoritesTitle": "Nenhum favorito salvo ainda.",
+      "emptySearchTitle": "Nenhum recurso encontrado.",
+      "emptyFavoritesDescription": "Clique na estrela de qualquer recurso para fixá-lo aqui.",
+      "emptySearchDescription": "Experimente outro termo de busca ou volte para todos os recursos.",
+      "seeAll": "Ver todos os recursos"
+    },
+    "items": {
+      "charts": {
+        "title": "Cartas aeronáuticas",
+        "description": "Cartas, informações de aeródromos e NOTAM para preparar sua navegação."
+      },
+      "weather": {
+        "title": "Meteorologia",
+        "description": "Consulte METAR, TAF e as condições meteorológicas do seu próximo destino."
+      },
+      "prefile": {
+        "title": "Enviar plano de voo",
+        "description": "Prepare e envie seu plano antes de conectar ao simulador."
+      },
+      "radar": {
+        "title": "Tráfego ao vivo",
+        "description": "Encontre pilotos e posições de controle conectadas na rede."
+      },
+      "atc": {
+        "title": "Portal de controle",
+        "description": "Manuais, softwares e procedimentos locais para os seus setores."
+      },
+      "atc-report": {
+        "title": "Formulário de reporte ATC",
+        "description": "Avalie o serviço de controle e compartilhe sua experiência com a equipe de treinamento."
+      },
+      "learning": {
+        "title": "Centro de aprendizagem",
+        "description": "Conheça os fundamentos para participar da rede VATSIM."
+      },
+      "events": {
+        "title": "Agenda de eventos",
+        "description": "Consulte os próximos eventos oficiais da divisão no Brasil."
+      },
+      "community": {
+        "title": "Comunidade VATSIM",
+        "description": "Troque experiências e participe das conversas da rede."
+      },
+      "staff": {
+        "title": "Equipe e departamentos",
+        "description": "Conheça a estrutura da divisão e encontre o contato certo."
+      }
+    }
+  },
+  "events": {
+    "page": {
+      "label": "Agenda de eventos",
+      "title": "Próximos eventos da divisão",
+      "description": "Veja os próximos voos em grupo e eventos com controle publicados na VATSIM Brasil."
+    },
+    "filterAria": "Filtrar eventos",
+    "filters": {
+      "all": "Todos os eventos",
+      "live": "Em andamento",
+      "upcoming": "Próximos"
+    },
+    "timesIn": "Horários em",
+    "timezoneBrasilia": "Brasília (UTC−3)",
+    "timezoneUtc": "UTC / Zulu",
+    "checking": "Consultando a agenda na VATSIM…",
+    "countSingular": "evento encontrado",
+    "countPlural": "eventos encontrados",
+    "eyebrow": "AGENDA VATBRZ",
+    "loadingTitle": "Carregando eventos…",
+    "loadingDescription": "Buscando os próximos encontros brasileiros direto da VATSIM.",
+    "errorTitle": "A agenda está temporariamente indisponível.",
+    "emptyTitle": "Nenhum evento neste momento.",
+    "errorDescription": "Não foi possível consultar a VATSIM. Tente novamente ou confira a agenda oficial.",
+    "emptyDescription": "Assim que um novo evento brasileiro for publicado, ele aparecerá aqui. Enquanto isso, consulte a agenda global da rede.",
+    "retry": "Tentar novamente",
+    "globalCalendar": "Agenda global VATSIM",
+    "clearFilter": "Limpar filtro",
+    "statusLive": "EM ANDAMENTO",
+    "statusUpcoming": "PRÓXIMO ENCONTRO",
+    "untilPrefix": "Até ",
+    "eventPage": "Página do evento",
+    "saveToCalendar": "Salvar no calendário",
+    "briefingSummary": "Briefing e informações do evento"
+  },
+  "staff": {
+    "page": {
+      "label": "Nossa equipe",
+      "title": "Quem organiza a divisão",
+      "description": "Veja os departamentos da VATBRZ, o papel de cada área e como falar com a equipe."
+    },
+    "demoNotice": "Prévia da estrutura da equipe. Os cargos abaixo são demonstrativos; nomes e vagas precisam ser confirmados pela divisão.",
+    "filterAria": "Filtrar por departamento",
+    "departmentsEyebrow": "DEPARTAMENTOS",
+    "allDepartments": "Toda a equipe",
+    "sidebarHelpPrompt": "Não sabe com quem falar?",
+    "sidebarHelpLink": "Encontre o contato certo",
+    "metricsDepartments": "departamentos",
+    "metricsPositions": "posições",
+    "metricsTemplatePositions": "posições no modelo",
+    "metricsVolunteers": "Uma comunidade de voluntários",
+    "searchLabel": "Buscar equipe",
+    "searchPlaceholder": "Buscar cargo ou departamento…",
+    "countSingular": "departamento encontrado",
+    "countPlural": "departamentos encontrados",
+    "templateLabel": "Modelo de apresentação",
+    "vacantPosition": "Posição a preencher",
+    "leadToConfirm": "Responsável a confirmar",
+    "emptyTitle": "Nenhum resultado por aqui.",
+    "emptyDescription": "Tente outro cargo ou departamento.",
+    "clearFilters": "Limpar filtros",
+    "departments": {
+      "diretoria": {
+        "name": "Diretoria",
+        "description": "Planejamento e coordenação da divisão."
+      },
+      "tecnologia": {
+        "name": "Tecnologia",
+        "description": "Ferramentas e serviços para a comunidade."
+      },
+      "operacoes": {
+        "name": "Operações",
+        "description": "Procedimentos e organização do espaço aéreo virtual."
+      },
+      "instrucao": {
+        "name": "Instrução",
+        "description": "Formação e desenvolvimento de pilotos e controladores."
+      },
+      "marketing": {
+        "name": "Comunicação",
+        "description": "Comunicação oficial, redes sociais e identidade visual da divisão."
+      },
+      "eventos": {
+        "name": "Eventos",
+        "description": "Planejamento e organização dos eventos da divisão."
+      },
+      "membros": {
+        "name": "Membros",
+        "description": "Acolhimento e apoio à comunidade."
+      }
+    },
+    "subDepartments": {
+      "instrucao-atc": "Formação de controladores",
+      "instrucao-voo": "Formação de pilotos"
+    },
+    "roles": {
+      "Diretor": "Diretor",
+      "Vice Diretor": "Vice Diretor",
+      "Gerente": "Gerente",
+      "Vice Gerente": "Vice Gerente",
+      "Assistente": "Assistente",
+      "Líder": "Líder",
+      "Vice Líder": "Vice Líder",
+      "Examinador": "Examinador",
+      "Mentor": "Mentor"
+    }
+  },
   "contact": {
     "opsEmail": "operacoes@vatsim.com.br",
     "trainingEmail": "treinamento@vatsim.com.br",
     "supportEmail": "atendimento@vatsim.com.br",
-    "directorEmail": "diretor@vatsim.com.br"
+    "directorEmail": "diretor@vatsim.com.br",
+    "page": {
+      "label": "Central de ajuda",
+      "title": "Fale com a equipe",
+      "description": "Escolha o departamento certo para enviar sua dúvida, sugestão ou pedido de suporte."
+    },
+    "community": {
+      "title": "Comunidade VATSIM",
+      "description": "Participe dos fóruns oficiais da VATSIM para tirar dúvidas, trocar experiências e acompanhar discussões com outros membros.",
+      "cta": "Acessar a comunidade",
+      "note": "Para assuntos com a divisão, use o contato do departamento ao lado."
+    },
+    "departments": {
+      "support": {
+        "label": "Atendimento ao membro",
+        "description": "Dúvidas gerais e suporte para novos e atuais membros."
+      },
+      "training": {
+        "label": "Treinamento",
+        "description": "Primeiros passos, formação e desenvolvimento na rede."
+      },
+      "ops": {
+        "label": "Operações",
+        "description": "Procedimentos locais e operação no espaço aéreo brasileiro."
+      },
+      "director": {
+        "label": "Diretoria",
+        "description": "Assuntos institucionais, sugestões e contato com a direção."
+      }
+    },
+    "tips": {
+      "title": "Ajude a equipe a entender seu pedido.",
+      "description": "Ao escrever, inclua seu nome, CID e uma descrição do assunto. Nunca envie senhas."
+    }
   },
-  "faq": {
-    "q1": "O que é a VATSIM?",
-    "a1": "A VATSIM (Virtual Air Traffic Simulation Network) é uma rede mundial de aviação virtual que simula o tráfego aéreo real, onde você pode voar ou controlar em qualquer lugar do mundo.",
-    "q3": "O que é a VATBRZ?",
-    "a3": "A VATBRZ é a divisão brasileira da VATSIM, responsável pelo controle de tráfego aéreo e pelos serviços de simulação de voo no espaço aéreo brasileiro."
+  "branding": {
+    "page": {
+      "label": "Identidade visual",
+      "title": "Identidade visual da VATBRZ",
+      "description": "Logotipos oficiais e paleta de cores da divisão para download."
+    },
+    "story": {
+      "eyebrow": "VATBRZ · BRAND ASSETS",
+      "title": "Sobre a marca",
+      "description": "O logotipo combina o Cruzeiro do Sul com trilhas de radar, representando a aviação virtual no Brasil."
+    },
+    "files": {
+      "eyebrow": "ARQUIVOS DA MARCA",
+      "title": "Arquivos para download",
+      "description": "Baixe em SVG para uso vetorial ou em PNG com fundo transparente.",
+      "dark": "Versão escura",
+      "white": "Versão branca",
+      "blue": "Versão azul"
+    },
+    "palette": {
+      "eyebrow": "PALETA DA MARCA",
+      "title": "As cores que nos representam.",
+      "description": "Clique no código para copiar a cor.",
+      "copyAriaPrefix": "Copiar cor ",
+      "copiedBadge": "Copiado ✓",
+      "copyError": "Não foi possível copiar. Selecione o código da cor manualmente.",
+      "copiedStatusPrefix": "Cor copiada: ",
+      "colors": {
+        "navy": "Azul institucional",
+        "primaryBlue": "Azul primário",
+        "supportingBlue": "Azul de apoio",
+        "green": "Verde",
+        "yellow": "Amarelo"
+      }
+    },
+    "guidelines": {
+      "title": "Boas práticas de uso",
+      "items": [
+        {
+          "title": "Preserve a proporção",
+          "description": "Redimensione a marca sem esticar, inclinar ou alterar os elementos do arquivo."
+        },
+        {
+          "title": "Dê espaço à marca",
+          "description": "Mantenha uma área livre ao redor para que ela continue legível em qualquer aplicação."
+        },
+        {
+          "title": "Escolha o contraste",
+          "description": "Prefira a versão branca em fundos escuros e as versões azul ou escura em fundos claros."
+        }
+      ]
+    }
+  },
+  "atcReport": {
+    "page": {
+      "label": "Recursos / Reporte ATC",
+      "title": "Avalie um atendimento ATC",
+      "description": "Registre um elogio ou aponte o que pode melhorar. Os relatos vão para a equipe de instrução da VATBRZ."
+    },
+    "backToResources": "Voltar aos recursos ATC",
+    "eyebrow": "FEEDBACK ATC",
+    "titles": {
+      "sent": "Reporte enviado",
+      "review": "Confira seu reporte",
+      "details": "Conte como foi seu voo"
+    },
+    "steps": {
+      "sent": "Enviado",
+      "review": "Revisão",
+      "details": "Preenchimento"
+    },
+    "optional": "(opcional)",
+    "ratings": ["Excelente", "Bom", "Regular", "Ruim"],
+    "summary": {
+      "aria": "Resumo do envio",
+      "notice": "Seu feedback foi enviado diretamente ao formulário oficial de feedback ATC da VATBRZ. Obrigado por contribuir com o treinamento ATC.",
+      "ratedPosition": "Posição avaliada",
+      "rating": "Avaliação",
+      "sentAtUtc": "Enviado em UTC",
+      "createAnother": "Criar outro reporte"
+    },
+    "review": {
+      "aria": "Revisão do reporte",
+      "intro": "Verifique a posição, o horário e seus dados de contato antes do envio.",
+      "yourName": "Seu nome",
+      "vatsimCid": "CID VATSIM",
+      "email": "E-mail",
+      "atcPosition": "Posição ATC",
+      "utcDateTime": "Data e hora UTC",
+      "rating": "Avaliação",
+      "controller": "Controlador",
+      "controllerCid": "CID do controlador",
+      "notProvided": "Não informado",
+      "notProvidedCid": "Não informada",
+      "yourComments": "Seu relato",
+      "submissionNotice": "Ao enviar, seu navegador encaminhará estas informações diretamente ao formulário oficial de feedback ATC da VATBRZ, hospedado no Google Forms.",
+      "sendError": "Não foi possível concluir o envio. Seus dados continuam aqui. Verifique sua conexão e, se estiver em dúvida, confirme com a equipe antes de reenviar.",
+      "contactTeam": "Falar com a equipe",
+      "sendingStatus": "Enviando seu reporte. Aguarde a conclusão antes de sair desta página.",
+      "editDetails": "Editar informações",
+      "sending": "Enviando…",
+      "submit": "Enviar reporte ATC"
+    },
+    "form": {
+      "requiredNote": "Campos com * são obrigatórios.",
+      "errorSummary": "Confira os campos destacados para continuar.",
+      "section1Title": "Sua identificação",
+      "section1Hint": "Dados do membro que está enviando a avaliação.",
+      "cidLabel": "Sua CID VATSIM",
+      "nameLabel": "Seu nome",
+      "namePlaceholder": "Nome e sobrenome",
+      "emailLabel": "Seu e-mail",
+      "emailPlaceholder": "voce@exemplo.com",
+      "section2Title": "O atendimento ATC",
+      "section2Hint": "Informe a posição que você deseja avaliar e quando ocorreu o atendimento.",
+      "positionLabel": "Posição de controle",
+      "commonPositionsAria": "Posições frequentes",
+      "controllerNameLabel": "Nome do controlador",
+      "controllerCidLabel": "CID do controlador",
+      "timeReference": "Referência de horário: UTC / Zulu",
+      "useCurrentDateTime": "Usar data e hora atuais",
+      "dateLabel": "Data da observação (UTC)",
+      "timeLabel": "Hora da observação (UTC)",
+      "utcHint": "Brasília + 3 horas = UTC. Ao passar de 23:59, avance também a data.",
+      "section3Title": "Sua avaliação",
+      "section3Hint": "Como você avalia o serviço recebido?",
+      "commentsLabel": "Conte sua experiência",
+      "commentsHint": "Descreva o contexto, os pontos positivos e o que poderia melhorar. Inclua seu indicativo de voo se ajudar a identificar o atendimento.",
+      "commentsPlaceholder": "Durante a aproximação...",
+      "footerHint": "Você poderá conferir todas as informações na próxima etapa.",
+      "reviewButton": "Revisar reporte"
+    },
+    "sidebar": {
+      "sent": "ENVIADO",
+      "draft": "RASCUNHO",
+      "positionLabel": "POSIÇÃO AVALIADA",
+      "observation": "OBSERVAÇÃO",
+      "rating": "AVALIAÇÃO",
+      "notSelected": "A selecionar",
+      "completion": "Preenchimento",
+      "progressAria": "Campos obrigatórios preenchidos",
+      "guidanceEyebrow": "UM BOM REPORTE",
+      "guidanceTitle": "O que incluir no reporte",
+      "guidanceItems": [
+        "Identifique a posição e o horário com atenção.",
+        "Relate os fatos com clareza e respeito.",
+        "Reconheça também as boas experiências."
+      ],
+      "privacyNote": "Seu relato será destinado à equipe responsável pelo treinamento ATC. Seus dados não ficam salvos neste navegador ao sair da página.",
+      "contactLink": "Precisa falar com a equipe?"
+    },
+    "errors": {
+      "cid": "Informe uma CID entre 800000 e 3000000, conforme o formulário oficial.",
+      "name": "Informe seu nome (2 a 120 caracteres).",
+      "email": "Informe um e-mail válido.",
+      "controllerName": "Use até 120 caracteres.",
+      "controllerCid": "O formulário oficial aceita CIDs entre 800000 e 2100000 neste campo.",
+      "position": "Use o indicativo da posição, como SBSP_TWR ou SBGR_APP.",
+      "date": "Selecione uma data válida.",
+      "time": "Informe a hora UTC (00:00 a 23:59).",
+      "rating": "Selecione uma avaliação.",
+      "comments": "Descreva sua experiência em 3 a 5000 caracteres."
+    }
+  },
+  "pickers": {
+    "date": {
+      "eyebrow": "SELECIONE A DATA",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Próximo mês",
+      "clear": "Limpar",
+      "today": "Hoje",
+      "placeholder": "Selecione a data"
+    },
+    "time": {
+      "eyebrow": "SELECIONE O HORÁRIO",
+      "hoursHeading": "HORAS",
+      "minutesHeading": "MINUTOS",
+      "hoursAria": "Horas",
+      "minutesAria": "Minutos",
+      "clear": "Limpar",
+      "now": "Agora",
+      "apply": "Aplicar horário"
+    }
   }
 }

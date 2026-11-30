@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useMemo,
   useRef,
   useState,
   type FormEvent,
@@ -8,7 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import Icon from "./Icon";
-import { t } from "@/lib/portal";
+import type { Dictionary } from "@/lib/i18n";
 import {
   ATC_RATINGS,
   emptyReport,
@@ -21,16 +22,35 @@ import { zonedNow } from "@/lib/date-time";
 import styles from "./AtcReportForm.module.css";
 import { DatePicker, TimePicker } from "@/components/ui/date-time";
 
-const positions = [
+const COMMON_POSITIONS = [
   "SBSP_TWR",
   "SBGR_APP",
   "SBRJ_TWR",
   "SBGL_APP",
   "SBBS_CTR",
   "SBCW_CTR",
+] as const;
+
+const REQUIRED_FIELDS: (keyof AtcReport)[] = [
+  "cid",
+  "name",
+  "email",
+  "position",
+  "date",
+  "time",
+  "rating",
+  "comments",
 ];
 
-export default function AtcReportForm({ lang }: { lang: string }) {
+export default function AtcReportForm({
+  lang,
+  dict,
+  pickers,
+}: {
+  lang: string;
+  dict: Dictionary["atcReport"];
+  pickers: Dictionary["pickers"];
+}) {
   const [data, setData] = useState<AtcReport>({ ...emptyReport });
   const [errors, setErrors] = useState<ReportErrors>({});
   const [review, setReview] = useState(false);
@@ -39,19 +59,20 @@ export default function AtcReportForm({ lang }: { lang: string }) {
   const [receivedAt, setReceivedAt] = useState<string | null>(null);
   const sendingRef = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const tr = (pt: string, en: string) => t(lang, pt, en);
-  const ratingLabels = [
-    tr("Excelente", "Excellent"),
-    tr("Bom", "Good"),
-    tr("Regular", "Fair"),
-    tr("Ruim", "Poor"),
-  ];
+
+  const numberFormatter = useMemo(
+    () => new Intl.NumberFormat(lang === "en" ? "en-US" : "pt-BR"),
+    [lang],
+  );
+
   const update = (key: keyof AtcReport, value: string) => {
     setData((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
   };
+
   const focusPanel = () =>
     requestAnimationFrame(() => panelRef.current?.focus());
+
   const fillNow = () => {
     const now = zonedNow("UTC");
     setData((current) => ({
@@ -61,6 +82,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
     }));
     setErrors((current) => ({ ...current, date: undefined, time: undefined }));
   };
+
   const reviewReport = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = validateAtcReport(data, lang);
@@ -76,6 +98,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
     setReview(true);
     focusPanel();
   };
+
   const sendReport = async () => {
     if (sendingRef.current || receivedAt) return;
     const validated = validateAtcReport(data, lang);
@@ -98,6 +121,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
       sendingRef.current = false;
     }
   };
+
   const field = (
     key: keyof AtcReport,
     label: string,
@@ -108,7 +132,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
       <label htmlFor={"report-" + key}>
         {label}{" "}
         {optional ? (
-          <span>{tr("(opcional)", "(optional)")}</span>
+          <span>{dict.optional}</span>
         ) : (
           <span aria-hidden="true">*</span>
         )}
@@ -130,17 +154,8 @@ export default function AtcReportForm({ lang }: { lang: string }) {
       )}
     </div>
   );
-  const requiredFields: (keyof AtcReport)[] = [
-    "cid",
-    "name",
-    "email",
-    "position",
-    "date",
-    "time",
-    "rating",
-    "comments",
-  ];
-  const completed = requiredFields.filter((key) => data[key].trim()).length;
+
+  const completed = REQUIRED_FIELDS.filter((key) => data[key].trim()).length;
   const ratingIndex = ATC_RATINGS.findIndex((value) => value === data.rating);
   const observed =
     data.date && data.time
@@ -153,21 +168,19 @@ export default function AtcReportForm({ lang }: { lang: string }) {
         href={"/" + lang + "/resources?category=atc"}
         className={styles.back}
       >
-        ← {tr("Voltar aos recursos ATC", "Back to ATC resources")}
+        ← {dict.backToResources}
       </Link>
       <div className={styles.layout}>
         <div className={styles.panel} ref={panelRef} tabIndex={-1}>
           <div className={styles.panelHeader}>
             <div>
-              <span className="eyebrow">
-                {tr("FEEDBACK ATC", "ATC FEEDBACK")}
-              </span>
+              <span className="eyebrow">{dict.eyebrow}</span>
               <h2>
                 {receivedAt
-                  ? tr("Reporte enviado", "Report sent")
+                  ? dict.titles.sent
                   : review
-                    ? tr("Confira seu reporte", "Review your report")
-                    : tr("Conte como foi seu voo", "Tell us about your flight")}
+                    ? dict.titles.review
+                    : dict.titles.details}
               </h2>
             </div>
             <span className={styles.step}>
@@ -180,38 +193,33 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               )}
               <small>
                 {receivedAt
-                  ? tr("Enviado", "Sent")
+                  ? dict.steps.sent
                   : review
-                    ? tr("Revisão", "Review")
-                    : tr("Preenchimento", "Details")}
+                    ? dict.steps.review
+                    : dict.steps.details}
               </small>
             </span>
           </div>
           {receivedAt ? (
             <section
               className={styles.review}
-              aria-label={tr("Resumo do envio", "Submission summary")}
+              aria-label={dict.summary.aria}
             >
               <div className={styles.notice} role="status">
                 <Icon name="check" size={24} />
-                <p>
-                  {tr(
-                    "Seu feedback foi enviado diretamente ao formulário oficial de feedback ATC da VATBRZ. Obrigado por contribuir com o treinamento ATC.",
-                    "Your feedback was sent directly to the official VATBRZ ATC feedback form. Thank you for helping improve ATC training.",
-                  )}
-                </p>
+                <p>{dict.summary.notice}</p>
               </div>
               <dl className={styles.reviewGrid}>
                 <div>
-                  <dt>{tr("Posição avaliada", "Rated position")}</dt>
+                  <dt>{dict.summary.ratedPosition}</dt>
                   <dd>{data.position}</dd>
                 </div>
                 <div>
-                  <dt>{tr("Avaliação", "Rating")}</dt>
-                  <dd>{ratingLabels[ratingIndex]}</dd>
+                  <dt>{dict.summary.rating}</dt>
+                  <dd>{dict.ratings[ratingIndex]}</dd>
                 </div>
                 <div>
-                  <dt>{tr("Enviado em UTC", "Sent at UTC")}</dt>
+                  <dt>{dict.summary.sentAtUtc}</dt>
                   <dd>
                     {new Date(receivedAt)
                       .toISOString()
@@ -226,7 +234,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   className="button"
                   href={"/" + lang + "/resources?category=atc"}
                 >
-                  {tr("Voltar aos recursos ATC", "Back to ATC resources")}
+                  {dict.backToResources}
                   <Icon name="arrow" size={17} />
                 </Link>
                 <button
@@ -241,36 +249,28 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                     focusPanel();
                   }}
                 >
-                  {tr("Criar outro reporte", "Create another report")}
+                  {dict.summary.createAnother}
                 </button>
               </div>
             </section>
           ) : review ? (
-            <section
-              className={styles.review}
-              aria-label={tr("Revisão do reporte", "Report review")}
-            >
-              <p className="muted">
-                {tr(
-                  "Verifique a posição, o horário e seus dados de contato antes do envio.",
-                  "Check the position, time and your contact details before sending.",
-                )}
-              </p>
+            <section className={styles.review} aria-label={dict.review.aria}>
+              <p className="muted">{dict.review.intro}</p>
               <dl className={styles.reviewGrid}>
                 {[
-                  [tr("Seu nome", "Your name"), data.name],
-                  ["CID VATSIM", data.cid],
-                  [tr("E-mail", "Email"), data.email],
-                  [tr("Posição ATC", "ATC position"), data.position],
-                  [tr("Data e hora UTC", "UTC date and time"), observed],
-                  [tr("Avaliação", "Rating"), ratingLabels[ratingIndex]],
+                  [dict.review.yourName, data.name],
+                  [dict.review.vatsimCid, data.cid],
+                  [dict.review.email, data.email],
+                  [dict.review.atcPosition, data.position],
+                  [dict.review.utcDateTime, observed],
+                  [dict.review.rating, dict.ratings[ratingIndex]],
                   [
-                    tr("Controlador", "Controller"),
-                    data.controllerName || tr("Não informado", "Not provided"),
+                    dict.review.controller,
+                    data.controllerName || dict.review.notProvided,
                   ],
                   [
-                    tr("CID do controlador", "Controller CID"),
-                    data.controllerCid || tr("Não informada", "Not provided"),
+                    dict.review.controllerCid,
+                    data.controllerCid || dict.review.notProvidedCid,
                   ],
                 ].map(([label, value]) => (
                   <div key={label}>
@@ -279,42 +279,31 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   </div>
                 ))}
               </dl>
-              <h3>{tr("Seu relato", "Your comments")}</h3>
+              <h3>{dict.review.yourComments}</h3>
               <p className={styles.commentsPreview}>{data.comments}</p>
               <div className={styles.notice}>
                 <Icon name="users" size={20} />
-                <p>
-                  {tr(
-                    "Ao enviar, seu navegador encaminhará estas informações diretamente ao formulário oficial de feedback ATC da VATBRZ, hospedado no Google Forms.",
-                    "Sending submits these details directly from your browser to the official VATBRZ ATC feedback form, hosted on Google Forms.",
-                  )}
-                </p>
+                <p>{dict.review.submissionNotice}</p>
               </div>
               {sendError && (
                 <div className={styles.notice} role="alert">
                   <Icon name="clock" size={20} />
                   <p>
-                    {tr(
-                      "Não foi possível concluir o envio. Seus dados continuam aqui. Verifique sua conexão e, se estiver em dúvida, confirme com a equipe antes de reenviar.",
-                      "The submission could not be completed. Your details are still here. Check your connection and, if unsure, confirm with the team before sending again.",
-                    )}{" "}
+                    {dict.review.sendError}{" "}
                     <Link
                       className={styles.supportLink}
                       href={"/" + lang + "/contact"}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {tr("Falar com a equipe", "Contact the team")}
+                      {dict.review.contactTeam}
                     </Link>
                   </p>
                 </div>
               )}
               {sending && (
                 <p className={styles.sendingStatus} role="status">
-                  {tr(
-                    "Enviando seu reporte. Aguarde a conclusão antes de sair desta página.",
-                    "Sending your report. Please wait until it finishes before leaving this page.",
-                  )}
+                  {dict.review.sendingStatus}
                 </p>
               )}
               <div className={styles.actions}>
@@ -327,7 +316,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                     focusPanel();
                   }}
                 >
-                  {tr("Editar informações", "Edit details")}
+                  {dict.review.editDetails}
                 </button>
                 <button
                   type="button"
@@ -335,58 +324,43 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   disabled={sending}
                   onClick={sendReport}
                 >
-                  {sending
-                    ? tr("Enviando…", "Sending…")
-                    : tr("Enviar reporte ATC", "Send ATC report")}
+                  {sending ? dict.review.sending : dict.review.submit}
                   <Icon name="arrow" size={17} />
                 </button>
               </div>
             </section>
           ) : (
             <form onSubmit={reviewReport} noValidate>
-              <p className={styles.requiredNote}>
-                {tr(
-                  "Campos com * são obrigatórios.",
-                  "Fields marked * are required.",
-                )}
-              </p>
+              <p className={styles.requiredNote}>{dict.form.requiredNote}</p>
               {Object.values(errors).some(Boolean) && (
                 <p className={styles.errorSummary} role="alert">
-                  {tr(
-                    "Confira os campos destacados para continuar.",
-                    "Check the highlighted fields to continue.",
-                  )}
+                  {dict.form.errorSummary}
                 </p>
               )}
               <fieldset className={styles.section}>
                 <legend>
                   <span className={styles.sectionNumber}>01</span>
-                  {tr("Sua identificação", "Your details")}
+                  {dict.form.section1Title}
                 </legend>
-                <p className={styles.sectionHint}>
-                  {tr(
-                    "Dados do membro que está enviando a avaliação.",
-                    "Details of the member providing feedback.",
-                  )}
-                </p>
+                <p className={styles.sectionHint}>{dict.form.section1Hint}</p>
                 <div className={styles.fields}>
-                  {field("cid", tr("Sua CID VATSIM", "Your VATSIM CID"), {
+                  {field("cid", dict.form.cidLabel, {
                     inputMode: "numeric",
                     maxLength: 7,
                     placeholder: "1234567",
                     autoComplete: "off",
                   })}
-                  {field("name", tr("Seu nome", "Your name"), {
+                  {field("name", dict.form.nameLabel, {
                     autoComplete: "name",
                     maxLength: 120,
-                    placeholder: tr("Nome e sobrenome", "First and last name"),
+                    placeholder: dict.form.namePlaceholder,
                   })}
                   <div className={styles.full}>
-                    {field("email", tr("Seu e-mail", "Your email"), {
+                    {field("email", dict.form.emailLabel, {
                       type: "email",
                       autoComplete: "email",
                       maxLength: 254,
-                      placeholder: "voce@exemplo.com",
+                      placeholder: dict.form.emailPlaceholder,
                     })}
                   </div>
                 </div>
@@ -394,29 +368,20 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               <fieldset className={styles.section}>
                 <legend>
                   <span className={styles.sectionNumber}>02</span>
-                  {tr("O atendimento ATC", "The ATC service")}
+                  {dict.form.section2Title}
                 </legend>
-                <p className={styles.sectionHint}>
-                  {tr(
-                    "Informe a posição que você deseja avaliar e quando ocorreu o atendimento.",
-                    "Enter the position you want to rate and when the service took place.",
-                  )}
-                </p>
-                {field(
-                  "position",
-                  tr("Posição de controle", "Control position"),
-                  {
-                    maxLength: 40,
-                    autoComplete: "off",
-                    placeholder: "SBSP_TWR",
-                    className: styles.callsign,
-                  },
-                )}
+                <p className={styles.sectionHint}>{dict.form.section2Hint}</p>
+                {field("position", dict.form.positionLabel, {
+                  maxLength: 40,
+                  autoComplete: "off",
+                  placeholder: "SBSP_TWR",
+                  className: styles.callsign,
+                })}
                 <div
                   className={styles.chips}
-                  aria-label={tr("Posições frequentes", "Common positions")}
+                  aria-label={dict.form.commonPositionsAria}
                 >
-                  {positions.map((position) => (
+                  {COMMON_POSITIONS.map((position) => (
                     <button
                       type="button"
                       key={position}
@@ -430,13 +395,13 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                 <div className={styles.fields}>
                   {field(
                     "controllerName",
-                    tr("Nome do controlador", "Controller name"),
+                    dict.form.controllerNameLabel,
                     { maxLength: 120, autoComplete: "off" },
                     true,
                   )}
                   {field(
                     "controllerCid",
-                    tr("CID do controlador", "Controller CID"),
+                    dict.form.controllerCidLabel,
                     { maxLength: 7, inputMode: "numeric", autoComplete: "off" },
                     true,
                   )}
@@ -445,68 +410,49 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                   <div className={styles.timeHeader}>
                     <span>
                       <Icon name="clock" size={16} />
-                      {tr(
-                        "Referência de horário: UTC / Zulu",
-                        "Time reference: UTC / Zulu",
-                      )}
+                      {dict.form.timeReference}
                     </span>
                     <button type="button" onClick={fillNow}>
-                      {tr(
-                        "Usar data e hora atuais",
-                        "Use current date and time",
-                      )}
+                      {dict.form.useCurrentDateTime}
                     </button>
                   </div>
                   <div className={styles.fields}>
                     <DatePicker
                       id="report-date"
                       name="date"
-                      label={tr(
-                        "Data da observação (UTC)",
-                        "Observation date (UTC)",
-                      )}
+                      label={dict.form.dateLabel}
                       value={data.date}
                       onChange={(value) => update("date", value)}
                       locale={lang === "en" ? "en-GB" : "pt-BR"}
                       timeZone="UTC"
+                      labels={pickers.date}
                       required
                       error={errors.date}
                     />
                     <TimePicker
                       id="report-time"
                       name="time"
-                      label={tr(
-                        "Hora da observação (UTC)",
-                        "Observation time (UTC)",
-                      )}
+                      label={dict.form.timeLabel}
                       value={data.time}
                       onChange={(value) => update("time", value)}
                       locale={lang === "en" ? "en-GB" : "pt-BR"}
                       timeZone="UTC"
                       zoneLabel="UTC / Zulu"
+                      labels={pickers.time}
                       required
                       error={errors.time}
                     />
                   </div>
-                  <p className={styles.sectionHint}>
-                    {tr(
-                      "Brasília + 3 horas = UTC. Ao passar de 23:59, avance também a data.",
-                      "Brasília + 3 hours = UTC. After 23:59, advance the date as well.",
-                    )}
-                  </p>
+                  <p className={styles.sectionHint}>{dict.form.utcHint}</p>
                 </div>
               </fieldset>
               <fieldset className={styles.section}>
                 <legend>
                   <span className={styles.sectionNumber}>03</span>
-                  {tr("Sua avaliação", "Your feedback")}
+                  {dict.form.section3Title}
                 </legend>
                 <p className={styles.sectionHint}>
-                  {tr(
-                    "Como você avalia o serviço recebido?",
-                    "How would you rate the service?",
-                  )}{" "}
-                  *
+                  {dict.form.section3Hint} *
                 </p>
                 <div className={styles.ratings}>
                   {ATC_RATINGS.map((rating, index) => (
@@ -529,7 +475,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                             <Icon name="star" size={14} key={i} />
                           ))}
                         </span>
-                        <strong>{ratingLabels[index]}</strong>
+                        <strong>{dict.ratings[index]}</strong>
                       </span>
                     </label>
                   ))}
@@ -541,14 +487,11 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                 )}
                 <div className={styles.field}>
                   <label htmlFor="report-comments">
-                    {tr("Conte sua experiência", "Describe your experience")}{" "}
+                    {dict.form.commentsLabel}{" "}
                     <span aria-hidden="true">*</span>
                   </label>
                   <p id="comments-hint" className={styles.sectionHint}>
-                    {tr(
-                      "Descreva o contexto, os pontos positivos e o que poderia melhorar. Inclua seu indicativo de voo se ajudar a identificar o atendimento.",
-                      "Describe the context, what went well and what could improve. Include your flight callsign if it helps identify the service.",
-                    )}
+                    {dict.form.commentsHint}
                   </p>
                   <textarea
                     id="report-comments"
@@ -563,13 +506,11 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                       "comments-hint" +
                       (errors.comments ? " error-comments" : "")
                     }
-                    placeholder={tr(
-                      "Durante a aproximação...",
-                      "During the approach...",
-                    )}
+                    placeholder={dict.form.commentsPlaceholder}
                   />
                   <span className={styles.counter}>
-                    {data.comments.length} / 5.000
+                    {numberFormatter.format(data.comments.length)} /{" "}
+                    {numberFormatter.format(5000)}
                   </span>
                   {errors.comments && (
                     <p id="error-comments" className={styles.error}>
@@ -579,14 +520,9 @@ export default function AtcReportForm({ lang }: { lang: string }) {
                 </div>
               </fieldset>
               <div className={styles.formFooter}>
-                <p>
-                  {tr(
-                    "Você poderá conferir todas as informações na próxima etapa.",
-                    "You can review all the details in the next step.",
-                  )}
-                </p>
+                <p>{dict.form.footerHint}</p>
                 <button type="submit" className="button">
-                  {tr("Revisar reporte", "Review report")}
+                  {dict.form.reviewButton}
                   <Icon name="arrow" size={17} />
                 </button>
               </div>
@@ -599,82 +535,54 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               <Icon name="tower" size={20} />
               <span>VATBRZ / ATC</span>
               <span className={styles.draft}>
-                {receivedAt
-                  ? tr("ENVIADO", "SENT")
-                  : tr("RASCUNHO", "DRAFT")}
+                {receivedAt ? dict.sidebar.sent : dict.sidebar.draft}
               </span>
             </div>
             <span className={styles.stripLabel}>
-              {tr("POSIÇÃO AVALIADA", "POSITION UNDER REVIEW")}
+              {dict.sidebar.positionLabel}
             </span>
             <strong className={styles.position}>
               {data.position.toUpperCase() || "––––_–––"}
             </strong>
             <div className={styles.stripDetail}>
-              <span>{tr("OBSERVAÇÃO", "OBSERVATION")}</span>
+              <span>{dict.sidebar.observation}</span>
               <strong>{observed}</strong>
             </div>
             <div className={styles.stripDetail}>
-              <span>{tr("AVALIAÇÃO", "RATING")}</span>
+              <span>{dict.sidebar.rating}</span>
               <strong>
                 {ratingIndex >= 0
-                  ? ratingLabels[ratingIndex]
-                  : tr("A selecionar", "Not selected")}
+                  ? dict.ratings[ratingIndex]
+                  : dict.sidebar.notSelected}
               </strong>
             </div>
             <div className={styles.progressText}>
-              <span>{tr("Preenchimento", "Completion")}</span>
-              <span>{completed} / 8</span>
+              <span>{dict.sidebar.completion}</span>
+              <span>
+                {completed} / {REQUIRED_FIELDS.length}
+              </span>
             </div>
             <progress
               className={styles.progress}
-              max={8}
+              max={REQUIRED_FIELDS.length}
               value={completed}
-              aria-label={tr(
-                "Campos obrigatórios preenchidos",
-                "Required fields completed",
-              )}
+              aria-label={dict.sidebar.progressAria}
             />
           </div>
           <div className={styles.guidance}>
-            <span className="eyebrow">
-              {tr("UM BOM REPORTE", "A USEFUL REPORT")}
-            </span>
-            <h3>
-              {tr("O que incluir no reporte", "What to include")}
-            </h3>
+            <span className="eyebrow">{dict.sidebar.guidanceEyebrow}</span>
+            <h3>{dict.sidebar.guidanceTitle}</h3>
             <ul>
-              <li>
-                {tr(
-                  "Identifique a posição e o horário com atenção.",
-                  "Check the position and time carefully.",
-                )}
-              </li>
-              <li>
-                {tr(
-                  "Relate os fatos com clareza e respeito.",
-                  "Describe the facts clearly and respectfully.",
-                )}
-              </li>
-              <li>
-                {tr(
-                  "Reconheça também as boas experiências.",
-                  "Share positive experiences too.",
-                )}
-              </li>
+              {dict.sidebar.guidanceItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
             <div className={styles.privacy}>
               <Icon name="users" size={20} />
-              <p>
-                {tr(
-                  "Seu relato será destinado à equipe responsável pelo treinamento ATC. Seus dados não ficam salvos neste navegador ao sair da página.",
-                  "Your report is intended for the ATC training team. Your details are not saved in this browser when you leave the page.",
-                )}
-              </p>
+              <p>{dict.sidebar.privacyNote}</p>
             </div>
             <Link href={"/" + lang + "/contact"}>
-              {tr("Precisa falar com a equipe?", "Need to contact the team?")}{" "}
-              <Icon name="arrow" size={15} />
+              {dict.sidebar.contactLink} <Icon name="arrow" size={15} />
             </Link>
           </div>
         </aside>

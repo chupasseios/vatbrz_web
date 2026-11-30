@@ -39,10 +39,10 @@ src/
     PortalUI.tsx            PageHeading, SectionHeading, ActionLink e HelpBanner
     ResourceDirectory.tsx   Busca, filtros em pílula e favoritos em localStorage
     ThemeToggle.tsx         Alternância entre tema claro e escuro
-  dictionaries/             Contatos e FAQ em JSON (pt-br.json, en.json)
-  lib/                      base-path, fonts, portal, date-time, vatsim-live, atc-report e entrega
+  dictionaries/             Todos os textos PT-BR e EN em JSON (pt-br.json, en.json)
+  lib/                      base-path, fonts, i18n, portal, date-time, vatsim-live, atc-report e entrega
   services/                 Filtro de eventos VATSIM e modelo de equipe
-  getDictionary.ts          Leitura dos dicionários no build SSG
+  getDictionary.ts          Carregamento assíncrono por idioma no build SSG
 ```
 
 ## Exportação estática (SSG) e rotas

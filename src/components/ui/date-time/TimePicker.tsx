@@ -8,21 +8,38 @@ import {
 } from "react";
 import Icon from "@/components/Icon";
 import { isTime, zonedNow } from "@/lib/date-time";
+import { getDictionarySync, type Dictionary } from "@/lib/i18n";
 import PickerField, { type PickerProps } from "./PickerField";
 import styles from "./Pickers.module.css";
 
+export type TimePickerLabels = Dictionary["pickers"]["time"];
+
 export interface TimePickerProps extends PickerProps {
   zoneLabel?: string;
+  labels?: TimePickerLabels;
 }
+
+const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+const MINUTES = Array.from({ length: 60 }, (_, i) =>
+  String(i).padStart(2, "0"),
+);
+
+function defaultTimeLabels(locale: string): TimePickerLabels {
+  return getDictionarySync(
+    locale.toLowerCase().startsWith("pt") ? "pt-br" : "en",
+  ).pickers.time;
+}
+
 function TimeOptions({
   value,
   onChange,
   locale = "pt-BR",
   timeZone = "UTC",
   zoneLabel,
+  labels,
   close,
 }: TimePickerProps & { close: () => void }) {
-  const pt = locale.toLowerCase().startsWith("pt");
+  const copy = labels ?? defaultTimeLabels(locale);
   const id = useId();
   const [draft, setDraft] = useState(
     isTime(value) ? value : zonedNow(timeZone).time,
@@ -30,6 +47,7 @@ function TimeOptions({
   const hourList = useRef<HTMLDivElement>(null);
   const minuteList = useRef<HTMLDivElement>(null);
   const [hour, minute] = draft.split(":");
+
   useLayoutEffect(() => {
     for (const list of [hourList.current, minuteList.current]) {
       const selected = list?.querySelector<HTMLElement>(
@@ -42,8 +60,10 @@ function TimeOptions({
           selected.offsetHeight / 2;
     }
   }, [hour, minute]);
+
   const update = (part: "hour" | "minute", next: string) =>
     setDraft(part === "hour" ? next + ":" + minute : hour + ":" + next);
+
   const move = (
     event: KeyboardEvent<HTMLDivElement>,
     part: "hour" | "minute",
@@ -81,70 +101,54 @@ function TimeOptions({
     event.preventDefault();
     update(part, String(next).padStart(2, "0"));
   };
+
   const list = (part: "hour" | "minute") => {
     const selected = part === "hour" ? hour : minute;
     const prefix = id + "-" + part + "-";
+    const options = part === "hour" ? HOURS : MINUTES;
     return (
       <div className={styles.timeColumn}>
         <span className={styles.columnLabel}>
-          {part === "hour"
-            ? pt
-              ? "HORAS"
-              : "HOURS"
-            : pt
-              ? "MINUTOS"
-              : "MINUTES"}
+          {part === "hour" ? copy.hoursHeading : copy.minutesHeading}
         </span>
         <div
           ref={part === "hour" ? hourList : minuteList}
           role="listbox"
-          aria-label={
-            part === "hour"
-              ? pt
-                ? "Horas"
-                : "Hours"
-              : pt
-                ? "Minutos"
-                : "Minutes"
-          }
+          aria-label={part === "hour" ? copy.hoursAria : copy.minutesAria}
           aria-activedescendant={prefix + selected}
           tabIndex={0}
           data-picker-autofocus={part === "hour" || undefined}
           className={styles.timeList}
           onKeyDown={(event) => move(event, part)}
         >
-          {Array.from({ length: part === "hour" ? 24 : 60 }, (_, index) => {
-            const option = String(index).padStart(2, "0");
-            return (
-              <div
-                key={option}
-                id={prefix + option}
-                role="option"
-                aria-selected={selected === option}
-                className={styles.timeOption}
-                onClick={() => {
-                  update(part, option);
-                  (part === "hour" ? hourList : minuteList).current?.focus({
-                    preventScroll: true,
-                  });
-                }}
-              >
-                {option}
-                {selected === option && <Icon name="check" size={14} />}
-              </div>
-            );
-          })}
+          {options.map((option) => (
+            <div
+              key={option}
+              id={prefix + option}
+              role="option"
+              aria-selected={selected === option}
+              className={styles.timeOption}
+              onClick={() => {
+                update(part, option);
+                (part === "hour" ? hourList : minuteList).current?.focus({
+                  preventScroll: true,
+                });
+              }}
+            >
+              {option}
+              {selected === option && <Icon name="check" size={14} />}
+            </div>
+          ))}
         </div>
       </div>
     );
   };
+
   return (
     <>
       <div className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>
-            {pt ? "SELECIONE O HORÁRIO" : "SELECT A TIME"}
-          </span>
+          <span className={styles.eyebrow}>{copy.eyebrow}</span>
           <div className={styles.timePreview}>
             {draft}
             <span>{zoneLabel || timeZone}</span>
@@ -165,7 +169,7 @@ function TimeOptions({
             close();
           }}
         >
-          {pt ? "Limpar" : "Clear"}
+          {copy.clear}
         </button>
         <button
           type="button"
@@ -173,7 +177,7 @@ function TimeOptions({
           onClick={() => setDraft(zonedNow(timeZone).time)}
         >
           <Icon name="clock" size={15} />
-          {pt ? "Agora" : "Now"}
+          {copy.now}
         </button>
       </div>
       <button
@@ -184,14 +188,16 @@ function TimeOptions({
           close();
         }}
       >
-        {pt ? "Aplicar horário" : "Apply time"}
+        {copy.apply}
         <Icon name="check" size={16} />
       </button>
     </>
   );
 }
+
 export default function TimePicker(props: TimePickerProps) {
-  const { value, locale = "pt-BR", zoneLabel, timeZone = "UTC" } = props;
+  const { value, locale = "pt-BR", zoneLabel, timeZone = "UTC", labels } = props;
+  const copy = labels ?? defaultTimeLabels(locale);
   return (
     <PickerField
       {...props}
@@ -202,7 +208,9 @@ export default function TimePicker(props: TimePickerProps) {
       placeholder={props.placeholder || "--:--"}
       dialogLabel={props.label}
     >
-      {(close) => <TimeOptions {...props} close={close} locale={locale} />}
+      {(close) => (
+        <TimeOptions {...props} labels={copy} close={close} locale={locale} />
+      )}
     </PickerField>
   );
 }

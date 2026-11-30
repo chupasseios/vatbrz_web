@@ -6,16 +6,15 @@ Todo o conteúdo fica versionado no repositório e é publicado a cada build est
 
 ## Onde editar
 
+Todo texto visível da interface (títulos, navegação, rodapé, recursos, eventos, equipe, contato, marca, reporte ATC, erros e seletores de data/hora) está centralizado em `src/dictionaries/pt-br.json` e `src/dictionaries/en.json`. O TypeScript (`src/lib/i18n.ts`) e o teste `tests/dictionaries.test.mjs` exigem paridade exata entre os dois arquivos.
+
 | Conteúdo | Arquivo |
 | --- | --- |
-| E-mails de departamentos e FAQ base | `src/dictionaries/pt-br.json` e `src/dictionaries/en.json` |
-| Links oficiais e catálogo de recursos | `src/lib/portal.ts` |
-| Navegação e rodapé | `src/components/NavBar.tsx` e `src/components/Footer.tsx` |
-| Passos e destaques de Pilotos e ATC | `src/components/CareerPage.tsx` |
-| Itens dos checklists | `src/components/FlightChecklist.tsx` |
-| Equipe e departamentos | `src/services/staff.ts` e rótulos em `src/app/[lang]/staff/StaffClient.tsx` |
-| Logotipos e paleta institucional | `public/logos/`, `src/app/[lang]/branding/page.tsx` e `src/components/BrandPalette.tsx` |
-| Regras e campos do reporte ATC | `src/lib/atc-report.ts`, `src/lib/atc-report-delivery.ts` e `src/components/AtcReportForm.tsx` |
+| Todos os textos, rótulos, FAQ, e-mails e mensagens de erro | `src/dictionaries/pt-br.json` e `src/dictionaries/en.json` |
+| URLs externas e estrutura do catálogo de recursos | `src/lib/portal.ts` |
+| Estrutura de equipe e departamentos | `src/services/staff.ts` |
+| Logotipos e códigos hex da paleta | `public/logos/` e `src/components/BrandPalette.tsx` |
+| Regras de validação e mapeamento do reporte ATC | `src/lib/atc-report.ts` e `src/lib/atc-report-delivery.ts` |
 
 ## Adicionar ou editar recursos
 
