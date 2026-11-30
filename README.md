@@ -49,7 +49,7 @@ tests/                         Testes unitários isolados (sem chamadas externas
 ## Observações
 
 - Os dados da equipe em `src/services/staff.ts` são demonstrativos (`STAFF_DATA_IS_DEMO = true`) e devem ser trocados por dados oficiais antes da publicação institucional.
-- O mapa da página inicial é ilustrativo e a contagem regional de pilotos é aproximada.
+- A contagem regional de pilotos na página inicial é aproximada.
 - O formulário de reporte ATC envia diretamente do navegador para o Google Forms oficial (`mode: "no-cors"`). A suíte de testes usa mocks e nunca envia registros reais.
 
 ## Stack

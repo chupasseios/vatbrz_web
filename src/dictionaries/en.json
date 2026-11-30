@@ -69,6 +69,12 @@
     "theme": {
       "toLight": "Use light theme",
       "toDark": "Use dark theme"
+    },
+    "favorites": {
+      "title": "Favorites",
+      "buttonAria": "Open favorite resources",
+      "manage": "View all",
+      "removePrefix": "Remove from favorites: "
     }
   },
   "footer": {
@@ -92,11 +98,11 @@
       },
       "help": {
         "title": "Help",
-        "faq": "FAQ",
         "memberPortal": "Member portal",
         "atcPortal": "ATC portal",
         "learningCentre": "Learning centre",
-        "community": "VATSIM community"
+        "community": "VATSIM community",
+        "networkStatus": "Network status"
       }
     },
     "divisionSuffix": "Brazilian Division of VATSIM.",
@@ -144,60 +150,80 @@
         "cta": "Explore the ATC hub"
       },
       "helpLabel": "Not sure where to start?",
-      "helpFaq": "FAQ",
       "helpContact": "Talk to the team",
       "helpCommunity": "VATSIM community"
     },
-    "network": {
-      "mapLabel": "BRASIL",
-      "mapSubLabel": "VATSIM AIRSPACE",
-      "eyebrow": "BRAZILIAN AIRSPACE",
-      "title": "Live traffic in Brazil",
-      "description": "Pilots and controllers connected right now in Brazilian airspace.",
-      "pilotsLabel": "pilots in the region",
-      "atcLabel": "ATC positions",
-      "openRadar": "Open live radar",
-      "loading": "Checking the network…",
-      "unavailable": "Data unavailable.",
-      "retry": "Try again",
-      "refreshNote": "Refreshes every 60 s",
-      "disclaimer": "Approximate regional count. Map is illustrative."
+    "activity": {
+      "eyebrow": "DIVISION ACTIVITY",
+      "title": "Happening in VATBRZ",
+      "events": {
+        "title": "Upcoming events",
+        "allLink": "Full calendar",
+        "liveBadge": "Live",
+        "loading": "Checking VATSIM events…",
+        "emptyTitle": "No upcoming events right now",
+        "emptyDescription": "New division events appear here as soon as they are published on VATSIM.",
+        "errorTitle": "Calendar unavailable right now",
+        "errorDescription": "Could not load upcoming events from VATSIM.",
+        "retry": "Try again"
+      },
+      "network": {
+        "title": "On the network now",
+        "radarLink": "Live radar",
+        "pilots": "Pilots",
+        "controllers": "Controllers",
+        "positionsEyebrow": "OPEN POSITIONS",
+        "loading": "Checking active positions…",
+        "emptyPositions": "No ATC positions online right now.",
+        "moreOnRadarPrefix": "+",
+        "moreOnRadarSuffix": " more on live radar",
+        "unavailable": "Data unavailable.",
+        "retry": "Try again"
+      }
     },
-    "community": {
-      "eyebrow": "DIVISION EVENTS",
-      "titleLine1": "Fly in division",
-      "titleLine2": "events.",
-      "description": "Join group flights and fully staffed airports organised by the division.",
-      "cta": "View events calendar",
-      "welcomeTitle": "New to VATSIM?",
-      "welcomeDescription": "Follow the steps to set up your simulator or join controller training.",
-      "startFlying": "How to start flying",
-      "startControlling": "How to start controlling",
-      "forums": "VATSIM forums"
-    },
-    "faq": {
-      "eyebrow": "COMMON QUESTIONS",
-      "title": "Frequently asked questions",
-      "description": "Direct answers about how the network and the Brazilian division work.",
-      "helpLink": "I still need help",
-      "items": [
-        {
-          "question": "What is VATSIM?",
-          "answer": "VATSIM (Virtual Air Traffic Simulation Network) is a worldwide virtual aviation network that simulates real-world air traffic, letting you fly or control anywhere in the world."
+    "tools": {
+      "eyebrow": "QUICK ACCESS",
+      "title": "Everyday tools",
+      "allLink": "All resources",
+      "comingSoon": "Soon",
+      "items": {
+        "radar": {
+          "title": "VATSIM Radar",
+          "description": "Live traffic and ATC positions on the map."
         },
-        {
-          "question": "Do I need to pay to join?",
-          "answer": "VATSIM membership is free. You need a compatible simulator and a connection client; some simulators and add-ons are paid."
+        "events": {
+          "title": "Events calendar",
+          "description": "Group flights and official division events."
         },
-        {
-          "question": "What is VATBRZ?",
-          "answer": "VATBRZ is the Brazilian division of VATSIM, responsible for air traffic control and virtual flight simulation in Brazilian airspace."
+        "hub": {
+          "title": "VATBRZ Hub",
+          "description": "Central hub for VATSIM Brazil systems and services."
         },
-        {
-          "question": "Where can I find training materials?",
-          "answer": "The Pilots section covers your first steps. For controlling, the ATC hub links to the division's manuals and training portal."
+        "atcPortal": {
+          "title": "ATC Portal",
+          "description": "Manuals, local charts and sector procedures."
+        },
+        "atcFeedback": {
+          "title": "ATC feedback",
+          "description": "Share feedback on division control sessions."
+        },
+        "stats": {
+          "title": "VATSIM Stats",
+          "description": "Flight hours, ATC time and network statistics."
+        },
+        "atcBooking": {
+          "title": "ATC booking",
+          "description": "Schedule control positions on the network."
+        },
+        "stepclimbIds": {
+          "title": "StepClimb IDS",
+          "description": "Operational display and airport information."
+        },
+        "stepclimbBooking": {
+          "title": "StepClimb Booking",
+          "description": "Flight and slot bookings for events."
         }
-      ]
+      }
     }
   },
   "career": {
@@ -331,13 +357,25 @@
         "title": "Live traffic",
         "description": "Find pilots and control positions connected to the network."
       },
+      "hub": {
+        "title": "VATBRZ Hub",
+        "description": "Central hub for VATSIM Brazil systems, services and information."
+      },
       "atc": {
         "title": "Controller portal",
         "description": "Manuals, software and local procedures for your sectors."
       },
       "atc-report": {
-        "title": "ATC report form",
+        "title": "ATC feedback",
         "description": "Rate the ATC service and share your experience with the training team."
+      },
+      "stepclimb-ids": {
+        "title": "StepClimb IDS",
+        "description": "Operational display with airport, runway and sector information."
+      },
+      "stepclimb-booking": {
+        "title": "StepClimb Booking",
+        "description": "Flight and slot bookings for division events."
       },
       "learning": {
         "title": "Learning centre",

@@ -69,6 +69,12 @@
     "theme": {
       "toLight": "Ativar tema claro",
       "toDark": "Ativar tema escuro"
+    },
+    "favorites": {
+      "title": "Favoritos",
+      "buttonAria": "Abrir recursos favoritos",
+      "manage": "Ver na central",
+      "removePrefix": "Remover dos favoritos: "
     }
   },
   "footer": {
@@ -92,11 +98,11 @@
       },
       "help": {
         "title": "Ajuda",
-        "faq": "Dúvidas recorrentes",
         "memberPortal": "Portal do membro",
         "atcPortal": "Portal de controle",
         "learningCentre": "Centro de aprendizagem",
-        "community": "Comunidade VATSIM"
+        "community": "Comunidade VATSIM",
+        "networkStatus": "Status da rede"
       }
     },
     "divisionSuffix": "Divisão Brasileira da VATSIM.",
@@ -144,60 +150,80 @@
         "cta": "Explorar área ATC"
       },
       "helpLabel": "Ficou em dúvida por onde começar?",
-      "helpFaq": "Perguntas frequentes",
       "helpContact": "Fale com a equipe",
       "helpCommunity": "Comunidade VATSIM"
     },
-    "network": {
-      "mapLabel": "BRASIL",
-      "mapSubLabel": "VATSIM AIRSPACE",
-      "eyebrow": "ESPAÇO AÉREO BRASILEIRO",
-      "title": "Tráfego ao vivo no Brasil",
-      "description": "Pilotos e controladores conectados agora no espaço aéreo brasileiro.",
-      "pilotsLabel": "pilotos na região",
-      "atcLabel": "posições ATC",
-      "openRadar": "Abrir radar ao vivo",
-      "loading": "Consultando a rede…",
-      "unavailable": "Dados indisponíveis.",
-      "retry": "Tentar novamente",
-      "refreshNote": "Atualização a cada 60 s",
-      "disclaimer": "Contagem regional aproximada. O mapa é ilustrativo."
+    "activity": {
+      "eyebrow": "ATIVIDADE NA DIVISÃO",
+      "title": "Acontecendo na VATBRZ",
+      "events": {
+        "title": "Próximos eventos",
+        "allLink": "Agenda completa",
+        "liveBadge": "Ao vivo",
+        "loading": "Consultando eventos na VATSIM…",
+        "emptyTitle": "Nenhum evento nos próximos dias",
+        "emptyDescription": "Novos eventos da divisão aparecem aqui assim que são publicados na VATSIM.",
+        "errorTitle": "Agenda indisponível no momento",
+        "errorDescription": "Não foi possível consultar os eventos na VATSIM agora.",
+        "retry": "Tentar novamente"
+      },
+      "network": {
+        "title": "Na rede agora",
+        "radarLink": "Radar ao vivo",
+        "pilots": "Pilotos",
+        "controllers": "Controladores",
+        "positionsEyebrow": "POSIÇÕES ABERTAS",
+        "loading": "Consultando posições conectadas…",
+        "emptyPositions": "Nenhuma posição ATC conectada no momento.",
+        "moreOnRadarPrefix": "+",
+        "moreOnRadarSuffix": " no radar ao vivo",
+        "unavailable": "Dados indisponíveis.",
+        "retry": "Tentar novamente"
+      }
     },
-    "community": {
-      "eyebrow": "EVENTOS DA DIVISÃO",
-      "titleLine1": "Voe nos eventos",
-      "titleLine2": "da VATBRZ.",
-      "description": "Participe de voos em grupo e aeroportos com controle completo organizados pela divisão.",
-      "cta": "Ver agenda de eventos",
-      "welcomeTitle": "Primeira vez na VATSIM?",
-      "welcomeDescription": "Veja o passo a passo para configurar o simulador ou entrar no treinamento de controle.",
-      "startFlying": "Como começar a voar",
-      "startControlling": "Como começar a controlar",
-      "forums": "Fóruns da VATSIM"
-    },
-    "faq": {
-      "eyebrow": "DÚVIDAS COMUNS",
-      "title": "Perguntas frequentes",
-      "description": "Respostas diretas sobre como funciona a rede e a divisão brasileira.",
-      "helpLink": "Ainda preciso de ajuda",
-      "items": [
-        {
-          "question": "O que é a VATSIM?",
-          "answer": "A VATSIM (Virtual Air Traffic Simulation Network) é uma rede mundial de aviação virtual que simula o tráfego aéreo real, onde você pode voar ou controlar em qualquer lugar do mundo."
+    "tools": {
+      "eyebrow": "ACESSO RÁPIDO",
+      "title": "Ferramentas do dia a dia",
+      "allLink": "Todos os recursos",
+      "comingSoon": "Em breve",
+      "items": {
+        "radar": {
+          "title": "VATSIM Radar",
+          "description": "Tráfego e posições ATC ao vivo no mapa."
         },
-        {
-          "question": "Preciso pagar para participar?",
-          "answer": "A participação na VATSIM é gratuita. Você precisa de um simulador compatível e de um cliente de conexão; alguns simuladores e complementos são pagos."
+        "events": {
+          "title": "Agenda de eventos",
+          "description": "Voos em grupo e eventos oficiais da divisão."
         },
-        {
-          "question": "O que é a VATBRZ?",
-          "answer": "A VATBRZ é a divisão brasileira da VATSIM, responsável pelo controle de tráfego aéreo e pelos serviços de simulação de voo no espaço aéreo brasileiro."
+        "hub": {
+          "title": "VATBRZ Hub",
+          "description": "Central de sistemas e serviços da VATSIM Brasil."
         },
-        {
-          "question": "Onde encontro os materiais de treinamento?",
-          "answer": "Na área de Pilotos você encontra os primeiros passos. Para controle, a área ATC reúne o acesso ao portal de manuais e treinamento da divisão."
+        "atcPortal": {
+          "title": "Portal ATC",
+          "description": "Manuais, cartas locais e procedimentos de setor."
+        },
+        "atcFeedback": {
+          "title": "Feedback ATC",
+          "description": "Avalie o atendimento de controle na divisão."
+        },
+        "stats": {
+          "title": "VATSIM Stats",
+          "description": "Horas de voo, controle e estatísticas na rede."
+        },
+        "atcBooking": {
+          "title": "Reserva ATC",
+          "description": "Agendamento de posições de controle na rede."
+        },
+        "stepclimbIds": {
+          "title": "StepClimb IDS",
+          "description": "Painel operacional e informações de aeródromos."
+        },
+        "stepclimbBooking": {
+          "title": "StepClimb Booking",
+          "description": "Reservas de voos e slots em eventos."
         }
-      ]
+      }
     }
   },
   "career": {
@@ -331,13 +357,25 @@
         "title": "Tráfego ao vivo",
         "description": "Encontre pilotos e posições de controle conectadas na rede."
       },
+      "hub": {
+        "title": "VATBRZ Hub",
+        "description": "Central de sistemas, serviços e informações da VATSIM Brasil."
+      },
       "atc": {
         "title": "Portal de controle",
         "description": "Manuais, softwares e procedimentos locais para os seus setores."
       },
       "atc-report": {
-        "title": "Formulário de reporte ATC",
+        "title": "Feedback ATC",
         "description": "Avalie o serviço de controle e compartilhe sua experiência com a equipe de treinamento."
+      },
+      "stepclimb-ids": {
+        "title": "StepClimb IDS",
+        "description": "Painel operacional com informações de aeródromos, pistas e setores."
+      },
+      "stepclimb-booking": {
+        "title": "StepClimb Booking",
+        "description": "Reservas de voos e slots para os eventos da divisão."
       },
       "learning": {
         "title": "Centro de aprendizagem",

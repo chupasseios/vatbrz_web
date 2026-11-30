@@ -13,7 +13,7 @@ src/
     globals.css             Tokens de tema (claro/escuro) e estilos globais
     [lang]/
       layout.tsx            Layout aninhado por idioma (NavBar, Footer, HtmlLangSync e metadados)
-      page.tsx              Página inicial (capa, caminhos piloto/ATC, rede ao vivo, eventos e FAQ)
+      page.tsx              Página inicial (capa, caminhos piloto/ATC, atividade ao vivo e ferramentas do dia a dia)
       piloto/page.tsx       Área do piloto (usa CareerPage)
       atc/page.tsx          Área do controlador (usa CareerPage com prop atc)
       events/               Agenda de eventos ao vivo (page.tsx + EventsClient.tsx)
@@ -29,18 +29,19 @@ src/
     AtcReportForm.tsx       Formulário de reporte ATC com validação e etapa de revisão
     BrandPalette.tsx        Paleta copiável da marca
     CareerPage.tsx          Template compartilhado de /piloto e /atc
+    FavoritesMenu.tsx       Dropdown de recursos favoritados no cabeçalho e menu móvel
     FlightChecklist.tsx     Checklists salvos em sessionStorage
     Footer.tsx              Rodapé institucional e canais oficiais
     HeroStartLink.tsx       Rolagem suave e destaque na seção #comecar
     HtmlLangSync.tsx        Mantém documentElement.lang atualizado na troca PT/EN
     Icon.tsx                Ícones SVG tipados
+    LiveActivity.tsx        Próximos eventos e tráfego/posições ATC da VATSIM ao vivo
     NavBar.tsx              Navegação principal, tema, idioma e menu móvel
-    NetworkPanel.tsx        Indicadores regionais da VATSIM ao vivo
     PortalUI.tsx            PageHeading, SectionHeading, ActionLink e HelpBanner
     ResourceDirectory.tsx   Busca, filtros em pílula e favoritos em localStorage
     ThemeToggle.tsx         Alternância entre tema claro e escuro
   dictionaries/             Todos os textos PT-BR e EN em JSON (pt-br.json, en.json)
-  lib/                      base-path, fonts, i18n, portal, date-time, vatsim-live, atc-report e entrega
+  lib/                      base-path, favorites, fonts, i18n, portal, date-time, vatsim-live, atc-report e entrega
   services/                 Filtro de eventos VATSIM e modelo de equipe
   getDictionary.ts          Carregamento assíncrono por idioma no build SSG
 ```
@@ -57,7 +58,7 @@ O portal usa Next.js App Router com `output: "export"` e `trailingSlash: true` e
 
 | Integração | Origem / destino | Comportamento |
 | --- | --- | --- |
-| Tráfego ao vivo | `https://data.vatsim.net/v3/vatsim-data.json` (CORS `*`) | Consulta a cada 60 s (timeout 12 s) em `vatsim-live.ts` / `NetworkPanel.tsx`. Filtra ATC brasileiro (`SB/SD/SN/SW/SS/SI/SJ`, `facility > 0`) e pilotos na região. |
+| Tráfego ao vivo | `https://data.vatsim.net/v3/vatsim-data.json` (CORS `*`) | Consulta a cada 60 s (pausada em abas ocultas, timeout 12 s) em `vatsim-live.ts` / `LiveActivity.tsx`. Filtra ATC brasileiro (`SB/SD/SN/SW/SS/SI/SJ`, `facility > 0`) e pilotos na região. |
 | Eventos | `https://my.vatsim.net/api/v1/events/all` (CORS `*`) | Busca ao abrir `/events` (timeout 10 s) em `services/vatsim.ts` / `EventsClient.tsx`. Filtra eventos ativos da divisão `BRZ` ou aeroportos brasileiros, sanitiza HTML com DOMPurify e gera `.ics`. |
 | Reporte ATC | Google Forms oficial (`/formResponse?hl=en`) | Valida campos no navegador (`atc-report.ts`), exige revisão e envia um único `POST` em `mode: "no-cors"` (`atc-report-delivery.ts`, timeout 15 s, sem reenvio automático). |
 

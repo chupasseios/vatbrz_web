@@ -23,6 +23,9 @@ export type IconName =
   | "chevron"
   | "compass"
   | "clock"
+  | "chart"
+  | "monitor"
+  | "bookmark"
   | "refresh";
 const paths: Record<IconName, React.ReactNode> = {
   arrow: (
@@ -118,6 +121,20 @@ const paths: Record<IconName, React.ReactNode> = {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </>
+  ),
+  chart: (
+    <>
+      <path d="M4 20h16M7 16v-4m5 4V7m5 9v-6" />
+    </>
+  ),
+  monitor: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  bookmark: (
+    <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z" />
   ),
   refresh: (
     <>

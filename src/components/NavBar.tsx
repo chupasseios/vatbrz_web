@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
+import FavoritesMenu, { MobileFavoritesSection } from "./FavoritesMenu";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 import { assetPath } from "@/lib/base-path";
@@ -42,9 +43,11 @@ function LanguageSwitcher({
 export default function NavBar({
   lang,
   dict,
+  resourceItems,
 }: {
   lang: string;
   dict: Dictionary["nav"];
+  resourceItems: Dictionary["resources"]["items"];
 }) {
   const pathname = usePathname() || "/" + lang;
   const [open, setOpen] = useState(false);
@@ -71,7 +74,7 @@ export default function NavBar({
     <header
       className="site-header"
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && open) {
           setOpen(false);
           toggle.current?.focus();
         }
@@ -103,6 +106,11 @@ export default function NavBar({
               {label}
             </Link>
           ))}
+          <FavoritesMenu
+            lang={lang}
+            dict={dict.favorites}
+            resourceItems={resourceItems}
+          />
         </nav>
         <div className="nav-actions">
           <ThemeToggle lang={lang} labels={dict.theme} />
@@ -167,6 +175,12 @@ export default function NavBar({
               <Icon name="chevron" size={16} />
             </Link>
           ))}
+          <MobileFavoritesSection
+            lang={lang}
+            dict={dict.favorites}
+            resourceItems={resourceItems}
+            onSelect={() => setOpen(false)}
+          />
           <a href={links.account} target="_blank" rel="noopener noreferrer">
             {dict.memberArea}
             <Icon name="external" size={16} />

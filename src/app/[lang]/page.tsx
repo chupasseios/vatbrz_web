@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroStartLink from "@/components/HeroStartLink";
-import Icon from "@/components/Icon";
-import NetworkPanel from "@/components/NetworkPanel";
+import Icon, { type IconName } from "@/components/Icon";
+import LiveActivity from "@/components/LiveActivity";
 import { ActionLink, SectionHeading } from "@/components/PortalUI";
 import { getDictionary } from "@/getDictionary";
 import { assetPath } from "@/lib/base-path";
@@ -15,7 +15,103 @@ export default async function Home({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  const { hero, start, network, community, faq } = dict.home;
+  const { hero, start, activity, tools } = dict.home;
+  type ToolShortcut = {
+    key: keyof typeof tools.items;
+    icon: IconName;
+    tone: "pilot" | "atc" | "community";
+    href?: string;
+  };
+  const dailyTools: ToolShortcut[] = [
+    { key: "radar", icon: "compass", tone: "pilot", href: links.radar },
+    {
+      key: "events",
+      icon: "calendar",
+      tone: "pilot",
+      href: "/" + lang + "/events",
+    },
+    { key: "hub", icon: "users", tone: "community", href: links.hub },
+    { key: "atcPortal", icon: "tower", tone: "atc", href: links.atc },
+    {
+      key: "atcFeedback",
+      icon: "headset",
+      tone: "atc",
+      href: "/" + lang + "/resources/atc-report",
+    },
+    { key: "stats", icon: "chart", tone: "pilot", href: links.stats },
+    {
+      key: "stepclimbIds",
+      icon: "monitor",
+      tone: "community",
+      href: links.stepclimbIds,
+    },
+    {
+      key: "stepclimbBooking",
+      icon: "bookmark",
+      tone: "community",
+      href: links.stepclimbBooking,
+    },
+    { key: "atcBooking", icon: "clock", tone: "atc" },
+  ];
+
+  const renderToolCard = (tool: ToolShortcut) => {
+    const copy = tools.items[tool.key];
+    const content = (
+      <>
+        <span className="tool-icon">
+          <Icon name={tool.icon} size={19} />
+        </span>
+        <div className="tool-copy">
+          <div className="tool-title-row">
+            <h3>{copy.title}</h3>
+            {!tool.href && (
+              <span className="tool-soon-badge">{tools.comingSoon}</span>
+            )}
+          </div>
+          <p>{copy.description}</p>
+        </div>
+      </>
+    );
+
+    if (!tool.href) {
+      return (
+        <div
+          key={tool.key}
+          className="tool-card tool-card-disabled"
+          data-tone={tool.tone}
+          aria-disabled="true"
+        >
+          {content}
+        </div>
+      );
+    }
+
+    if (tool.href.startsWith("https://")) {
+      return (
+        <a
+          key={tool.key}
+          href={tool.href}
+          className="tool-card"
+          data-tone={tool.tone}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {content}
+        </a>
+      );
+    }
+
+    return (
+      <Link
+        key={tool.key}
+        href={tool.href}
+        className="tool-card"
+        data-tone={tool.tone}
+      >
+        {content}
+      </Link>
+    );
+  };
 
   return (
     <main id="main-content">
@@ -147,10 +243,6 @@ export default async function Home({
           <div className="journey-help-strip">
             <span className="journey-help-label">{start.helpLabel}</span>
             <div className="journey-help-links">
-              <a href="#faq">
-                <Icon name="book" size={15} />
-                {start.helpFaq}
-              </a>
               <Link href={"/" + lang + "/contact"}>
                 <Icon name="headset" size={15} />
                 {start.helpContact}
@@ -166,78 +258,20 @@ export default async function Home({
             </div>
           </div>
         </section>
-        <NetworkPanel dict={network} />
-        <section className="community-grid">
-          <div className="community-feature">
-            <span className="eyebrow">{community.eyebrow}</span>
-            <h2>
-              {community.titleLine1}
-              <br />
-              {community.titleLine2}
-            </h2>
-            <p>{community.description}</p>
-            <ActionLink href={"/" + lang + "/events"}>
-              {community.cta}
-            </ActionLink>
-            <div className="event-strip">
-              <span className="mono">DEP</span>
-              <span className="route-line" />
-              <Icon name="plane" size={23} />
-              <span className="route-line" />
-              <span className="mono">ARR</span>
-            </div>
-          </div>
-          <div className="welcome-panel">
-            <span className="icon-box">
-              <Icon name="headset" size={26} />
-            </span>
-            <h3>{community.welcomeTitle}</h3>
-            <p>{community.welcomeDescription}</p>
-            <Link
-              href={"/" + lang + "/piloto#primeiros-passos"}
-              className="list-link"
-            >
-              {community.startFlying}
-              <Icon name="arrow" size={18} />
-            </Link>
-            <Link
-              href={"/" + lang + "/atc#primeiros-passos"}
-              className="list-link"
-            >
-              {community.startControlling}
-              <Icon name="arrow" size={18} />
-            </Link>
-            <a
-              href={links.community}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="list-link"
-            >
-              {community.forums}
-              <Icon name="external" size={16} />
-            </a>
-          </div>
-        </section>
-        <section className="faq-section" id="faq">
-          <div>
-            <span className="eyebrow">{faq.eyebrow}</span>
-            <h2>{faq.title}</h2>
-            <p>{faq.description}</p>
-            <Link className="text-link" href={"/" + lang + "/contact"}>
-              {faq.helpLink}
-              <Icon name="arrow" size={17} />
-            </Link>
-          </div>
-          <div className="faq-list">
-            {faq.items.map(({ question, answer }) => (
-              <details key={question}>
-                <summary>
-                  {question}
-                  <span aria-hidden="true">+</span>
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
+        <LiveActivity lang={lang} dict={activity} />
+        <section className="tools-section" aria-label={tools.title}>
+          <SectionHeading
+            eyebrow={tools.eyebrow}
+            title={tools.title}
+            action={
+              <Link className="text-link" href={"/" + lang + "/resources"}>
+                {tools.allLink}
+                <Icon name="arrow" size={17} />
+              </Link>
+            }
+          />
+          <div className="tools-grid">
+            {dailyTools.map((tool) => renderToolCard(tool))}
           </div>
         </section>
       </div>

@@ -1,8 +1,14 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
+import {
+  getFavoritesSnapshot,
+  getServerFavoritesSnapshot,
+  subscribeFavorites,
+  toggleFavorite,
+} from "@/lib/favorites";
 import type { Dictionary } from "@/lib/i18n";
 import { getResources, type Resource } from "@/lib/portal";
 
@@ -49,8 +55,11 @@ export default function ResourceDirectory({
 
   const [query, setQuery] = useState(paramQuery);
   const [category, setCategory] = useState(paramCategory);
-  const [favorites, setFavorites] = useState<string[]>([]);
-  const [ready, setReady] = useState(false);
+  const favorites = useSyncExternalStore(
+    subscribeFavorites,
+    getFavoritesSnapshot,
+    getServerFavoritesSnapshot,
+  );
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -60,30 +69,8 @@ export default function ResourceDirectory({
     return () => cancelAnimationFrame(frame);
   }, [paramQuery, paramCategory]);
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try {
-        const stored: unknown = JSON.parse(
-          localStorage.getItem("vatbrz-favorites") || "[]",
-        );
-        if (Array.isArray(stored))
-          setFavorites(
-            stored.filter((item): item is string => typeof item === "string"),
-          );
-      } catch {}
-      setReady(true);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   const toggle = (id: string) => {
-    const next = favorites.includes(id)
-      ? favorites.filter((item) => item !== id)
-      : [...favorites, id];
-    setFavorites(next);
-    try {
-      localStorage.setItem("vatbrz-favorites", JSON.stringify(next));
-    } catch {}
+    toggleFavorite(id);
   };
 
   const indexedResources = useMemo(
@@ -213,7 +200,6 @@ export default function ResourceDirectory({
                     {categoryLabel(resource.category)}
                   </span>
                   <button
-                    disabled={!ready}
                     type="button"
                     className={
                       "favorite-button " + (isFavorite ? "is-favorite" : "")

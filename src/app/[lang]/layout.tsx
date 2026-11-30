@@ -65,7 +65,11 @@ export default async function LangLayout({
       <a href="#main-content" className="skip-link">
         {dict.common.skipToContent}
       </a>
-      <NavBar lang={lang} dict={dict.nav} />
+      <NavBar
+        lang={lang}
+        dict={dict.nav}
+        resourceItems={dict.resources.items}
+      />
       {children}
       <Footer lang={lang} dict={dict.footer} />
     </>

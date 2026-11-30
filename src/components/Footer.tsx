@@ -63,7 +63,6 @@ export default function Footer({
 
           <div className="footer-col">
             <h3>{help.title}</h3>
-            <Link href={"/" + lang + "#faq"}>{help.faq}</Link>
             <a href={links.account} target="_blank" rel="noopener noreferrer">
               {help.memberPortal}
             </a>
@@ -75,6 +74,13 @@ export default function Footer({
             </a>
             <a href={links.community} target="_blank" rel="noopener noreferrer">
               {help.community}
+            </a>
+            <a
+              href={links.networkStatus}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {help.networkStatus}
             </a>
           </div>
         </div>
