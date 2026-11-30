@@ -22,13 +22,13 @@ Capturas são exemplos da interface; eventos e indicadores podem mudar. Não há
 
 ## Elementos comuns
 
-O cabeçalho inclui marca, navegação, hora UTC, alternância de tema/idioma e link para My VATSIM. No celular, o menu abre por botão e fecha por seleção ou Esc. O rodapé reúne navegação institucional, comunidade e indicação de uso em simulação.
+O cabeçalho inclui marca, navegação, alternância de tema/idioma e link para My VATSIM. No celular, o menu abre por botão e fecha por seleção ou Esc. O rodapé reúne navegação institucional, comunidade e indicação de uso em simulação.
 
 O link “Pular para o conteúdo” aponta para o `main` de cada página. A troca de idioma mantém o caminho atual; preferências de tema e favoritos permanecem no navegador.
 
 ## Início
 
-Apresentação com fotografia de cabine, chamadas para pilotos/controladores e quatro atalhos: cartas, meteorologia, plano de voo e portal ATC. Abaixo ficam os caminhos de participação, painel de rede, conteúdo de comunidade e perguntas frequentes em elementos `details`.
+Apresentação com fotografia de cabine e chamadas para pilotos/controladores. Abaixo ficam os caminhos de participação, painel de rede, conteúdo de comunidade e perguntas frequentes em elementos `details`.
 
 O painel consulta dados a cada 60 segundos. Durante carregamento ou falha mostra traços, sem apresentar indisponibilidade como zero. A ilustração do Brasil não desenha posições reais de aeronaves; o link de radar abre um serviço externo.
 

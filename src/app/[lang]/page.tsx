@@ -4,7 +4,7 @@ import Icon from "@/components/Icon";
 import NetworkPanel from "@/components/NetworkPanel";
 import { ActionLink, SectionHeading } from "@/components/PortalUI";
 import { assetPath } from "@/lib/base-path";
-import { links, t, getResources } from "@/lib/portal";
+import { links, t } from "@/lib/portal";
 import { getDictionary } from "@/getDictionary";
 export default async function Home({
   params,
@@ -13,9 +13,6 @@ export default async function Home({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  const shortcuts = getResources(lang).filter((r) =>
-    ["charts", "weather", "prefile", "atc"].includes(r.id),
-  );
   return (
     <main id="main-content">
       <section className="home-hero">
@@ -31,15 +28,6 @@ export default async function Home({
             priority
             sizes="(max-width: 760px) 100vw, 65vw"
           />
-          <div className="photo-caption">
-            <span className="caption-line" />
-            {t(
-              lang,
-              "DA SUA CABINE PARA O MUNDO",
-              "FROM YOUR COCKPIT TO THE WORLD",
-            )}
-            <span className="mono">BRZ / VATSIM</span>
-          </div>
         </div>
         <div className="container hero-inner">
           <div className="hero-copy">
@@ -68,40 +56,8 @@ export default async function Home({
                 <Icon name="arrow" size={17} />
               </Link>
             </div>
-            <div className="hero-footnote">
-              <span className="mini-runway" aria-hidden="true" />
-              <span>
-                {t(
-                  lang,
-                  "AVIAÇÃO VIRTUAL. CONEXÕES REAIS.",
-                  "VIRTUAL AVIATION. REAL CONNECTIONS.",
-                )}
-              </span>
-            </div>
           </div>
         </div>
-      </section>
-      <section
-        className="quick-access container"
-        aria-label={t(lang, "Acesso rápido", "Quick access")}
-      >
-        <div className="quick-label">
-          <Icon name="compass" size={20} />
-          <span>
-            {t(lang, "PRONTO PARA", "READY TO")}
-            <strong>{t(lang, "decolar?", "take off?")}</strong>
-          </span>
-        </div>
-        {shortcuts.map((r) => (
-          <a key={r.id} href={r.href} target="_blank" rel="noopener noreferrer">
-            <Icon name={r.icon} size={23} />
-            <span>
-              <strong>{r.title}</strong>
-              <small>{r.provider}</small>
-            </span>
-            <Icon name="external" size={14} />
-          </a>
-        ))}
       </section>
       <div className="container main-sections">
         <section className="start-section">

@@ -11,7 +11,6 @@ Todos os caminhos da tabela estão em `src/components`, salvo indicação contr�
 | `NavBar` | `lang: string` | Navegação, idioma, tema, menu móvel e área do membro |
 | `Footer` | `lang: string` | Links institucionais e de comunidade |
 | `ThemeToggle` | `lang?: string = "pt-br"` | Alterna tema e persiste preferência |
-| `UtcClock` | Nenhuma | Exibe HH:mm UTC, atualiza a cada segundo após montar |
 | `Icon` | `name: IconName`, `size?: number = 20`, `className?`, `style?` | Ícones SVG decorativos tipados |
 
 O layout já renderiza `NavBar` e `Footer`. Não adicione uma segunda instância nas páginas.

@@ -278,7 +278,7 @@
 }
 .sidebar {
   position: sticky;
-  top: 128px;
+  top: 100px;
 }
 .strip {
   border-radius: 10px;

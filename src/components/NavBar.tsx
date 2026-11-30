@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
 import Icon from "./Icon";
 import ThemeToggle from "./ThemeToggle";
-import UtcClock from "./UtcClock";
 import { assetPath } from "@/lib/base-path";
 import { links, t } from "@/lib/portal";
 
@@ -66,22 +65,6 @@ export default function NavBar({ lang }: { lang: string }) {
         }
       }}
     >
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span>
-            <span className="brazil-mark" aria-hidden="true" />
-            VATSIM<span className="utility-divider">/</span>
-            {t(lang, "DIVISÃO BRASILEIRA", "BRAZILIAN DIVISION")}
-          </span>
-          <div>
-            <Link href={"/" + lang + "/contact"}>
-              {t(lang, "Central de ajuda", "Help centre")}
-            </Link>
-            <span className="utility-divider">|</span>
-            <UtcClock />
-          </div>
-        </div>
-      </div>
       <div className="container nav-row">
         <Link
           href={"/" + lang}
