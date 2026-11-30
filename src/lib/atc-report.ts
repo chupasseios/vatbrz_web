@@ -53,7 +53,7 @@ export function validateAtcReport(input: unknown, lang = "pt-br") {
   if (data.name.length < 2 || data.name.length > 120)
     errors.name = text(
       "Informe seu nome (2 a 120 caracteres).",
-      "Enter your name (2–120 characters).",
+      "Enter your name (2 to 120 characters).",
     );
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || data.email.length > 254)
     errors.email = text(
@@ -88,14 +88,14 @@ export function validateAtcReport(input: unknown, lang = "pt-br") {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(data.time))
     errors.time = text(
       "Informe a hora UTC (00:00 a 23:59).",
-      "Enter the UTC time (00:00–23:59).",
+      "Enter the UTC time (00:00 to 23:59).",
     );
   if (!ATC_RATINGS.some((value) => value === data.rating))
     errors.rating = text("Selecione uma avaliação.", "Select a rating.");
   if (data.comments.length < 3 || data.comments.length > 5000)
     errors.comments = text(
       "Descreva sua experiência em 3 a 5000 caracteres.",
-      "Describe your experience in 3–5000 characters.",
+      "Describe your experience in 3 to 5000 characters.",
     );
   return { data, errors, valid: Object.keys(errors).length === 0 };
 }

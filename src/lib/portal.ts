@@ -120,8 +120,8 @@ export function getResources(lang: string): Resource[] {
       title: t(lang, "Agenda de eventos", "Events calendar"),
       description: t(
         lang,
-        "Encontre o próximo encontro da comunidade nos céus do Brasil.",
-        "Find the next community gathering in Brazilian skies.",
+        "Consulte os próximos eventos oficiais da divisão no Brasil.",
+        "Check upcoming official division events in Brazil.",
       ),
       provider: "VATBRZ",
       category: "community",

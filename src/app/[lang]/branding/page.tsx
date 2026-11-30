@@ -42,13 +42,13 @@ export default async function BrandingPage({
         label={t(lang, "Identidade visual", "Brand assets")}
         title={t(
           lang,
-          "Uma marca. O nosso Brasil.",
-          "One identity. Our Brazil.",
+          "Identidade visual da VATBRZ",
+          "VATBRZ brand assets",
         )}
         description={t(
           lang,
-          "Os arquivos e as cores da VATBRZ para manter nossa comunicação consistente.",
-          "VATBRZ files and colours to keep our communication consistent.",
+          "Logotipos oficiais e paleta de cores da divisão para download.",
+          "Official division logos and colour palette for download.",
         )}
       />
       <div className="container page-body">
@@ -65,17 +65,13 @@ export default async function BrandingPage({
           <div className="brand-story">
             <span className="eyebrow">VATBRZ · BRAND ASSETS</span>
             <h2>
-              {t(
-                lang,
-                "O céu também é nossa assinatura.",
-                "The sky is part of our signature.",
-              )}
+              {t(lang, "Sobre a marca", "About the mark")}
             </h2>
             <p>
               {t(
                 lang,
-                "Nossa marca reúne referências ao Cruzeiro do Sul e aos rastros do radar. Uma identidade que conecta a aviação virtual ao Brasil e às pessoas que fazem parte da divisão.",
-                "Our mark brings together references to the Southern Cross and radar traces. An identity connecting virtual aviation to Brazil and to the people in our division.",
+                "O logotipo combina o Cruzeiro do Sul com trilhas de radar, representando a aviação virtual no Brasil.",
+                "The logo combines the Southern Cross with radar tracks to represent virtual aviation in Brazil.",
               )}
             </p>
           </div>
@@ -85,14 +81,14 @@ export default async function BrandingPage({
             eyebrow={t(lang, "ARQUIVOS DA MARCA", "BRAND FILES")}
             title={t(
               lang,
-              "A versão certa para cada fundo.",
-              "The right version for every background.",
+              "Arquivos para download",
+              "Downloadable files",
             )}
           >
             {t(
               lang,
-              "SVG para uso vetorial. PNG para uma imagem com transparência.",
-              "SVG for vector use. PNG for an image with transparency.",
+              "Baixe em SVG para uso vetorial ou em PNG com fundo transparente.",
+              "Download SVG for vector use or PNG with a transparent background.",
             )}
           </SectionHeading>
           <div className="logo-grid">
@@ -117,7 +113,7 @@ export default async function BrandingPage({
                       >
                         <Icon name="download" size={14} />
                         {ext.toUpperCase()}
-                        <span className="sr-only"> — {logo.label}</span>
+                        <span className="sr-only">: {logo.label}</span>
                       </a>
                     ))}
                   </div>
@@ -145,11 +141,7 @@ export default async function BrandingPage({
         </section>
         <section className="content-section">
           <SectionHeading
-            title={t(
-              lang,
-              "Cuidados que fazem a diferença.",
-              "Small details make a difference.",
-            )}
+            title={t(lang, "Boas práticas de uso", "Usage guidelines")}
           />
           <div className="brand-guidelines">
             {[

@@ -24,11 +24,15 @@ export default async function ResourcesPage({
       <PageHeading
         lang={lang}
         label={t(lang, "Central de recursos", "Resource centre")}
-        title={t(lang, "Tudo a bordo.", "Everything on board.")}
+        title={t(
+          lang,
+          "Recursos para voo e controle",
+          "Flying and controlling resources",
+        )}
         description={t(
           lang,
-          "Suas ferramentas de voo e controle, organizadas em um só lugar.",
-          "Your flying and controlling tools, organised in one place.",
+          "Cartas, meteorologia, plano de voo, manuais ATC e links úteis da rede.",
+          "Charts, weather, flight planning, ATC manuals and useful network links.",
         )}
       />
       <div className="container page-body">

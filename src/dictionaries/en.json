@@ -7,8 +7,8 @@
   },
   "faq": {
     "q1": "What is VATSIM?",
-    "a1": "VATSIM (Virtual Air Traffic Simulation Network) is a worldwide virtual aviation community. It operates the network to simulate real-world aviation traffic, allowing you to fly or control anywhere in the world.",
+    "a1": "VATSIM (Virtual Air Traffic Simulation Network) is a worldwide virtual aviation network that simulates real-world air traffic, letting you fly or control anywhere in the world.",
     "q3": "What is VATBRZ?",
-    "a3": "VATBRZ is the Brazilian division of VATSIM, responsible for providing ATC services and virtual flight simulation in Brazilian airspace."
+    "a3": "VATBRZ is the Brazilian division of VATSIM, responsible for air traffic control and virtual flight simulation in Brazilian airspace."
   }
 }

@@ -86,13 +86,13 @@ export function HelpBanner({ lang }: { lang: string }) {
       </div>
       <div>
         <h3>
-          {t(lang, "Precisa de uma orientação?", "Need a little guidance?")}
+          {t(lang, "Ficou com alguma dúvida?", "Have a question?")}
         </h3>
         <p>
           {t(
             lang,
-            "A gente ajuda você a encontrar o próximo passo.",
-            "We can help you find your next step.",
+            "Fale com o departamento responsável para tirar dúvidas sobre voo, controle ou eventos.",
+            "Reach the right department for questions about flying, controlling or events.",
           )}
         </p>
       </div>

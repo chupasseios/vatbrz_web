@@ -24,13 +24,13 @@ export default async function StaffPage({
         label={t(lang, "Nossa equipe", "Our team")}
         title={t(
           lang,
-          "Pessoas que conectam o céu.",
-          "People who connect the skies.",
+          "Quem organiza a divisão",
+          "Who runs the division",
         )}
         description={t(
           lang,
-          "Conheça os departamentos, entenda o papel de cada área e encontre a equipe certa para ajudar.",
-          "Explore our departments, understand each team and find the right people to help.",
+          "Veja os departamentos da VATBRZ, o papel de cada área e como falar com a equipe.",
+          "See VATBRZ departments, what each team handles and how to reach them.",
         )}
       />
       <div className="container page-body">

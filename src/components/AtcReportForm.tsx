@@ -641,7 +641,7 @@ export default function AtcReportForm({ lang }: { lang: string }) {
               {tr("UM BOM REPORTE", "A USEFUL REPORT")}
             </span>
             <h3>
-              {tr("Contexto ajuda a evoluir.", "Context helps us improve.")}
+              {tr("O que incluir no reporte", "What to include")}
             </h3>
             <ul>
               <li>

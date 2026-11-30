@@ -28,8 +28,8 @@ export default async function ContactPage({
       email: contact.supportEmail,
       description: t(
         lang,
-        "Dúvidas gerais, orientação e ajuda para encontrar o caminho.",
-        "General questions, guidance and help finding your way.",
+        "Dúvidas gerais e suporte para novos e atuais membros.",
+        "General questions and support for new and existing members.",
       ),
       icon: "headset",
     },
@@ -69,11 +69,11 @@ export default async function ContactPage({
       <PageHeading
         lang={lang}
         label={t(lang, "Central de ajuda", "Help centre")}
-        title={t(lang, "Vamos conversar.", "Let’s talk.")}
+        title={t(lang, "Fale com a equipe", "Contact the team")}
         description={t(
           lang,
-          "Uma dúvida, uma ideia ou uma ajuda para começar. Encontre o canal certo para falar com a gente.",
-          "A question, an idea or some help getting started. Find the right way to reach us.",
+          "Escolha o departamento certo para enviar sua dúvida, sugestão ou pedido de suporte.",
+          "Pick the right department for questions, suggestions or support.",
         )}
       />
       <div className="container page-body">
@@ -83,17 +83,13 @@ export default async function ContactPage({
               <Icon name="users" size={28} />
             </span>
             <h2>
-              {t(
-                lang,
-                "A conversa também faz parte do voo.",
-                "Conversation is part of the flight.",
-              )}
+              {t(lang, "Comunidade VATSIM", "VATSIM community")}
             </h2>
             <p>
               {t(
                 lang,
-                "Na comunidade VATSIM, você encontra outros membros para trocar experiências, compartilhar descobertas e aprender junto.",
-                "Find other members in the VATSIM community to share experiences, discoveries and learn together.",
+                "Participe dos fóruns oficiais da VATSIM para tirar dúvidas, trocar experiências e acompanhar discussões com outros membros.",
+                "Join the official VATSIM forums to ask questions, share experiences and follow discussions with other members.",
               )}
             </p>
             <ActionLink href={links.community}>

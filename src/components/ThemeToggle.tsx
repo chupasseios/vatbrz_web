@@ -5,11 +5,17 @@ import { t } from "@/lib/portal";
 export default function ThemeToggle({ lang = "pt-br" }: { lang?: string }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const frame = requestAnimationFrame(() =>
-      setDark(document.documentElement.dataset.theme === "dark"),
-    );
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("vatbrz-theme");
+    } catch {}
+    const isDark =
+      stored === "dark" ||
+      (stored !== "light" && document.documentElement.dataset.theme === "dark");
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    const frame = requestAnimationFrame(() => setDark(isDark));
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [lang]);
   const toggle = () => {
     const next = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = next ? "dark" : "light";

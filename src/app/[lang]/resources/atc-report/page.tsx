@@ -25,13 +25,13 @@ export default async function AtcReportPage({
         label={t(lang, "Recursos / Reporte ATC", "Resources / ATC report")}
         title={t(
           lang,
-          "Sua experiência faz a diferença.",
-          "Your experience makes a difference.",
+          "Avalie um atendimento ATC",
+          "Rate an ATC service",
         )}
         description={t(
           lang,
-          "Reconheça um bom atendimento ou conte o que pode melhorar. Seu feedback contribui para a formação dos nossos controladores.",
-          "Recognise great service or tell us what could improve. Your feedback helps train our controllers.",
+          "Registre um elogio ou aponte o que pode melhorar. Os relatos vão para a equipe de instrução da VATBRZ.",
+          "Log positive feedback or report what could improve. Reports go to the VATBRZ training team.",
         )}
       />
       <div className="container page-body">

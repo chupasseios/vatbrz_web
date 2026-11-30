@@ -94,20 +94,20 @@ export default function CareerPage({
         title={t(
           lang,
           atc
-            ? "Na frequência. No controle."
-            : "Seu próximo voo começa no solo.",
+            ? "Controle de tráfego aéreo na VATBRZ"
+            : "Prepare seu voo na VATSIM Brasil",
           atc
-            ? "On frequency. In control."
-            : "Your next flight starts on the ground.",
+            ? "Air traffic control in VATBRZ"
+            : "Prepare your flight in VATSIM Brazil",
         )}
         description={t(
           lang,
           atc
-            ? "Materiais, orientação e ferramentas para conectar o espaço aéreo brasileiro."
-            : "Prepare a rota, confira as condições e encontre tudo para voar na rede.",
+            ? "Manuais, treinamento e ferramentas para controlar na divisão brasileira."
+            : "Cartas, meteorologia, plano de voo e o passo a passo para voar online.",
           atc
-            ? "Guidance, materials and tools to connect Brazilian airspace."
-            : "Plan your route, check conditions and find everything you need to fly online.",
+            ? "Manuals, training and tools for controlling in the Brazilian division."
+            : "Charts, weather, flight plans and what you need to fly online.",
         )}
       />
       <div className="container page-body">
@@ -138,11 +138,11 @@ export default function CareerPage({
                 {t(
                   lang,
                   atc
-                    ? "Cada instrução faz a diferença."
-                    : "A melhor parte está por vir.",
+                    ? "Manuais e setores do Brasil"
+                    : "Planeje antes de conectar",
                   atc
-                    ? "Every instruction makes a difference."
-                    : "The best part is still ahead.",
+                    ? "Brazilian manuals and sectors"
+                    : "Plan before connecting",
                 )}
               </h2>
               <ActionLink href={atc ? links.atc : links.prefile}>
@@ -172,25 +172,43 @@ export default function CareerPage({
             }
           />
           <div className="resource-grid">
-            {resources.map((resource) => (
-              <a
-                className="resource-card"
-                href={resource.href}
-                key={resource.id}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className="card-top">
-                  <span className="icon-box">
-                    <Icon name={resource.icon} />
-                  </span>
-                  <Icon name="external" size={16} />
-                </div>
-                <span className="eyebrow">{resource.provider}</span>
-                <h3>{resource.title}</h3>
-                <p>{resource.description}</p>
-              </a>
-            ))}
+            {resources.map((resource) => {
+              let host = t(lang, "Link externo", "External link");
+              try {
+                host = new URL(resource.href).hostname.replace(/^www\./, "");
+              } catch {}
+              return (
+                <a
+                  className="resource-card"
+                  data-category={resource.category}
+                  href={resource.href}
+                  key={resource.id}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="card-top">
+                    <span className="icon-box">
+                      <Icon name={resource.icon} size={20} />
+                    </span>
+                    <span className="resource-badge">
+                      {resource.category === "atc"
+                        ? "ATC"
+                        : t(lang, "Pilotos", "Pilots")}
+                    </span>
+                  </div>
+                  <span className="eyebrow">{resource.provider}</span>
+                  <h3>{resource.title}</h3>
+                  <p>{resource.description}</p>
+                  <div className="resource-card-footer" aria-hidden="true">
+                    <span className="resource-host">{host}</span>
+                    <span className="resource-open">
+                      {t(lang, "Abrir", "Open")}
+                      <Icon name="external" size={15} />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
         <section className="content-section" id="primeiros-passos">
@@ -199,11 +217,11 @@ export default function CareerPage({
             title={t(
               lang,
               atc
-                ? "Sua jornada até a frequência."
-                : "Seu primeiro voo na rede.",
+                ? "Como começar a controlar"
+                : "Como fazer seu primeiro voo",
               atc
-                ? "Your path to the frequency."
-                : "Your first flight on the network.",
+                ? "How to start controlling"
+                : "How to make your first flight",
             )}
           />
           <div className="steps-grid">
@@ -234,8 +252,8 @@ export default function CareerPage({
               <h3>
                 {t(
                   lang,
-                  "Procedimentos sempre à mão.",
-                  "Keep procedures close.",
+                  "Manuais e procedimentos por setor",
+                  "Manuals and sector procedures",
                 )}
               </h3>
               <p>

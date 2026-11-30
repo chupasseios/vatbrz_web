@@ -70,13 +70,13 @@ export default function NetworkPanel({ lang }: { lang: string }) {
           {t(lang, "ESPAÇO AÉREO BRASILEIRO", "BRAZILIAN AIRSPACE")}
         </span>
         <h2 id="network-title">
-          {t(lang, "Tem gente no seu céu.", "You share these skies.")}
+          {t(lang, "Tráfego ao vivo no Brasil", "Live traffic in Brazil")}
         </h2>
         <p>
           {t(
             lang,
-            "Acompanhe o movimento da rede e encontre sua próxima frequência.",
-            "Follow the network and find your next frequency.",
+            "Pilotos e controladores conectados agora no espaço aéreo brasileiro.",
+            "Pilots and controllers connected right now in Brazilian airspace.",
           )}
         </p>
         <div className="network-stats">

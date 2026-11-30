@@ -25,13 +25,13 @@ export default async function EventsPage({
         label={t(lang, "Agenda de eventos", "Events calendar")}
         title={t(
           lang,
-          "Marque o próximo encontro.",
-          "Make time for the next flight.",
+          "Próximos eventos da divisão",
+          "Upcoming division events",
         )}
         description={t(
           lang,
-          "Rotas especiais, aeroportos movimentados e a comunidade reunida na mesma frequência.",
-          "Special routes, busy airports and the community together on the same frequency.",
+          "Veja os próximos voos em grupo e eventos com controle publicados na VATSIM Brasil.",
+          "See upcoming group flights and staffed events published by VATSIM Brazil.",
         )}
       />
       <div className="container page-body">

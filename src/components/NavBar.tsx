@@ -69,7 +69,7 @@ export default function NavBar({ lang }: { lang: string }) {
         <Link
           href={"/" + lang}
           className="brand"
-          aria-label={t(lang, "VATBRZ — início", "VATBRZ — home")}
+          aria-label={t(lang, "VATBRZ: início", "VATBRZ: home")}
           onClick={() => setOpen(false)}
         >
           <Image

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import HeroStartLink from "@/components/HeroStartLink";
 import Icon from "@/components/Icon";
 import NetworkPanel from "@/components/NetworkPanel";
 import { ActionLink, SectionHeading } from "@/components/PortalUI";
@@ -26,7 +27,7 @@ export default async function Home({
             )}
             fill
             priority
-            sizes="(max-width: 760px) 100vw, 65vw"
+            sizes="100vw"
           />
         </div>
         <div className="container hero-inner">
@@ -55,19 +56,23 @@ export default async function Home({
               )}
             </p>
             <div className="hero-actions">
-              <ActionLink href={"/" + lang + "/piloto"}>
-                {t(lang, "Prepare seu próximo voo", "Prepare your next flight")}
+              <ActionLink href={links.join}>
+                {t(lang, "Cadastre-se grátis", "Sign up for free")}
               </ActionLink>
-              <Link className="hero-text-link" href={"/" + lang + "/atc"}>
-                {t(lang, "Quero ser controlador", "Become a controller")}
-                <Icon name="arrow" size={17} />
-              </Link>
+              <HeroStartLink className="hero-text-link" targetId="comecar">
+                {t(lang, "Comece agora", "Start now")}
+                <Icon
+                  name="arrow"
+                  size={17}
+                  style={{ transform: "rotate(90deg)" }}
+                />
+              </HeroStartLink>
             </div>
           </div>
         </div>
       </section>
       <div className="container main-sections">
-        <section className="start-section">
+        <section className="start-section" id="comecar">
           <SectionHeading
             eyebrow={t(lang, "SEU LUGAR NA REDE", "YOUR PLACE IN THE NETWORK")}
             title={t(
@@ -84,8 +89,8 @@ export default async function Home({
           >
             {t(
               lang,
-              "Do primeiro contato à próxima etapa da sua jornada.",
-              "From your first radio call to the next stage of your journey.",
+              "Escolha como quer participar da VATSIM Brasil.",
+              "Choose how you want to take part in VATSIM Brazil.",
             )}
           </SectionHeading>
           <div className="journey-grid">
@@ -93,101 +98,192 @@ export default async function Home({
               className="journey-card pilot-card"
               href={"/" + lang + "/piloto"}
             >
-              <div className="journey-copy">
-                <span className="eyebrow">
-                  {t(lang, "PARA PILOTOS", "FOR PILOTS")}
-                </span>
-                <h3>
-                  {t(lang, "O próximo destino", "Your next destination")}
-                  <br />
-                  {t(lang, "começa aqui.", "starts here.")}
-                </h3>
-                <p>
-                  {t(
-                    lang,
-                    "Planejamento, ferramentas e orientação para voar com confiança.",
-                    "Planning, tools and guidance to fly with confidence.",
-                  )}
-                </p>
-                <span className="text-link">
-                  {t(lang, "Explorar área do piloto", "Explore the pilot hub")}
-                  <Icon name="arrow" size={19} />
-                </span>
-              </div>
               <div className="journey-visual">
                 <Image
                   src={assetPath("/assets/pilot_home.webp")}
                   alt=""
                   fill
-                  sizes="(max-width: 760px) 50vw, 25vw"
+                  sizes="(max-width: 800px) 100vw, 50vw"
                 />
                 <span className="visual-tag">
-                  <Icon name="plane" size={16} />
+                  <Icon name="plane" size={15} />
                   PILOT BRIEFING
                 </span>
               </div>
-            </Link>
-            <Link className="journey-card atc-card" href={"/" + lang + "/atc"}>
               <div className="journey-copy">
                 <span className="eyebrow">
-                  {t(lang, "PARA CONTROLADORES", "FOR CONTROLLERS")}
+                  {t(lang, "PARA PILOTOS", "FOR PILOTS")}
                 </span>
                 <h3>
-                  {t(lang, "Sua voz conecta", "Your voice connects")}
-                  <br />
-                  {t(lang, "o Brasil.", "Brazil.")}
+                  {t(lang, "Voar no céu do Brasil", "Fly Brazilian skies")}
                 </h3>
                 <p>
                   {t(
                     lang,
-                    "Treinamento, procedimentos e tudo para assumir a frequência.",
-                    "Training, procedures and everything to take the frequency.",
+                    "Planejamento, cartas reais e fonia com controladores online em todo o país.",
+                    "Flight planning, real charts and live ATC across the country.",
                   )}
                 </p>
-                <span className="text-link">
-                  {t(lang, "Explorar área ATC", "Explore the ATC hub")}
-                  <Icon name="arrow" size={19} />
+                <ol className="journey-steps">
+                  <li>
+                    <span className="journey-step-index">01</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Crie sua conta gratuita na VATSIM",
+                        "Create your free VATSIM account",
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="journey-step-index">02</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Conecte o simulador com vPilot, xPilot ou Swift",
+                        "Connect your sim with vPilot, xPilot or Swift",
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="journey-step-index">03</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Consulte as cartas, envie o plano e decole",
+                        "Review charts, file your plan and take off",
+                      )}
+                    </span>
+                  </li>
+                </ol>
+                <span className="journey-cta">
+                  <span>
+                    {t(lang, "Explorar área do piloto", "Explore the pilot hub")}
+                  </span>
+                  <Icon name="arrow" size={17} />
                 </span>
               </div>
+            </Link>
+            <Link className="journey-card atc-card" href={"/" + lang + "/atc"}>
               <div className="journey-visual">
                 <Image
                   src={assetPath("/assets/atc_home.webp")}
                   alt=""
                   fill
-                  sizes="(max-width: 760px) 50vw, 25vw"
+                  sizes="(max-width: 800px) 100vw, 50vw"
                 />
                 <span className="visual-tag">
-                  <Icon name="tower" size={16} />
+                  <Icon name="tower" size={15} />
                   ATC OPERATIONS
                 </span>
               </div>
+              <div className="journey-copy">
+                <span className="eyebrow">
+                  {t(lang, "PARA CONTROLADORES", "FOR CONTROLLERS")}
+                </span>
+                <h3>
+                  {t(
+                    lang,
+                    "Controlar o espaço aéreo",
+                    "Control Brazilian airspace",
+                  )}
+                </h3>
+                <p>
+                  {t(
+                    lang,
+                    "Da posição de solo aos centros de área, guie o tráfego virtual com procedimentos reais.",
+                    "From ground positions to area centres, guide virtual traffic with real procedures.",
+                  )}
+                </p>
+                <ol className="journey-steps">
+                  <li>
+                    <span className="journey-step-index">01</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Cadastre-se na VATSIM e vincule-se à VATBRZ",
+                        "Join VATSIM and select VATBRZ as your division",
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="journey-step-index">02</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Acesse o Portal ATC para manuais e softwares",
+                        "Open the ATC Portal for manuals and software",
+                      )}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="journey-step-index">03</span>
+                    <span>
+                      {t(
+                        lang,
+                        "Participe da instrução e assuma sua primeira posição",
+                        "Complete training and take your first position",
+                      )}
+                    </span>
+                  </li>
+                </ol>
+                <span className="journey-cta">
+                  <span>
+                    {t(lang, "Explorar área ATC", "Explore the ATC hub")}
+                  </span>
+                  <Icon name="arrow" size={17} />
+                </span>
+              </div>
             </Link>
+          </div>
+          <div className="journey-help-strip">
+            <span className="journey-help-label">
+              {t(
+                lang,
+                "Ficou em dúvida por onde começar?",
+                "Not sure where to start?",
+              )}
+            </span>
+            <div className="journey-help-links">
+              <a href="#faq">
+                <Icon name="book" size={15} />
+                {t(lang, "Perguntas frequentes", "FAQ")}
+              </a>
+              <Link href={"/" + lang + "/contact"}>
+                <Icon name="headset" size={15} />
+                {t(lang, "Fale com a equipe", "Talk to the team")}
+              </Link>
+              <a
+                href={links.community}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="users" size={15} />
+                {t(lang, "Comunidade VATSIM", "VATSIM community")}
+              </a>
+            </div>
           </div>
         </section>
         <NetworkPanel lang={lang} />
         <section className="community-grid">
           <div className="community-feature">
             <span className="eyebrow">
-              {t(lang, "ALÉM DO PLANO DE VOO", "BEYOND THE FLIGHT PLAN")}
+              {t(lang, "EVENTOS DA DIVISÃO", "DIVISION EVENTS")}
             </span>
             <h2>
-              {t(lang, "O melhor da aviação", "The best of aviation")}
+              {t(lang, "Voe nos eventos", "Fly in division")}
               <br />
-              {t(lang, "é viver junto.", "is sharing it.")}
+              {t(lang, "da VATBRZ.", "events.")}
             </h2>
             <p>
               {t(
                 lang,
-                "Uma chegada movimentada, uma nova amizade, aquele primeiro pouso com controle. Encontre a comunidade no próximo evento.",
-                "A busy arrival, a new friendship, that first landing with ATC. Meet the community at the next event.",
+                "Participe de voos em grupo e aeroportos com controle completo organizados pela divisão.",
+                "Join group flights and fully staffed airports organised by the division.",
               )}
             </p>
             <ActionLink href={"/" + lang + "/events"}>
-              {t(
-                lang,
-                "Explorar agenda de eventos",
-                "Explore the events calendar",
-              )}
+              {t(lang, "Ver agenda de eventos", "View events calendar")}
             </ActionLink>
             <div className="event-strip">
               <span className="mono">DEP</span>
@@ -201,12 +297,12 @@ export default async function Home({
             <span className="icon-box">
               <Icon name="headset" size={26} />
             </span>
-            <h3>{t(lang, "Primeira vez por aqui?", "First time here?")}</h3>
+            <h3>{t(lang, "Primeira vez na VATSIM?", "New to VATSIM?")}</h3>
             <p>
               {t(
                 lang,
-                "Você não precisa saber tudo para começar. Conheça a rede e descubra como preparar sua primeira conexão.",
-                "You do not need to know everything to get started. Discover the network and prepare your first connection.",
+                "Veja o passo a passo para configurar o simulador ou entrar no treinamento de controle.",
+                "Follow the steps to set up your simulator or join controller training.",
               )}
             </p>
             <Link
@@ -229,7 +325,7 @@ export default async function Home({
               rel="noopener noreferrer"
               className="list-link"
             >
-              {t(lang, "Conhecer a comunidade", "Meet the community")}
+              {t(lang, "Fóruns da VATSIM", "VATSIM forums")}
               <Icon name="external" size={16} />
             </a>
           </div>
@@ -237,14 +333,16 @@ export default async function Home({
         <section className="faq-section" id="faq">
           <div>
             <span className="eyebrow">
-              {t(lang, "ANTES DO PRIMEIRO VOO", "BEFORE YOUR FIRST FLIGHT")}
+              {t(lang, "DÚVIDAS COMUNS", "COMMON QUESTIONS")}
             </span>
-            <h2>{t(lang, "Pode perguntar.", "Ask away.")}</h2>
+            <h2>
+              {t(lang, "Perguntas frequentes", "Frequently asked questions")}
+            </h2>
             <p>
               {t(
                 lang,
-                "Algumas respostas para você começar com tranquilidade.",
-                "A few answers to help you get started.",
+                "Respostas diretas sobre como funciona a rede e a divisão brasileira.",
+                "Direct answers about how the network and the Brazilian division work.",
               )}
             </p>
             <Link className="text-link" href={"/" + lang + "/contact"}>
@@ -277,7 +375,7 @@ export default async function Home({
                 t(
                   lang,
                   "Na área de Pilotos você encontra os primeiros passos. Para controle, a área ATC reúne o acesso ao portal de manuais e treinamento da divisão.",
-                  "The Pilots section covers your first steps. For controlling, the ATC hub links to the division’s manuals and training portal.",
+                  "The Pilots section covers your first steps. For controlling, the ATC hub links to the division's manuals and training portal.",
                 ),
               ],
             ].map(([q, a]) => (

@@ -33,14 +33,14 @@ const labels: Record<string, [string, string, string, string]> = {
   marketing: [
     "Comunicação",
     "Communications",
-    "A identidade e a voz da nossa comunidade.",
-    "Our community identity and voice.",
+    "Comunicação oficial, redes sociais e identidade visual da divisão.",
+    "Official communications, social channels and division brand assets.",
   ],
   eventos: [
     "Eventos",
     "Events",
-    "Encontros que conectam pilotos e controladores.",
-    "Gatherings that connect pilots and controllers.",
+    "Planejamento e organização dos eventos da divisão.",
+    "Planning and organisation of division events.",
   ],
   membros: [
     "Membros",

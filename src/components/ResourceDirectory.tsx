@@ -3,9 +3,26 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
-import { getResources, t } from "@/lib/portal";
+import { getResources, t, type Resource } from "@/lib/portal";
 
 const validCategories = ["all", "pilot", "atc", "community", "favorites"];
+
+function resourceHost(href: string, lang: string) {
+  if (!href.startsWith("https://")) {
+    return t(lang, "Neste portal", "On this portal");
+  }
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return t(lang, "Link externo", "External link");
+  }
+}
+
+function categoryLabel(category: Resource["category"], lang: string) {
+  if (category === "pilot") return t(lang, "Pilotos", "Pilots");
+  if (category === "atc") return "ATC";
+  return t(lang, "Comunidade", "Community");
+}
 
 export default function ResourceDirectory({ lang }: { lang: string }) {
   const searchParams = useSearchParams();
@@ -60,29 +77,41 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
 
-  const resources = getResources(lang).filter(
+  const allResources = getResources(lang);
+  const matchesQuery = (resource: Resource) =>
+    normalize(
+      resource.title + resource.description + resource.provider,
+    ).includes(normalize(query));
+
+  const queryMatches = allResources.filter(matchesQuery);
+  const resources = queryMatches.filter(
     (resource) =>
-      (category === "all" ||
-        category === resource.category ||
-        (category === "favorites" && favorites.includes(resource.id))) &&
-      normalize(
-        resource.title + resource.description + resource.provider,
-      ).includes(normalize(query)),
+      category === "all" ||
+      category === resource.category ||
+      (category === "favorites" && favorites.includes(resource.id)),
   );
+
+  const countByCategory = (id: string) => {
+    if (id === "all") return queryMatches.length;
+    if (id === "favorites") {
+      return queryMatches.filter((r) => favorites.includes(r.id)).length;
+    }
+    return queryMatches.filter((r) => r.category === id).length;
+  };
 
   const categories = [
     ["all", t(lang, "Todos", "All")],
     ["pilot", t(lang, "Pilotos", "Pilots")],
     ["atc", "ATC"],
     ["community", t(lang, "Comunidade", "Community")],
-    ["favorites", t(lang, "Meus favoritos", "My favorites")],
+    ["favorites", t(lang, "Favoritos", "Favorites")],
   ];
 
   return (
     <div className="resource-directory">
       <div className="directory-toolbar">
         <label className="search-input">
-          <Icon name="search" />
+          <Icon name="search" size={18} />
           <span className="sr-only">
             {t(lang, "Buscar recursos", "Search resources")}
           </span>
@@ -92,16 +121,26 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t(
               lang,
-              "O que você precisa para o próximo voo?",
-              "What do you need for your next flight?",
+              "Buscar cartas, meteorologia, manuais ou ferramentas...",
+              "Search charts, weather, manuals or tools...",
             )}
           />
+          {query && (
+            <button
+              type="button"
+              className="search-clear"
+              aria-label={t(lang, "Limpar busca", "Clear search")}
+              onClick={() => setQuery("")}
+            >
+              <Icon name="close" size={15} />
+            </button>
+          )}
         </label>
         <span className="muted small">
           {t(
             lang,
-            "Seus favoritos ficam salvos neste navegador.",
-            "Your favorites are saved in this browser.",
+            "Favoritos salvos neste navegador.",
+            "Favorites saved in this browser.",
           )}
         </span>
       </div>
@@ -116,7 +155,9 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
             aria-pressed={category === id}
             onClick={() => setCategory(id)}
           >
-            {id === "favorites" && <Icon name="star" size={15} />} {label}
+            {id === "favorites" && <Icon name="star" size={14} />}
+            <span>{label}</span>
+            <span className="filter-count">{countByCategory(id)}</span>
           </button>
         ))}
       </div>
@@ -131,53 +172,69 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
         )}
       </p>
       <div className="resource-grid">
-        {resources.map((resource) => (
-          <article className="resource-card" key={resource.id}>
-            <div className="card-top">
-              <span className="icon-box">
-                <Icon name={resource.icon} />
-              </span>
-              <button
-                disabled={!ready}
-                type="button"
-                className={
-                  "favorite-button " +
-                  (favorites.includes(resource.id) ? "is-favorite" : "")
-                }
-                aria-pressed={favorites.includes(resource.id)}
-                aria-label={
-                  t(lang, "Favoritar: ", "Favorite: ") + resource.title
-                }
-                onClick={() => toggle(resource.id)}
-              >
-                <Icon name="star" size={19} />
-              </button>
-            </div>
-            <span className="eyebrow">{resource.provider}</span>
-            <h3>
-              <Link
-                href={resource.href}
-                target={
-                  resource.href.startsWith("https") ? "_blank" : undefined
-                }
-                rel={
-                  resource.href.startsWith("https")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-              >
-                {resource.title}
-                <Icon
-                  name={
-                    resource.href.startsWith("https") ? "external" : "arrow"
-                  }
-                  size={17}
-                />
-              </Link>
-            </h3>
-            <p>{resource.description}</p>
-          </article>
-        ))}
+        {resources.map((resource) => {
+          const external = resource.href.startsWith("https://");
+          const isFavorite = favorites.includes(resource.id);
+          return (
+            <article
+              className="resource-card"
+              data-category={resource.category}
+              key={resource.id}
+            >
+              <div className="card-top">
+                <span className="icon-box">
+                  <Icon name={resource.icon} size={20} />
+                </span>
+                <div className="resource-card-meta">
+                  <span className="resource-badge">
+                    {categoryLabel(resource.category, lang)}
+                  </span>
+                  <button
+                    disabled={!ready}
+                    type="button"
+                    className={
+                      "favorite-button " + (isFavorite ? "is-favorite" : "")
+                    }
+                    aria-pressed={isFavorite}
+                    aria-label={
+                      t(
+                        lang,
+                        isFavorite ? "Remover favorito: " : "Favoritar: ",
+                        isFavorite ? "Remove favorite: " : "Favorite: ",
+                      ) + resource.title
+                    }
+                    onClick={() => toggle(resource.id)}
+                  >
+                    <Icon name="star" size={16} />
+                  </button>
+                </div>
+              </div>
+              <span className="eyebrow">{resource.provider}</span>
+              <h3>
+                <Link
+                  className="resource-card-link"
+                  href={resource.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  {resource.title}
+                </Link>
+              </h3>
+              <p>{resource.description}</p>
+              <div className="resource-card-footer" aria-hidden="true">
+                <span className="resource-host">
+                  {resourceHost(resource.href, lang)}
+                </span>
+                <span className="resource-open">
+                  {external
+                    ? t(lang, "Abrir", "Open")
+                    : t(lang, "Acessar", "Open")}
+                  <Icon name={external ? "external" : "arrow"} size={15} />
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
       {resources.length === 0 && (
         <div className="empty-state">
@@ -186,18 +243,22 @@ export default function ResourceDirectory({ lang }: { lang: string }) {
             {t(
               lang,
               category === "favorites"
-                ? "Seus atalhos favoritos ficam aqui."
+                ? "Nenhum favorito salvo ainda."
                 : "Nenhum recurso encontrado.",
               category === "favorites"
-                ? "Your favorite shortcuts belong here."
+                ? "No favorites saved yet."
                 : "No resources found.",
             )}
           </h3>
           <p>
             {t(
               lang,
-              "Experimente outra busca ou marque a estrela de um recurso.",
-              "Try another search or star a resource.",
+              category === "favorites"
+                ? "Clique na estrela de qualquer recurso para fixá-lo aqui."
+                : "Experimente outro termo de busca ou volte para todos os recursos.",
+              category === "favorites"
+                ? "Click the star on any resource to pin it here."
+                : "Try another search term or view all resources.",
             )}
           </p>
           <button

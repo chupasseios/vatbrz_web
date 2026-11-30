@@ -224,7 +224,7 @@ export default function EventsClient({ lang }: { lang: string }) {
                 : "Assim que um novo evento brasileiro for publicado, ele aparecerá aqui. Enquanto isso, consulte a agenda global da rede.",
               status === "error"
                 ? "Could not reach VATSIM. Try again or check the official calendar."
-                : "New Brazilian events will appear here when published. In the meantime, explore the network’s global calendar.",
+                : "New Brazilian events will appear here when published. In the meantime, check the network's global calendar.",
             )}
           </p>
           <div className="event-actions" style={{ justifyContent: "center" }}>

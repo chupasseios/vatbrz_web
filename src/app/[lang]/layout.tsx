@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import HtmlLangSync from "@/components/HtmlLangSync";
+import NavBar from "@/components/NavBar";
 import { assetPath, SITE_ORIGIN } from "@/lib/base-path";
-import { fontVariables } from "@/lib/fonts";
-import "../globals.css";
 
 export const dynamicParams = false;
 
@@ -23,13 +22,13 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_ORIGIN),
     title: {
       default: isEn
-        ? "VATBRZ — Brazil on your frequency"
-        : "VATBRZ — O Brasil na sua frequência",
+        ? "VATBRZ | Brazil on your frequency"
+        : "VATBRZ | O Brasil na sua frequência",
       template: "%s | VATBRZ",
     },
     description: isEn
-      ? "The Brazilian division of VATSIM. Resources for pilots and controllers, events and a community connected by virtual aviation."
-      : "A divisão brasileira da VATSIM. Recursos para pilotos e controladores, eventos e uma comunidade conectada pela aviação virtual.",
+      ? "The Brazilian division of VATSIM. Resources for pilots and controllers, division events and virtual aviation community."
+      : "A divisão brasileira da VATSIM. Recursos para pilotos e controladores, eventos da divisão e comunidade de aviação virtual.",
     alternates: {
       languages: {
         "pt-BR": assetPath("/pt-br/"),
@@ -64,26 +63,14 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!["pt-br", "en"].includes(lang)) notFound();
   return (
-    <html
-      lang={lang === "pt-br" ? "pt-BR" : "en"}
-      className={fontVariables}
-      data-theme="light"
-      suppressHydrationWarning
-    >
-      <body>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('vatbrz-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})()",
-          }}
-        />
-        <a href="#main-content" className="skip-link">
-          {lang === "en" ? "Skip to content" : "Pular para o conteúdo"}
-        </a>
-        <NavBar lang={lang} />
-        {children}
-        <Footer lang={lang} />
-      </body>
-    </html>
+    <>
+      <HtmlLangSync lang={lang} />
+      <a href="#main-content" className="skip-link">
+        {lang === "en" ? "Skip to content" : "Pular para o conteúdo"}
+      </a>
+      <NavBar lang={lang} />
+      {children}
+      <Footer lang={lang} />
+    </>
   );
 }

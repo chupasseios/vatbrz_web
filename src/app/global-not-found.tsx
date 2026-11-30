@@ -18,7 +18,6 @@ export default function GlobalNotFound() {
     <html
       lang="pt-BR"
       className={fontVariables}
-      data-theme="light"
       suppressHydrationWarning
     >
       <body>
