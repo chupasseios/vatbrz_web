@@ -1,69 +1,47 @@
-# Desenvolvimento local
+# Desenvolvimento, design e testes
 
-[Índice](README.md) · [Arquitetura](ARCHITECTURE.md) · [Testes](TESTING.md)
+[README](../README.md) · [Arquitetura](ARCHITECTURE.md) · [Conteúdo](CONTENT.md)
 
-## Ambiente
+## Ambiente local
 
-Use Node.js 22.13+ na linha 22 ou 24+ e npm. O Next.js isoladamente aceita versões anteriores, mas `jsdom` e `isomorphic-dompurify` impõem requisitos adicionais. Confira os campos `engines` quando atualizar o lockfile.
+Use Node.js **22.13+ (linha 22) ou 24+** e npm (`isomorphic-dompurify` e `jsdom` exigem essas versões).
 
 ```sh
-node --version
-npm --version
 npm ci
 npm run dev
 ```
 
-Execute na pasta que contém `package.json`. `npm ci` instala o lockfile; mudanças intencionais de dependências devem atualizar e versionar `package-lock.json`.
+O servidor sobe em `http://localhost:3000/vatbrz_web/pt-br/`. Para usar outra porta, passe `-- --port 3001`. Os scripts usam `--webpack` para evitar problemas de symlink/junction do Turbopack no Windows/OneDrive.
 
-O servidor usa a porta 3000 por padrão. Para outra porta:
+Não é necessário criar arquivo `.env` local. O build precisa de acesso à internet apenas para baixar as fontes no `next/font/google`.
 
-```sh
-npm run dev -- --port 3001
-```
+## Design e componentes
 
-## Configuração existente
+- **Tipografia**: configurada em `src/lib/fonts.ts` com **Ubuntu** (`--font-display`), **Ubuntu Sans** (`--font-body`) e **Ubuntu Sans Mono** (`--font-mono-face`).
+- **Temas e tokens**: definidos em `src/app/globals.css` (`:root` para claro e `html[data-theme="dark"]` para escuro). Os acentos principais são `--blue` (pilotos), `--teal` (ATC) e `#b7791f` / `#f4c65b` (comunidade/destaques).
+- **Base compartilhada**: reutilize `PageHeading`, `SectionHeading`, `ActionLink` e `HelpBanner` (`src/components/PortalUI.tsx`), `Icon` (`src/components/Icon.tsx`) e `CareerPage` (`src/components/CareerPage.tsx`).
+- **Seletores de data e hora**: importe `DatePicker` e `TimePicker` de `@/components/ui/date-time`. Eles operam com valores controlados ISO (`YYYY-MM-DD` e `HH:mm`), suporte a teclado (setas, Home/End, Page Up/Down, Esc) e fuso explícito (UTC por padrão).
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| [package.json](../package.json) | Dependências e scripts |
-| [next.config.mjs](../next.config.mjs) | Exportação estática (`output: "export"`), `basePath` e imagens sem otimizador |
-| [tsconfig.json](../tsconfig.json) | TypeScript estrito; alias `@/*` → `src/*` |
-| [eslint.config.mjs](../eslint.config.mjs) | Regras Next.js/TypeScript |
-| [src/lib/base-path.ts](../src/lib/base-path.ts) | `BASE_PATH`, `SITE_ORIGIN` e `assetPath()` |
-| [(root)/page.tsx](../src/app/%28root%29/page.tsx) | Redirecionamento inicial de idioma na raiz `/` |
-| [layout.tsx](../src/app/%5Blang%5D/layout.tsx) | Fontes, `generateStaticParams`, metadados localizados, tema, cabeçalho e rodapé |
+## Verificação e testes
 
-Não há variáveis próprias lidas por `process.env` em `src` ou na configuração Next atual. Não é necessário criar um `.env` vazio. Destinos externos ficam nos arquivos descritos em [APIs](API.md) e [Conteúdo](CONTENT.md).
-
-As fontes Ubuntu, Ubuntu Sans e Ubuntu Sans Mono são obtidas pelo `next/font/google` (`src/lib/fonts.ts`) durante o build e depois servidas estaticamente pelo aplicativo. Permita o acesso ao Google Fonts na compilação. Consultas VATSIM e envio de reportes ocorrem diretamente no navegador.
-
-## Produção local
+Antes de enviar mudanças para `master`, rode:
 
 ```sh
+npm run typecheck
 npm run lint
-node --test tests/atc-report.test.mjs tests/date-time.test.mjs
+npm test
 npm run build
-npm run start
 ```
 
-`start` requer um build concluído. Para conferir apenas os tipos, execute `npx tsc --noEmit`.
+A suíte em `tests/` usa `node:test` com módulos TypeScript executados em contexto isolado (sem rede):
 
-## Arquivos gerados
-
-`.next/`, `node_modules/`, `*.tsbuildinfo`, `next-env.d.ts` e arquivos de ambiente estão no `.gitignore`. Não inclua dependências ou caches no commit. O lockfile deve ser versionado. Pastas locais auxiliares que não são importadas pelo projeto não constituem requisitos de execução.
-
-## Problemas frequentes
-
-| Sintoma | Verificação e ação |
+| Arquivo | Cobertura |
 | --- | --- |
-| Versão de Node incompatível | Confira a versão efetiva do terminal e os requisitos do lockfile |
-| Junction/symlink com Turbopack | Use os scripts do projeto, que selecionam `--webpack` |
-| `EPERM` em `.next` no Windows/OneDrive | Encerre processos que usam a pasta e confira permissões/sincronização. Se persistir, use um clone fora do OneDrive |
-| Porta ocupada | Encerre o servidor anterior ou use `--port 3001` |
-| Fontes não carregam no build | Confira rede, proxy e acesso ao Google Fonts |
-| Sem eventos ou tráfego | Consulte os estados de erro e [APIs](API.md); dados indisponíveis não confirmam ausência de tráfego |
-| Cópia de cor recusada | Clipboard depende do contexto do navegador; use HTTPS ou localhost |
-| Preferências não persistem | Confira se armazenamento local está bloqueado |
-| Reporte sem confirmação | Não repita automaticamente; consulte [APIs](API.md) |
+| [atc-report.test.mjs](../tests/atc-report.test.mjs) | Limites de CID, datas válidas, hora UTC, indicativo ATC, mapeamento para Google Forms e envio único `no-cors` sem reenvio em erro |
+| [date-time.test.mjs](../tests/date-time.test.mjs) | Datas inválidas, anos bissextos, mudança de mês/ano, grade semanal e meia-noite em UTC/Brasília |
+| [vatsim.test.mjs](../tests/vatsim.test.mjs) | Filtro regional de pilotos e ATC no Brasil, timestamps inválidos e ordenação/filtro de eventos mesmo sem campo `airports` |
 
-Não remova dados ou arquivos do repositório para resolver um cache. Se descartar arquivos gerados, confira primeiro o caminho e preserve o trabalho local.
+## Problemas frequentes no Windows
+
+- **`EPERM` em `.next` durante build**: pare o `npm run dev` antes de rodar `npm run build` (especialmente em pastas sincronizadas pelo OneDrive).
+- **Tipos obsoletos após mover/remover rotas**: remova `.next/types` e `.next/dev/types` antes de rodar `npm run typecheck` ou `npm run build`.

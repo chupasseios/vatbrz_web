@@ -1,71 +1,79 @@
-# Arquitetura
+# Arquitetura, integrações e deploy
 
-[Índice](README.md) · [Componentes](COMPONENTS.md) · [APIs](API.md)
+[README](../README.md) · [Desenvolvimento](DEVELOPMENT.md) · [Conteúdo](CONTENT.md)
 
-## Organização
+## Organização de código
 
 ```text
 src/
   app/
-    (root)/                 Layout mínimo e redirecionamento de idioma na raiz /
-    [lang]/                 Layout localizado, páginas SSG, loading, not-found e error
-      events/               Página estática e EventsClient (fetch ao vivo no navegador)
-      staff/                Página e StaffClient
-      resources/atc-report/ Formulário público de reporte
-    global-not-found.tsx    Página 404.html global para GitHub Pages
-    globals.css             Tokens e estilos compartilhados
+    layout.tsx              Root layout estático (html, body, fontes Ubuntu e boot de tema)
+    page.tsx                Redirecionamento automático de idioma na raiz /
+    global-not-found.tsx    Página out/404.html e normalização de locale em maiúsculas
+    globals.css             Tokens de tema (claro/escuro) e estilos globais
+    [lang]/
+      layout.tsx            Layout aninhado por idioma (NavBar, Footer, HtmlLangSync e metadados)
+      page.tsx              Página inicial (capa, caminhos piloto/ATC, rede ao vivo, eventos e FAQ)
+      piloto/page.tsx       Área do piloto (usa CareerPage)
+      atc/page.tsx          Área do controlador (usa CareerPage com prop atc)
+      events/               Agenda de eventos ao vivo (page.tsx + EventsClient.tsx)
+      resources/            Central de recursos e subrota atc-report/
+      staff/                Estrutura da equipe (page.tsx + StaffClient.tsx)
+      contact/page.tsx      Canais de contato por departamento
+      branding/page.tsx     Downloads de logotipos (SVG/PNG) e paleta institucional
+      loading.tsx           Estado de carregamento
+      not-found.tsx         404 no segmento [lang]
+      error.tsx             Boundary de erro por idioma
   components/
-    ui/date-time/           DatePicker, TimePicker e base comum
-    PortalUI.tsx            Títulos, links e ajuda
-    ...                     Navegação e funcionalidades
-  dictionaries/             Contatos e FAQ em JSON PT/EN
-  lib/                      base-path, portal, date-time, vatsim-live e atc-report
-  services/                 Filtro/consulta VATSIM e modelo de equipe
-  getDictionary.ts          Dicionários usados no build SSG
-public/                     Assets estáticos otimizados, logos e .nojekyll
-tests/                      Testes unitários com transporte externo simulado
-.github/workflows/          Deploy automático no GitHub Pages
-docs/                       Referência técnica e de produto
+    ui/date-time/           DatePicker, TimePicker e PickerField reutilizáveis
+    AtcReportForm.tsx       Formulário de reporte ATC com validação e etapa de revisão
+    BrandPalette.tsx        Paleta copiável da marca
+    CareerPage.tsx          Template compartilhado de /piloto e /atc
+    FlightChecklist.tsx     Checklists salvos em sessionStorage
+    Footer.tsx              Rodapé institucional e canais oficiais
+    HeroStartLink.tsx       Rolagem suave e destaque na seção #comecar
+    HtmlLangSync.tsx        Mantém documentElement.lang atualizado na troca PT/EN
+    Icon.tsx                Ícones SVG tipados
+    NavBar.tsx              Navegação principal, tema, idioma e menu móvel
+    NetworkPanel.tsx        Indicadores regionais da VATSIM ao vivo
+    PortalUI.tsx            PageHeading, SectionHeading, ActionLink e HelpBanner
+    ResourceDirectory.tsx   Busca, filtros em pílula e favoritos em localStorage
+    ThemeToggle.tsx         Alternância entre tema claro e escuro
+  dictionaries/             Contatos e FAQ em JSON (pt-br.json, en.json)
+  lib/                      base-path, fonts, portal, date-time, vatsim-live, atc-report e entrega
+  services/                 Filtro de eventos VATSIM e modelo de equipe
+  getDictionary.ts          Leitura dos dicionários no build SSG
 ```
 
-## Renderização SSG e fluxos
+## Exportação estática (SSG) e rotas
 
-O site usa App Router em modo **exportação estática (`output: "export"`)**. Todas as rotas sob `[lang]` são pré-geradas no build via `generateStaticParams()` para `pt-br` e `en`, gerando arquivos HTML estáticos em `out/`.
+O portal usa Next.js App Router com `output: "export"` e `trailingSlash: true` em [next.config.mjs](../next.config.mjs). O comando `npm run build` gera todas as 22 rotas estáticas na pasta `out/`, incluindo `out/.nojekyll`, `out/index.html` e `out/404.html`. Não há servidor Node.js, rotas `/api/*` ou `proxy.ts` em produção.
 
-```mermaid
-flowchart TD
-    Browser[Navegador] --> Pages[GitHub Pages / out/]
-    Pages --> UI[Componentes interativos]
-    UI --> Live[VATSIM Data JSON - CORS]
-    UI --> Events[VATSIM Events API - CORS]
-    UI --> Report[Google Forms - POST no-cors]
-    UI --> Storage[localStorage / sessionStorage]
-```
+- **Idiomas**: `pt-br` e `en` (`dynamicParams = false`). A raiz `/` redireciona conforme `navigator.languages`, com fallback `<noscript>` e links visíveis.
+- **Root layout único**: `src/app/layout.tsx` mantém `<html>`, `<body>` e o script de boot do tema montados entre trocas de idioma, evitando flash de tema e erros de `<script>` no cliente.
+- **Subcaminho (`basePath`)**: o padrão é `/vatbrz_web` (`src/lib/base-path.ts`). O `<Link>` do Next.js aplica o prefixo automaticamente; imagens, downloads e máscaras SVG usam `assetPath()`.
 
-| Camada | Exemplos | Responsabilidade |
+## Integrações externas no navegador
+
+| Integração | Origem / destino | Comportamento |
 | --- | --- | --- |
-| Páginas/layouts SSG | `layout.tsx`, `page.tsx`, `(root)/page.tsx`, `global-not-found.tsx` | HTML estático, metadados localizados e estrutura |
-| UI interativa | `NetworkPanel`, `EventsClient`, `ResourceDirectory`, `StaffClient`, `AtcReportForm` | Estado, busca/filtros e chamadas diretas às APIs externas |
-| Base de UI | `PortalUI`, `Icon`, `ui/date-time` | Reutilização visual e acessibilidade |
-| Utilitários | `base-path`, `portal`, `date-time`, `vatsim-live`, `atc-report` | Prefixos de assets, regras puras e validações |
-| Serviços | `services/vatsim`, `services/staff` | Integração VATSIM e modelo de equipe |
+| Tráfego ao vivo | `https://data.vatsim.net/v3/vatsim-data.json` (CORS `*`) | Consulta a cada 60 s (timeout 12 s) em `vatsim-live.ts` / `NetworkPanel.tsx`. Filtra ATC brasileiro (`SB/SD/SN/SW/SS/SI/SJ`, `facility > 0`) e pilotos na região. |
+| Eventos | `https://my.vatsim.net/api/v1/events/all` (CORS `*`) | Busca ao abrir `/events` (timeout 10 s) em `services/vatsim.ts` / `EventsClient.tsx`. Filtra eventos ativos da divisão `BRZ` ou aeroportos brasileiros, sanitiza HTML com DOMPurify e gera `.ics`. |
+| Reporte ATC | Google Forms oficial (`/formResponse?hl=en`) | Valida campos no navegador (`atc-report.ts`), exige revisão e envia um único `POST` em `mode: "no-cors"` (`atc-report-delivery.ts`, timeout 15 s, sem reenvio automático). |
 
-## Idiomas e subcaminho (`basePath`)
+## Dados locais e limites de segurança
 
-- As rotas aceitam `pt-br` e `en` (`dynamicParams = false`).
-- A página raiz `(root)/page.tsx` detecta `navigator.languages` no navegador e redireciona para `/pt-br/` ou `/en/`, com fallback `<noscript>` e links visíveis.
-- `global-not-found.tsx` gera `out/404.html` e também normaliza URLs digitadas em maiúsculas (ex.: `/PT-BR/...` → `/pt-br/...`).
-- O subcaminho padrão para GitHub Pages é `/vatbrz_web` (`src/lib/base-path.ts`), aplicado automaticamente em links `<Link>` pelo Next.js e via `assetPath()` em imagens, downloads e máscara SVG.
-- O seletor de idioma em `NavBar.tsx` preserva o caminho atual e query strings (`?category=...`).
+- **Persistência no navegador**: `localStorage` (`vatbrz-theme`, `vatbrz-favorites`) e `sessionStorage` (`vatbrz-checklist-pilot`, `vatbrz-checklist-atc`). O reporte ATC fica apenas em memória até sair da página.
+- **Sanitização**: briefings externos passam por DOMPurify (`FORBID_TAGS: style, iframe, form, input, button`), links de briefing recebem `rel="noopener noreferrer"` e URLs externas são validadas com `safeExternalUrl()` (somente HTTPS).
+- **Limite do `no-cors`**: como o Google Forms não expõe cabeçalhos CORS, o navegador recebe resposta opaca e não consegue inspecionar o HTML retornado. Qualquer alteração de campos no formulário oficial deve ser conferida com `npm test`.
 
-## Estado e persistência
+## Deploy no GitHub Pages
 
-| Estado | Local | Duração |
-| --- | --- | --- |
-| Tema | `localStorage`: `vatbrz-theme` | Até remoção pelo navegador/usuário |
-| Favoritos | `localStorage`: `vatbrz-favorites` | Mesmo navegador e origem |
-| Checklist piloto | `sessionStorage`: `vatbrz-checklist-pilot` | Sessão da aba |
-| Checklist ATC | `sessionStorage`: `vatbrz-checklist-atc` | Sessão da aba |
-| Busca/filtros | React (`ResourceDirectory` lê `?q`/`?category` via `useSearchParams`) | Instância da página |
-| Reporte ATC | Estado React | Enquanto a página permanece montada |
-| Rede regional e eventos | Estado React atualizado diretamente da VATSIM | Sessão ativa |
+O workflow [.github/workflows/deploy.yml](../.github/workflows/deploy.yml) roda a cada push em `master` (ou disparo manual):
+
+1. `npm ci` com Node.js 22.
+2. `npm run typecheck`, `npm run lint` e `npm test`.
+3. `npm run build` com `NEXT_PUBLIC_BASE_PATH=/vatbrz_web` e `NEXT_PUBLIC_SITE_URL=https://chupasseios.github.io`.
+4. Publicação de `out/` via `actions/upload-pages-artifact` e `actions/deploy-pages`.
+
+Para migrar para um domínio próprio no futuro, configure o domínio em **Settings > Pages** e ajuste `NEXT_PUBLIC_BASE_PATH: ""` e `NEXT_PUBLIC_SITE_URL` no workflow.
