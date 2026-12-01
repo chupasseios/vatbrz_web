@@ -15,6 +15,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 .panelHeader {
@@ -65,7 +66,7 @@
 .sectionNumber {
   color: var(--teal);
   background: var(--surface-alt);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 5px 8px;
   font: 12px var(--font-mono);
 }
@@ -106,10 +107,13 @@
   background: var(--background);
   color: var(--foreground);
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   font:
     14px var(--font-body),
     sans-serif;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 .field input:focus,
 .field textarea:focus {
@@ -143,10 +147,18 @@
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--muted);
-  border-radius: 5px;
-  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
   font: 11px var(--font-mono);
   min-height: 34px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.chips button:active {
+  transform: scale(0.97);
 }
 .chips button[aria-pressed="true"] {
   border-color: var(--blue);
@@ -156,7 +168,7 @@
 .timeBlock {
   padding: 20px;
   background: var(--background);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   margin-top: 24px;
 }
 .timeHeader {
@@ -215,8 +227,12 @@
   gap: 10px;
   border: 1px solid var(--line);
   padding: 15px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-size: 13px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
 }
 .ratingStars {
   display: flex;
@@ -281,7 +297,7 @@
   top: 100px;
 }
 .strip {
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--navy);
   padding: 22px;
   color: #fff;
@@ -340,7 +356,7 @@
   display: block;
   appearance: none;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
   margin-top: 9px;
   background: #345266;
@@ -408,7 +424,7 @@
   overflow-wrap: anywhere;
   margin-top: 12px;
   padding: 18px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--background);
 }
 .notice {
@@ -418,7 +434,7 @@
   padding: 18px;
   margin-top: 24px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--muted);
   font-size: 13px;
 }
@@ -437,6 +453,22 @@
   margin-top: 20px;
   color: var(--muted);
   font-size: 13px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chips button:not([aria-pressed="true"]):hover {
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+    background: var(--surface-alt);
+    color: var(--foreground);
+  }
+  .rating:hover > span {
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+    background: var(--surface-alt);
+  }
+  .back:hover,
+  .guidance a:hover,
+  .timeHeader button:hover {
+    color: var(--blue-hover);
+  }
 }
 @media (max-width: 1100px) {
   .layout {

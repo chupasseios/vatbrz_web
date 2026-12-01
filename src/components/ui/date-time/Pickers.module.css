@@ -20,12 +20,15 @@
   min-height: 46px;
   padding: 11px 13px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--foreground);
   text-align: left;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 .trigger svg {
   color: var(--muted);
@@ -61,12 +64,10 @@
   z-index: 1000;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--foreground);
-  box-shadow:
-    0 16px 48px #061d3526,
-    0 3px 10px #061d3512;
+  box-shadow: var(--shadow-popover);
   overflow: auto;
   overscroll-behavior: contain;
   font-family: var(--font-body), sans-serif;
@@ -103,9 +104,13 @@
   height: 34px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--foreground);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 .monthNav button:disabled {
   cursor: not-allowed;
@@ -131,11 +136,14 @@
   width: 100%;
   height: 36px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font: 12px var(--font-mono);
   color: var(--foreground);
   background: transparent;
   margin-bottom: 3px;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 .day[aria-current="date"] {
   border-color: var(--teal);
@@ -174,12 +182,15 @@
   justify-content: center;
   gap: 7px;
   border: 0;
-  padding: 5px 8px;
+  padding: 5px 10px;
   min-height: 34px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 700;
   background: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 .quietButton {
   color: var(--muted);
@@ -203,7 +214,7 @@
 .formatBadge {
   padding: 4px 7px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   font: 10px var(--font-mono);
   color: var(--muted);
   flex-shrink: 0;
@@ -228,7 +239,7 @@
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 5px;
   background: var(--background);
   position: relative;
@@ -239,11 +250,14 @@
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   margin: 2px 0;
   color: var(--muted);
   font: 14px var(--font-mono);
   cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 .timeOption svg {
   position: absolute;
@@ -261,15 +275,22 @@
   gap: 10px;
   width: 100%;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   padding: 12px;
   margin-top: 12px;
   background: var(--blue);
   color: var(--surface);
   font-size: 13px;
   font-weight: 800;
+  transition:
+    background-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 160ms var(--ease-out);
 }
-@media (hover: hover) {
+.applyButton:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
   .day:not(:disabled):not(.selected):hover,
   .timeOption:not([aria-selected="true"]):hover,
   .monthNav button:not(:disabled):hover,
@@ -278,8 +299,16 @@
     background: var(--surface-alt);
     color: var(--blue);
   }
+  .monthNav button:not(:disabled):hover {
+    border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+  }
   .trigger:not(:disabled):hover {
-    border-color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 48%, var(--line));
+  }
+  .applyButton:hover {
+    background: var(--blue-hover);
+    box-shadow: var(--shadow-control-hover);
+    transform: translateY(-1px);
   }
 }
 @media (max-width: 380px) {
