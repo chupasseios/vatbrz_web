@@ -24,7 +24,7 @@ Edite `getResources(lang)` em `src/lib/portal.ts`. Cada item segue o tipo `Resou
 - `category`: `"pilot"`, `"atc"` ou `"community"`.
 - `href`: rota interna (`"/" + lang + "/..."`) ou URL externa `https://`.
 
-Os cards de destaque em `/piloto` e `/atc` filtram IDs específicos dentro de `src/components/CareerPage.tsx`.
+Os recursos marcados com categoria correspondente aparecem na central de recursos (`/resources`) e nos cards de ferramentas da página inicial.
 
 ## Substituir dados demonstrativos da equipe
 
@@ -32,8 +32,8 @@ Os cards de destaque em `/piloto` e `/atc` filtram IDs específicos dentro de `s
 2. Altere `STAFF_DATA_IS_DEMO` para `false`.
 3. Se criar novos IDs de departamento ou cargos, adicione as traduções correspondentes em `src/app/[lang]/staff/StaffClient.tsx`.
 
-## Idiomas, marca e checklists
+## Idiomas, marca e assets
 
 - Mantenha textos equivalentes em PT-BR e EN. Não traduza IDs, caminhos de rota nem os valores oficiais de `ATC_RATINGS` enviados ao Google Forms.
+- Os roteiros interativos de `/piloto` (`pilotBriefing`) e `/atc` (`atcBriefing`) são inteiramente dirigidos pelos arquivos JSON de dicionário.
 - Arquivos em `public/` são públicos e entregues direto no build; mantenha apenas assets realmente usados no site.
-- Os checklists guardam índices (`0` a `3`) em `sessionStorage`. Se mudar a quantidade ou a ordem dos itens, atualize a validação de índices em `FlightChecklist.tsx`.

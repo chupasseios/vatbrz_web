@@ -20,7 +20,6 @@
   "common": {
     "skipToContent": "Skip to content",
     "breadcrumbHome": "Home",
-    "loading": "Loading…",
     "open": "Open",
     "access": "Open",
     "onThisPortal": "On this portal",
@@ -112,7 +111,7 @@
   },
   "home": {
     "hero": {
-      "imageAlt": "Cockpit view lined up with the runway in a flight simulator",
+      "imageAlt": "Wing view of an airliner flying over the Rio de Janeiro coast in a flight simulator",
       "eyebrow": "WELCOME TO VATSIM BRAZIL",
       "titleLine1": "Brazil on your",
       "titleEmphasis": "frequency.",
@@ -126,7 +125,6 @@
       "action": "All resources",
       "description": "Choose how you want to take part in VATSIM Brazil.",
       "pilot": {
-        "tag": "PILOT BRIEFING",
         "eyebrow": "FOR PILOTS",
         "title": "Fly Brazilian skies",
         "description": "Flight planning, real charts and live ATC across the country.",
@@ -138,7 +136,6 @@
         "cta": "Explore the pilot hub"
       },
       "atc": {
-        "tag": "ATC OPERATIONS",
         "eyebrow": "FOR CONTROLLERS",
         "title": "Control Brazilian airspace",
         "description": "From ground positions to area centres, guide virtual traffic with real procedures.",
@@ -223,90 +220,6 @@
           "title": "StepClimb Booking",
           "description": "Flight and slot bookings for events."
         }
-      }
-    }
-  },
-  "career": {
-    "toolsEyebrow": "WITHIN REACH",
-    "toolsTitle": "Tools for your operation.",
-    "viewAll": "View all",
-    "stepsEyebrow": "FIRST STEPS",
-    "learnMore": "Learn more",
-    "pilot": {
-      "label": "Pilot hub",
-      "title": "Prepare your flight in VATSIM Brazil",
-      "description": "Charts, weather, flight plans and what you need to fly online.",
-      "photoAlt": "Flight simulator cockpit",
-      "photoEyebrow": "PILOT BRIEFING",
-      "photoTitle": "Plan before connecting",
-      "photoCta": "File a flight plan",
-      "stepsTitle": "How to make your first flight",
-      "steps": [
-        {
-          "title": "Create your account",
-          "description": "Register with VATSIM and read the guidance for new members."
-        },
-        {
-          "title": "Prepare your simulator",
-          "description": "Choose a compatible connection client and review introductory materials."
-        },
-        {
-          "title": "Plan a simple flight",
-          "description": "Use a familiar aircraft, review the charts and prepare your radio calls."
-        }
-      ]
-    },
-    "atc": {
-      "label": "Controller hub",
-      "title": "Air traffic control in VATBRZ",
-      "description": "Manuals, training and tools for controlling in the Brazilian division.",
-      "photoAlt": "Virtual air traffic control station",
-      "photoEyebrow": "ATC OPERATIONS",
-      "photoTitle": "Brazilian manuals and sectors",
-      "photoCta": "Open ATC Portal",
-      "stepsTitle": "How to start controlling",
-      "steps": [
-        {
-          "title": "Explore the path",
-          "description": "Understand how controller training works in the division."
-        },
-        {
-          "title": "Prepare your tools",
-          "description": "Browse installation guides and study materials in the ATC Portal."
-        },
-        {
-          "title": "Talk to the training team",
-          "description": "Ask about joining, requirements and your next steps."
-        }
-      ],
-      "operationsTitle": "Manuals and sector procedures",
-      "operationsDescription": "The ATC Portal brings together aerodrome, terminal, centre and oceanic references. Always check the publication applicable to your position.",
-      "operationsCta": "Browse manuals"
-    },
-    "checklist": {
-      "eyebrow": "PREPARATION",
-      "description": "A little help to organise your simulation session.",
-      "progressAria": "Preparation completed",
-      "completeStatus": "Ready. Enjoy your session!",
-      "savedStatus": "Progress saved in this tab.",
-      "reset": "Reset",
-      "pilot": {
-        "title": "Before connecting.",
-        "items": [
-          "Check weather, charts and NOTAMs",
-          "Plan route, fuel and alternate aerodrome",
-          "File your VATSIM flight plan",
-          "Test audio and connect at a parking position"
-        ]
-      },
-      "atc": {
-        "title": "Before opening your frequency.",
-        "items": [
-          "Review the position manual and local procedures",
-          "Check weather conditions and runways in use",
-          "Prepare the radar client and test audio",
-          "Coordinate opening with adjacent sectors"
-        ]
       }
     }
   },
@@ -723,6 +636,629 @@
       "clear": "Clear",
       "now": "Now",
       "apply": "Apply time"
+    }
+  },
+  "pilotBriefing": {
+    "page": {
+      "label": "Pilot hub",
+      "eyebrow": "PILOT BRIEFING",
+      "title": "First steps to fly in VATBRZ"
+    },
+    "controls": {
+      "stepPrefix": "Step",
+      "stepOf": "of",
+      "prev": "Previous",
+      "next": "Next step",
+      "start": "Start briefing",
+      "finish": "Browse events",
+      "progressAria": "Briefing progress"
+    },
+    "steps": {
+      "briefing": {
+        "eyebrow": "STEP 01 · WELCOME",
+        "title": "Welcome to the briefing room.",
+        "lead": "In VATSIM Brazil you share the sky with virtual pilots and human controllers following real procedures, at your own pace and completely free.",
+        "highlights": [
+          {
+            "title": "100% free",
+            "description": "No subscriptions or fees to fly and learn on the network."
+          },
+          {
+            "title": "Your simulator",
+            "description": "Works with MSFS 2020/2024, X-Plane 11/12, Prepar3D and FSX."
+          },
+          {
+            "title": "Portuguese or English",
+            "description": "ATC supports both languages across all Brazilian airspace."
+          }
+        ],
+        "imageAlt": "Pilot in a flight briefing room reviewing aeronautical charts and a laptop before flying"
+      },
+      "account": {
+        "eyebrow": "STEP 02 · REGISTRATION",
+        "title": "Create your account and join VATBRZ.",
+        "lead": "To fly online you need a free VATSIM account with your CID (network ID) and to complete the short new member orientation.",
+        "checklist": [
+          "Register on myVATSIM with your real name and a valid email address.",
+          "Complete the New Member Orientation to activate your pilot access.",
+          "Select the Americas region and the Brazil division (VATBRZ) in your profile."
+        ],
+        "primaryCta": "Sign up for free",
+        "secondaryCta": "Learning centre",
+        "pass": {
+          "badge": "VATSIM CREDENTIAL",
+          "cidLabel": "VATSIM CID",
+          "cidExample": "1234567",
+          "divisionLabel": "DIVISION",
+          "divisionValue": "VATBRZ · Brazil",
+          "ratingLabel": "STARTING RATING",
+          "ratingValue": "P0 · New Member",
+          "note": "Your CID and password work across all pilot clients, flight plans and network tools."
+        }
+      },
+      "software": {
+        "eyebrow": "STEP 03 · CONNECTION SOFTWARE",
+        "title": "How your simulator talks to the network.",
+        "lead": "Your simulator does not connect to VATSIM directly. You run a lightweight pilot client alongside it to handle voice radio, nearby traffic and your flight plan.",
+        "pickerLabel": "Select your simulator to see the recommended client:",
+        "imageAlt": "Flight simulation desk with the simulator on the main display, pilot client and radar on the side monitor, charts on a tablet and flight controls",
+        "downloadLabel": "Download official client",
+        "tipLabel": "Quick tip",
+        "clients": [
+          {
+            "id": "vpilot",
+            "simLabel": "MSFS / P3D / FSX",
+            "name": "vPilot",
+            "platform": "Windows",
+            "description": "Standard client for Microsoft Flight Simulator 2020 and 2024, Prepar3D and FSX. Includes Audio for VATSIM voice radio and Model Matching support.",
+            "tip": "Bind a Push-to-Talk (PTT) key on your stick or keyboard before connecting."
+          },
+          {
+            "id": "xpilot",
+            "simLabel": "X-Plane 11 / 12",
+            "name": "xPilot",
+            "platform": "Windows · macOS · Linux",
+            "description": "Dedicated client for X-Plane 11 and 12 with a clean interface, built-in voice radio and guided CSL model installation.",
+            "tip": "Install the Bluebell CSL package during setup so other pilots' aircraft render accurately."
+          },
+          {
+            "id": "swift",
+            "simLabel": "Multi-simulator",
+            "name": "swift",
+            "platform": "Windows · macOS · Linux",
+            "description": "Open-source cross-platform client supporting MSFS, X-Plane, Prepar3D, FSX and FlightGear. Ideal for advanced or networked setups.",
+            "tip": "Run swift's setup wizard to map aircraft models and test your microphone."
+          }
+        ]
+      },
+      "mtl": {
+        "eyebrow": "STEP 04 · AIRCRAFT MODELS (MTL / CSL)",
+        "title": "Download models to see real aircraft.",
+        "lead": "Model matching packages (MTL / CSL) let your simulator render other pilots' aircraft types and airline liveries accurately on VATSIM.",
+        "pickerLabel": "Select your simulator:",
+        "downloadLabel": "Open download",
+        "setupNote": "Setup tip",
+        "simulators": [
+          {
+            "id": "msfs",
+            "simLabel": "MSFS 2020 / 2024",
+            "packageId": "fsltl",
+            "name": "FSLTL Base Models",
+            "format": "FlyByWire Installer · .VMR",
+            "description": "The most widely used free model package for MSFS, installed through the FlyByWire Installer. Includes Brazilian liveries and a ready-to-use .vmr file for vPilot.",
+            "tip": "Install only the Base Models inside the FlyByWire Installer and add FSLTL_Rules.vmr under vPilot Custom Rules."
+          },
+          {
+            "id": "xplane",
+            "simLabel": "X-Plane 11 / 12",
+            "packageId": "xpilotDocs",
+            "name": "Bluebell OBJ8 CSL",
+            "format": "xPilot · OBJ8 CSL",
+            "description": "Standard CSL model library for X-Plane 11 and 12. xPilot prompts you to download and install it automatically on first launch.",
+            "tip": "Accept the Bluebell CSL download on first launch of xPilot or check the setup steps in the official docs."
+          },
+          {
+            "id": "p3d",
+            "simLabel": "Prepar3D / FSX",
+            "packageId": "aig",
+            "name": "AIG AI Manager (OCI)",
+            "format": "One-Click-Installer · .VMR",
+            "description": "Automated aircraft and livery installer for Prepar3D with direct model matching support for vPilot and swift.",
+            "tip": "Use One-Click-Installer (OCI) to add Brazilian airlines and generate your model matching rule set."
+          }
+        ]
+      },
+      "planning": {
+        "eyebrow": "STEP 05 · CHARTS & FLIGHT PLAN",
+        "title": "Plan before starting engines.",
+        "lead": "Review official Brazilian charts on AISWEB, check weather on REDEMET and file your flight plan on VATSIM so controllers know your route.",
+        "tools": {
+          "charts": "Charts on AISWEB",
+          "weather": "METAR on REDEMET",
+          "prefile": "File a flight plan"
+        },
+        "exampleTitle": "Sample flight plan",
+        "labels": {
+          "callsign": "Callsign",
+          "aircraft": "Aircraft",
+          "altitude": "Altitude",
+          "route": "Route",
+          "remarks": "Remarks"
+        },
+        "modes": [
+          {
+            "id": "vfr",
+            "tab": "VFR · Visual",
+            "routeTitle": "SBMT → SBJD",
+            "callsign": "PR-BRZ",
+            "aircraft": "C172 / L",
+            "altitude": "4,500 ft",
+            "route": "DCT REA ECHO DCT",
+            "remarks": "RMK/FIRST FLIGHT ON VATSIM /V/",
+            "metar": "METAR SBMT 011800Z 14008KT 9999 FEW035 26/15 Q1018",
+            "summary": "Great pick for your first flight: light aircraft, short visual hop and simple calls."
+          },
+          {
+            "id": "ifr",
+            "tab": "IFR · Instrument",
+            "routeTitle": "SBSP → SBRJ",
+            "callsign": "GLO1234",
+            "aircraft": "B738 / M",
+            "altitude": "FL290",
+            "route": "SCB1A SCB UZ45 RDE RDE1A",
+            "remarks": "PBN/A1B1C1D1L1O1S1 DOF/261201 /V/",
+            "metar": "METAR SBSP 011800Z 16010KT 9999 SCT030 24/16 Q1019",
+            "summary": "Classic Brazilian shuttle. Keep departure (SID), arrival (STAR) and approach charts ready."
+          }
+        ]
+      },
+      "connect": {
+        "eyebrow": "STEP 06 · GATE & RADAR",
+        "title": "Spawn at a gate and check radar.",
+        "lead": "Before clicking Connect in your pilot client, open VATSIM Radar to see which Brazilian ATC positions are online and make sure your aircraft is parked safely.",
+        "rules": [
+          {
+            "title": "Always start at a gate or stand",
+            "description": "Never connect on a runway or taxiway. Pick a parking position from your simulator menu."
+          },
+          {
+            "title": "Turn off AI traffic and crash detection",
+            "description": "Disable simulator-generated traffic and crash detection to avoid conflicts with live pilots."
+          },
+          {
+            "title": "Pick voice (/V/) or receive-only (/R/)",
+            "description": "Use full voice when you have a microphone, or receive voice and reply via text while getting comfortable."
+          }
+        ],
+        "primaryCta": "Open VATSIM Radar",
+        "secondaryCta": "See active events"
+      },
+      "radio": {
+        "eyebrow": "STEP 07 · FREQUENCIES IN BRAZIL",
+        "title": "Who to call at each phase of flight.",
+        "lead": "Listen for a few seconds before transmitting so you do not step on another call. Keep transmissions clear: who you are calling, your callsign and your request.",
+        "consoleHeader": "SELECT A POSITION TO SEE AN EXAMPLE",
+        "pilotLabel": "You",
+        "atcLabel": "ATC",
+        "positions": [
+          {
+            "code": "DEL",
+            "name": "Delivery",
+            "callsign": "SBGR_DEL",
+            "freq": "121.000",
+            "role": "Issues IFR clearances, standard departure (SID), initial altitude and squawk code.",
+            "pilotSay": "Guarulhos Delivery, GLO1234 at gate 204, information Bravo, request IFR clearance to Rio de Janeiro, FL290.",
+            "atcSay": "GLO1234, cleared to Santos Dumont as filed, SCB1A departure, climb and maintain FL070, squawk 4215."
+          },
+          {
+            "code": "GND",
+            "name": "Ground",
+            "callsign": "SBGR_GND",
+            "freq": "121.700",
+            "role": "Handles pushback, engine start and taxi clearances up to the runway holding point.",
+            "pilotSay": "Guarulhos Ground, GLO1234 at gate 204, ready for pushback and start.",
+            "atcSay": "GLO1234, pushback and start approved facing east, report ready to taxi."
+          },
+          {
+            "code": "TWR",
+            "name": "Tower",
+            "callsign": "SBSP_TWR",
+            "freq": "118.400",
+            "role": "Controls the active runways, takeoff and landing clearances, and local traffic circuits.",
+            "pilotSay": "Congonhas Tower, PR-BRZ holding short runway 17R, ready for departure.",
+            "atcSay": "PR-BRZ, wind 160 degrees at 8 knots, runway 17R, cleared for takeoff."
+          },
+          {
+            "code": "APP",
+            "name": "Approach / Centre",
+            "callsign": "SBSP_APP",
+            "freq": "129.950",
+            "role": "Guides climbs, descents and radar vectors in terminal airspace (APP) and en-route (CTR).",
+            "pilotSay": "Sao Paulo Approach, GLO1234 passing 4,200 feet for FL070 on the SCB1A departure.",
+            "atcSay": "GLO1234, radar contact, climb and maintain FL190, report level."
+          },
+          {
+            "code": "UNICOM",
+            "name": "No ATC online",
+            "callsign": "UNICOM",
+            "freq": "122.800",
+            "role": "Common frequency to share intentions with nearby pilots whenever no controller covers your area.",
+            "pilotSay": "SBSP traffic, GLO1234 lining up and departing runway 17R, left turn heading SCB.",
+            "atcSay": "No controller online: monitor nearby traffic and announce taxi, departure, approach and landing."
+          }
+        ]
+      },
+      "conduct": {
+        "eyebrow": "STEP 08 · CODE OF CONDUCT",
+        "title": "Good habits for a smooth flight.",
+        "lead": "VATSIM works because everyone looks out for each other. These simple habits keep radio work clear and make sessions enjoyable for pilots and controllers alike.",
+        "principles": [
+          {
+            "title": "Always check for online ATC",
+            "description": "Check your pilot client controller list or VATSIM Radar before and during flight. When ATC covers your sector, contact them promptly."
+          },
+          {
+            "title": "Use UNICOM (122.800) without ATC",
+            "description": "Whenever no controller is online in your area, tune 122.800 and announce taxi, takeoff, approach and landing to coordinate with nearby traffic."
+          },
+          {
+            "title": "Stay present in the cockpit",
+            "description": "Never leave your aircraft unattended for more than 30 minutes without coordinating with ATC."
+          },
+          {
+            "title": "Know your aircraft basics",
+            "description": "Be ready to hold altitudes, fly headings, proceed direct to a fix and adjust speed before flying in busy airspace."
+          },
+          {
+            "title": "Set transponder Mode C",
+            "description": "Squawk your assigned code and switch to Mode C (ALT) when entering the runway and throughout the flight."
+          },
+          {
+            "title": "Ask for repeats anytime",
+            "description": "Missed an instruction? Say 'say again' and add RMK/NEW PILOT to your flight plan on your first flights."
+          }
+        ],
+        "cta": "Read VATSIM Code of Conduct"
+      },
+      "ready": {
+        "eyebrow": "STEP 09 · READY FOR TAKEOFF",
+        "title": "Ready for your first frequency.",
+        "lead": "You have completed every briefing step. Fire up your simulator, check active positions across Brazilian airspace and enjoy the flight.",
+        "contactCta": "Talk to the team",
+        "linksTitle": "Next steps",
+        "cards": [
+          {
+            "id": "prefile",
+            "title": "File a flight plan",
+            "description": "Submit your route on VATSIM before connecting your simulator."
+          },
+          {
+            "id": "radar",
+            "title": "Open VATSIM Radar",
+            "description": "See pilots and ATC positions online in Brazil right now."
+          },
+          {
+            "id": "events",
+            "title": "Events calendar",
+            "description": "Join group flights and fully staffed airports across the division."
+          },
+          {
+            "id": "resources",
+            "title": "Resource centre",
+            "description": "Charts, weather, hub and everyday tools in one place."
+          }
+        ]
+      }
+    }
+  },
+  "atcBriefing": {
+    "page": {
+      "label": "Controller hub",
+      "eyebrow": "ATC OPERATIONS",
+      "title": "ATC operations and training in VATBRZ"
+    },
+    "controls": {
+      "stepPrefix": "Step",
+      "stepOf": "of",
+      "prev": "Previous",
+      "next": "Next step",
+      "start": "Start briefing",
+      "finish": "Open ATC Portal",
+      "progressAria": "ATC briefing progress"
+    },
+    "steps": {
+      "welcome": {
+        "eyebrow": "STEP 01 · WELCOME",
+        "title": "Welcome to the controller desk.",
+        "lead": "In VATBRZ you manage real-time Brazilian airspace using DECEA charts and procedures, backed by free structured training and active mentors.",
+        "highlights": [
+          {
+            "title": "Structured training",
+            "description": "Free progression with study materials, mentored practical sessions and VATSIM ratings."
+          },
+          {
+            "title": "Real Brazilian procedures",
+            "description": "DECEA charts and authentic aerodrome, terminal and centre sectors in Portuguese and English."
+          },
+          {
+            "title": "Complete ATC desk",
+            "description": "EuroScope radar, TrackAudio voice, vATIS, AIRAC updates and the IDS operational display."
+          }
+        ],
+        "imageAlt": "ATC workstation setup with EuroScope ground radar, operational charts and flight strip tablet"
+      },
+      "ratings": {
+        "eyebrow": "STEP 02 · TRAINING & RATINGS",
+        "title": "From your first clearance to enroute control.",
+        "lead": "Every controller starts with a VATSIM account assigned to the Brazil division (VATBRZ) and progresses step by step, combining ATC Portal study with mentored sessions.",
+        "pickerLabel": "Select a rating to see its control scope:",
+        "primaryCta": "Open ATC Portal",
+        "secondaryCta": "Open VATBRZ Hub",
+        "badgeLabel": "CONTROLLER TRACK · VATBRZ",
+        "positionsLabel": "AUTHORISED POSITIONS",
+        "examplesLabel": "BRAZIL EXAMPLES",
+        "focusLabel": "OPERATIONAL FOCUS",
+        "note": "To enter S1 training, make sure your VATSIM account is assigned to the Americas region and the Brazil division (VATBRZ).",
+        "tiers": [
+          {
+            "code": "S1",
+            "name": "Tower Trainee",
+            "positions": "DEL · GND",
+            "examples": "SBSP_DEL · SBGR_GND",
+            "focus": "Flight plan clearances, startup, pushback, taxi instructions to holding points and apron ground coordination."
+          },
+          {
+            "code": "S2",
+            "name": "Tower Controller",
+            "positions": "DEL · GND · TWR",
+            "examples": "SBSP_TWR · SBRJ_TWR",
+            "focus": "Active runway operations, takeoffs, landings, visual circuits, runway crossings and handoffs to approach control."
+          },
+          {
+            "code": "S3",
+            "name": "TMA Controller",
+            "positions": "TWR · APP (TMA)",
+            "examples": "SBSP_APP · SBRJ_APP",
+            "focus": "Terminal manoeuvring areas, radar vectoring, arrival sequencing, SID/STAR management and top-down aerodrome coverage."
+          },
+          {
+            "code": "C1",
+            "name": "Enroute Controller",
+            "positions": "ACC · OCA (FIR)",
+            "examples": "SBCW_CTR · SBBS_CTR · SBAO_FSS",
+            "focus": "Area control across Brazil's continental FIRs and Atlantic Oceanic FIR, enroute separation and inter-centre coordination."
+          }
+        ]
+      },
+      "software": {
+        "eyebrow": "STEP 03 · DESK SOFTWARE",
+        "title": "The core tools for controlling.",
+        "lead": "Your controller workstation relies on three core apps: a radar scope for traffic, a voice client for VHF radio, and an automated ATIS generator.",
+        "pickerLabel": "Select a tool to view details and download:",
+        "downloadLabel": "Download official release",
+        "tipLabel": "Quick tip",
+        "tools": [
+          {
+            "id": "euroscope",
+            "roleLabel": "Radar",
+            "name": "EuroScope",
+            "platform": "Windows",
+            "summary": "Radar display, flight strips, sector handoffs and operational plugins.",
+            "description": "Primary radar client used across VATBRZ. Supports ground, tower, terminal and centre positions using the division's official sector files and profiles.",
+            "tip": "Follow the ATC Portal installation guide to configure standard VATBRZ lists, shortcuts and plugins."
+          },
+          {
+            "id": "trackaudio",
+            "roleLabel": "VHF Voice",
+            "name": "TrackAudio",
+            "platform": "Windows · macOS · Linux",
+            "summary": "Network VHF voice radio, multiple frequencies and cross-coupling.",
+            "description": "Official Audio for VATSIM voice client for controllers. Handles VHF transmission and reception, transmitter selection and microphone calibration.",
+            "tip": "Bind your Push-to-Talk (PTT) key and verify microphone levels before opening a frequency."
+          },
+          {
+            "id": "vatis",
+            "roleLabel": "ATIS",
+            "name": "vATIS",
+            "platform": "Windows · macOS · Linux",
+            "summary": "Automated text and voice ATIS powered by live METAR feeds.",
+            "description": "Generates and broadcasts digital and voice ATIS for your aerodrome using live METAR data, active runways, expected approaches and local remarks.",
+            "tip": "Import the Brazilian profiles from the ATC Portal to keep formatting and phraseology consistent."
+          }
+        ]
+      },
+      "airac": {
+        "eyebrow": "STEP 04 · AIRAC UPDATES",
+        "title": "Keep EuroScope synced with the current AIRAC.",
+        "lead": "Charts, waypoints, airways, SIDs, STARs and sector boundaries change every 28 days on the ICAO AIRAC cycle. In VATBRZ, sector files are kept up to date with EuroScope Sector File Manager.",
+        "steps": [
+          "Download EuroScope Sector File Manager (v1.2.0) directly from the official VectorsATCGroup repository.",
+          "Point the app to your EuroScope folder and connect the official sector data sources (AeroNav / VATSIM).",
+          "At each new 28-day AIRAC cycle, run an update before going online so fixes, runways and boundaries stay in sync."
+        ],
+        "primaryCta": "Download Sector File Manager",
+        "secondaryCta": "Docs on ATC Portal",
+        "cardBadge": "EUROSCOPE SECTOR FILE MANAGER",
+        "version": "v1.2.0",
+        "cycleLabel": "UPDATE CYCLE",
+        "cycleValue": "AIRAC · 28 days",
+        "sourceLabel": "SUPPORTED SOURCES",
+        "sourceValue": "AeroNav · VATSIM · Navigraph",
+        "specs": [
+          {
+            "title": "Automatic backup",
+            "description": "Backs up existing files before updating and restores them safely if an install fails."
+          },
+          {
+            "title": "Isolated sign-in",
+            "description": "Uses a separate browser profile for login without reading or storing your passwords."
+          },
+          {
+            "title": "Open source with no telemetry",
+            "description": "Maintained by VectorsATCGroup with zero tracking or external data collection."
+          }
+        ]
+      },
+      "ids": {
+        "eyebrow": "STEP 05 · STEPCLIMB IDS",
+        "title": "Live position data at a glance with IDS.",
+        "lead": "StepClimb IDS (Information Display System) brings weather, active runways, transition levels and adjacent frequencies onto one reference screen so you avoid switching windows mid-session.",
+        "highlights": [
+          {
+            "title": "METAR, TAF and active runways",
+            "description": "Keep wind, QNH, visibility, ceiling and active runway configurations continuously updated."
+          },
+          {
+            "title": "Transition level and coordination",
+            "description": "Check the QNH-based transition level and neighbouring sector frequencies without leaving your scope."
+          },
+          {
+            "title": "Built for a second monitor or tablet",
+            "description": "Runs straight in your browser beside EuroScope so your focus stays on traffic during busy hours."
+          }
+        ],
+        "primaryCta": "Open StepClimb IDS",
+        "secondaryCta": "View ATC Portal",
+        "consoleTitle": "OPERATIONAL PREVIEW · IDS",
+        "fields": {
+          "rwy": "Active runways",
+          "qnh": "QNH",
+          "wind": "Wind",
+          "tl": "Transition level",
+          "coord": "Coordination"
+        },
+        "airports": [
+          {
+            "icao": "SBGR",
+            "name": "Guarulhos",
+            "rwy": "10L / 10R",
+            "qnh": "1018 hPa",
+            "wind": "110° · 09 kt",
+            "tl": "FL075",
+            "atis": "INFO K",
+            "coord": "SBSP_APP 129.950 · SBBS_CTR 125.750",
+            "metar": "METAR SBGR 011800Z 11009KT 9999 FEW035 24/15 Q1018",
+            "note": "Illustrative quick-reference IDS readout during Guarulhos operations."
+          },
+          {
+            "icao": "SBSP",
+            "name": "Congonhas",
+            "rwy": "17R / 17L",
+            "qnh": "1017 hPa",
+            "wind": "150° · 11 kt",
+            "tl": "FL075",
+            "atis": "INFO M",
+            "coord": "SBSP_APP 129.950 · SBGR_TWR 132.750",
+            "metar": "METAR SBSP 011800Z 15011KT 9999 SCT030 23/15 Q1017",
+            "note": "Illustrative weather and active runway readout for Congonhas."
+          },
+          {
+            "icao": "SBRJ",
+            "name": "Santos Dumont",
+            "rwy": "02R / 02L",
+            "qnh": "1014 hPa",
+            "wind": "040° · 08 kt",
+            "tl": "FL065",
+            "atis": "INFO B",
+            "coord": "SBRJ_APP 119.350 · SBGL_TWR 118.000",
+            "metar": "METAR SBRJ 011800Z 04008KT 9999 FEW025 27/19 Q1014",
+            "note": "Illustrative Rio TMA desk view with QNH, wind and adjacent frequencies in sight."
+          }
+        ]
+      },
+      "docs": {
+        "eyebrow": "STEP 06 · DOCUMENTATION",
+        "title": "Official sector documentation on the ATC Portal.",
+        "lead": "The ATC Portal (atc.vatsim.com.br) brings together operational manuals, local procedures and technical guides for every position in Brazilian airspace.",
+        "cta": "Open ATC Portal",
+        "sections": [
+          {
+            "title": "Fundamentals",
+            "description": "Getting started, ATC unit structure, first session preparation and setup guides for EuroScope, TrackAudio and vATIS."
+          },
+          {
+            "title": "Aerodromes (DEL / GND / TWR)",
+            "description": "Local airport rules, frequencies, preferred runways, taxi routing, holding points and tower procedures."
+          },
+          {
+            "title": "Terminals (APP / TMA)",
+            "description": "TMA sectorisation, top-down coverage rules, arrival sequencing and standard departure and arrival charts."
+          },
+          {
+            "title": "Centres & Oceanic (ACC / OCA)",
+            "description": "Continental Brazilian FIRs and Atlantic Oceanic FIR guidelines, flight levels and inter-centre handoffs."
+          },
+          {
+            "title": "Technical manuals",
+            "description": "Aeronautical phraseology, flight plan reading (FPL), weather, separation, wake turbulence and AFIS."
+          },
+          {
+            "title": "Charts & NOTAM (DECEA)",
+            "description": "Pair division manuals with direct checks on AISWEB and REDEMET before opening your frequency."
+          }
+        ]
+      },
+      "conduct": {
+        "eyebrow": "STEP 07 · BEST PRACTICES",
+        "title": "Operational discipline on every frequency.",
+        "lead": "Thorough pre-session checks and clear coordination with neighbouring sectors keep airspace smooth for pilots and fellow controllers.",
+        "cta": "Read VATSIM Code of Conduct",
+        "principles": [
+          {
+            "title": "Review the position manual",
+            "description": "Check the local ATC Portal guide, active runways, METAR/TAF and applicable NOTAMs before opening your frequency."
+          },
+          {
+            "title": "Keep AIRAC and profiles current",
+            "description": "Confirm that your EuroScope sector files and vATIS profiles match the active AIRAC cycle."
+          },
+          {
+            "title": "Coordinate with adjacent sectors",
+            "description": "Align active runways, transfer points and top-down coverage with neighbouring TWR, APP and ACC positions."
+          },
+          {
+            "title": "Clear bilingual phraseology",
+            "description": "Keep transmissions concise in Portuguese and English, slowing down when assisting newer pilots on the network."
+          },
+          {
+            "title": "Verify voice and ATIS",
+            "description": "Test your microphone and frequency in TrackAudio and publish ATIS via vATIS to reduce congestion on ground and tower."
+          },
+          {
+            "title": "Sign off cleanly",
+            "description": "Notify adjacent controllers and pilots ahead of closing so active aircraft are handed off smoothly."
+          }
+        ]
+      },
+      "ready": {
+        "eyebrow": "STEP 08 · READY TO CONTROL",
+        "title": "Everything ready to open frequency.",
+        "lead": "With EuroScope up to date, IDS open beside your scope and ATC Portal procedures reviewed, you have everything needed to control or start training in VATBRZ.",
+        "contactCta": "Talk to training staff",
+        "linksTitle": "Quick operational links",
+        "cards": [
+          {
+            "id": "atc",
+            "title": "ATC Portal",
+            "description": "Aerodrome, terminal and centre manuals, fundamentals and official guides."
+          },
+          {
+            "id": "ids",
+            "title": "StepClimb IDS",
+            "description": "Live operational display with weather and aerodrome reference data."
+          },
+          {
+            "id": "sfm",
+            "title": "Sector File Manager",
+            "description": "Download v1.2.0 to keep EuroScope sector files updated every AIRAC cycle."
+          },
+          {
+            "id": "radar",
+            "title": "VATSIM Radar",
+            "description": "Track live traffic and open ATC positions across Brazil right now."
+          }
+        ]
+      }
     }
   }
 }

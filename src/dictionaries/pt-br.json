@@ -20,7 +20,6 @@
   "common": {
     "skipToContent": "Pular para o conteúdo",
     "breadcrumbHome": "Início",
-    "loading": "Carregando…",
     "open": "Abrir",
     "access": "Acessar",
     "onThisPortal": "Neste portal",
@@ -112,7 +111,7 @@
   },
   "home": {
     "hero": {
-      "imageAlt": "Vista do cockpit alinhado à pista em um simulador de voo",
+      "imageAlt": "Vista da asa de uma aeronave sobrevoando o litoral do Rio de Janeiro em um simulador de voo",
       "eyebrow": "BEM-VINDO À VATSIM BRASIL",
       "titleLine1": "O Brasil na sua",
       "titleEmphasis": "frequência.",
@@ -126,7 +125,6 @@
       "action": "Todos os recursos",
       "description": "Escolha como quer participar da VATSIM Brasil.",
       "pilot": {
-        "tag": "PILOT BRIEFING",
         "eyebrow": "PARA PILOTOS",
         "title": "Voar no céu do Brasil",
         "description": "Planejamento, cartas reais e fonia com controladores online em todo o país.",
@@ -138,7 +136,6 @@
         "cta": "Explorar área do piloto"
       },
       "atc": {
-        "tag": "ATC OPERATIONS",
         "eyebrow": "PARA CONTROLADORES",
         "title": "Controlar o espaço aéreo",
         "description": "Da posição de solo aos centros de área, guie o tráfego virtual com procedimentos reais.",
@@ -223,90 +220,6 @@
           "title": "StepClimb Booking",
           "description": "Reservas de voos e slots em eventos."
         }
-      }
-    }
-  },
-  "career": {
-    "toolsEyebrow": "À MÃO",
-    "toolsTitle": "Ferramentas da sua operação.",
-    "viewAll": "Ver todos",
-    "stepsEyebrow": "PRIMEIROS PASSOS",
-    "learnMore": "Saiba mais",
-    "pilot": {
-      "label": "Área do piloto",
-      "title": "Prepare seu voo na VATSIM Brasil",
-      "description": "Cartas, meteorologia, plano de voo e o passo a passo para voar online.",
-      "photoAlt": "Cockpit de um simulador de voo",
-      "photoEyebrow": "PILOT BRIEFING",
-      "photoTitle": "Planeje antes de conectar",
-      "photoCta": "Enviar plano de voo",
-      "stepsTitle": "Como fazer seu primeiro voo",
-      "steps": [
-        {
-          "title": "Crie sua conta",
-          "description": "Cadastre-se na VATSIM e conheça as orientações para novos membros."
-        },
-        {
-          "title": "Prepare o simulador",
-          "description": "Escolha um cliente compatível e confira os materiais de introdução."
-        },
-        {
-          "title": "Planeje um voo simples",
-          "description": "Use uma aeronave conhecida, consulte as cartas e prepare sua comunicação."
-        }
-      ]
-    },
-    "atc": {
-      "label": "Área do controlador",
-      "title": "Controle de tráfego aéreo na VATBRZ",
-      "description": "Manuais, treinamento e ferramentas para controlar na divisão brasileira.",
-      "photoAlt": "Estação de controle de tráfego aéreo virtual",
-      "photoEyebrow": "ATC OPERATIONS",
-      "photoTitle": "Manuais e setores do Brasil",
-      "photoCta": "Acessar Portal ATC",
-      "stepsTitle": "Como começar a controlar",
-      "steps": [
-        {
-          "title": "Conheça o caminho",
-          "description": "Entenda como funciona a formação de controladores na divisão."
-        },
-        {
-          "title": "Prepare suas ferramentas",
-          "description": "Consulte os guias de instalação e os materiais de estudo do Portal ATC."
-        },
-        {
-          "title": "Converse com a instrução",
-          "description": "Busque orientação sobre ingresso, requisitos e próximas etapas."
-        }
-      ],
-      "operationsTitle": "Manuais e procedimentos por setor",
-      "operationsDescription": "O Portal ATC reúne as referências de aeródromos, terminais, centros e operação oceânica. Confira sempre a publicação aplicável à sua posição.",
-      "operationsCta": "Consultar manuais"
-    },
-    "checklist": {
-      "eyebrow": "PREPARAÇÃO",
-      "description": "Uma ajuda para organizar sua sessão de simulação.",
-      "progressAria": "Preparação concluída",
-      "completeStatus": "Preparação concluída. Boa sessão!",
-      "savedStatus": "Progresso salvo nesta aba.",
-      "reset": "Reiniciar",
-      "pilot": {
-        "title": "Antes de conectar.",
-        "items": [
-          "Conferir meteorologia, cartas e NOTAM",
-          "Planejar rota, combustível e aeródromo alternativo",
-          "Enviar o plano de voo na VATSIM",
-          "Testar o áudio e conectar em uma posição de estacionamento"
-        ]
-      },
-      "atc": {
-        "title": "Antes de abrir a frequência.",
-        "items": [
-          "Revisar o manual da posição e procedimentos locais",
-          "Conferir as condições meteorológicas e pistas em uso",
-          "Preparar o cliente de radar e testar o áudio",
-          "Coordenar a abertura com os setores adjacentes"
-        ]
       }
     }
   },
@@ -723,6 +636,629 @@
       "clear": "Limpar",
       "now": "Agora",
       "apply": "Aplicar horário"
+    }
+  },
+  "pilotBriefing": {
+    "page": {
+      "label": "Área do piloto",
+      "eyebrow": "PILOT BRIEFING",
+      "title": "Primeiros passos para voar na VATBRZ"
+    },
+    "controls": {
+      "stepPrefix": "Etapa",
+      "stepOf": "de",
+      "prev": "Anterior",
+      "next": "Avançar",
+      "start": "Iniciar briefing",
+      "finish": "Ver agenda de eventos",
+      "progressAria": "Progresso do briefing"
+    },
+    "steps": {
+      "briefing": {
+        "eyebrow": "ETAPA 01 · BOAS-VINDAS",
+        "title": "Bem-vindo à sala de briefing.",
+        "lead": "Na VATSIM Brasil você divide o espaço aéreo com pilotos virtuais e controladores humanos seguindo procedimentos reais, no seu ritmo e sem custo algum.",
+        "highlights": [
+          {
+            "title": "100% gratuito",
+            "description": "Sem mensalidades ou taxas para voar e aprender na rede."
+          },
+          {
+            "title": "Seu simulador favorito",
+            "description": "Funciona no MSFS 2020/2024, X-Plane 11/12, Prepar3D e FSX."
+          },
+          {
+            "title": "Português ou inglês",
+            "description": "Controle em ambos os idiomas em todo o espaço aéreo brasileiro."
+          }
+        ],
+        "imageAlt": "Piloto na sala de briefing analisando cartas aeronáuticas e notebook antes do voo"
+      },
+      "account": {
+        "eyebrow": "ETAPA 02 · CADASTRO",
+        "title": "Crie sua conta e vincule-se à VATBRZ.",
+        "lead": "Para voar na rede, você precisa de uma conta gratuita na VATSIM com seu CID (número de identificação) e concluir a orientação inicial de novos membros.",
+        "checklist": [
+          "Cadastre-se no portal myVATSIM usando seu nome real e um e-mail válido.",
+          "Conclua a orientação inicial (New Member Orientation) para liberar o acesso.",
+          "No perfil da conta, selecione a região Americas e a divisão Brasil (VATBRZ)."
+        ],
+        "primaryCta": "Criar conta grátis",
+        "secondaryCta": "Centro de aprendizagem",
+        "pass": {
+          "badge": "CREDENCIAL VATSIM",
+          "cidLabel": "VATSIM CID",
+          "cidExample": "1234567",
+          "divisionLabel": "DIVISÃO",
+          "divisionValue": "VATBRZ · Brasil",
+          "ratingLabel": "NÍVEL INICIAL",
+          "ratingValue": "P0 · New Member",
+          "note": "Seu CID e senha são os mesmos em todos os clientes de piloto, plano de voo e serviços da rede."
+        }
+      },
+      "software": {
+        "eyebrow": "ETAPA 03 · SOFTWARES DE CONEXÃO",
+        "title": "Como o simulador fala com a rede.",
+        "lead": "O simulador não se conecta sozinho à VATSIM. Você roda um programa leve ao lado dele, o cliente de piloto, responsável pelo rádio de voz, pelo tráfego ao redor e pelo plano de voo.",
+        "pickerLabel": "Selecione seu simulador para ver o cliente recomendado:",
+        "imageAlt": "Setup de simulação com simulador na tela principal, cliente de piloto e radar na tela lateral, cartas no tablet e controles de voo",
+        "downloadLabel": "Baixar cliente oficial",
+        "tipLabel": "Dica rápida",
+        "clients": [
+          {
+            "id": "vpilot",
+            "simLabel": "MSFS / P3D / FSX",
+            "name": "vPilot",
+            "platform": "Windows",
+            "description": "Cliente oficial para Microsoft Flight Simulator 2020 e 2024, Prepar3D e FSX. Já traz o áudio de voz (Audio for VATSIM) e suporte a Model Matching.",
+            "tip": "Configure uma tecla de Push-to-Talk (PTT) no joystick ou teclado antes de conectar."
+          },
+          {
+            "id": "xpilot",
+            "simLabel": "X-Plane 11 / 12",
+            "name": "xPilot",
+            "platform": "Windows · macOS · Linux",
+            "description": "Cliente dedicado ao X-Plane 11 e 12, com interface direta, rádio integrado e instalação guiada de pacotes CSL para visualizar outras aeronaves.",
+            "tip": "Instale o pacote Bluebell CSL durante a configuração para ver corretamente os aviões dos demais pilotos."
+          },
+          {
+            "id": "swift",
+            "simLabel": "Multi-simulador",
+            "name": "swift",
+            "platform": "Windows · macOS · Linux",
+            "description": "Cliente multiplataforma de código aberto compatível com MSFS, X-Plane, Prepar3D, FSX e FlightGear. Boa opção para setups avançados ou em rede local.",
+            "tip": "Use o assistente inicial do swift para mapear seus modelos de aeronave e calibrar o microfone."
+          }
+        ]
+      },
+      "mtl": {
+        "eyebrow": "ETAPA 04 · MODELOS DE AERONAVES (MTL)",
+        "title": "Baixe os modelos para ver outros aviões.",
+        "lead": "Os pacotes de modelos (MTL / CSL / Model Matching) permitem que o seu simulador mostre corretamente os aviões e pinturas dos outros pilotos conectados na VATSIM.",
+        "pickerLabel": "Selecione seu simulador:",
+        "downloadLabel": "Acessar download",
+        "setupNote": "Dica de instalação",
+        "simulators": [
+          {
+            "id": "msfs",
+            "simLabel": "MSFS 2020 / 2024",
+            "packageId": "fsltl",
+            "name": "FSLTL Base Models",
+            "format": "FlyByWire Installer · .VMR",
+            "description": "Pacote gratuito mais usado no MSFS, instalado pelo FlyByWire Installer. Já inclui modelos, pinturas brasileiras e arquivo .vmr pronto para o vPilot.",
+            "tip": "Baixe apenas os Base Models no instalador da FlyByWire e aponte o arquivo FSLTL_Rules.vmr nas regras do vPilot."
+          },
+          {
+            "id": "xplane",
+            "simLabel": "X-Plane 11 / 12",
+            "packageId": "xpilotDocs",
+            "name": "Bluebell OBJ8 CSL",
+            "format": "xPilot · OBJ8 CSL",
+            "description": "Pacote padrão de modelos CSL para X-Plane 11 e 12. O próprio xPilot oferece o download guiado na primeira inicialização.",
+            "tip": "Aceite a instalação do Bluebell CSL ao abrir o xPilot pela primeira vez ou confira o guia na documentação oficial."
+          },
+          {
+            "id": "p3d",
+            "simLabel": "Prepar3D / FSX",
+            "packageId": "aig",
+            "name": "AIG AI Manager (OCI)",
+            "format": "One-Click-Installer · .VMR",
+            "description": "Instalador automatizado de aeronaves e pinturas para Prepar3D com suporte direto a regras de Model Matching no vPilot e swift.",
+            "tip": "Use o One-Click-Installer (OCI) para baixar as companhias brasileiras e gerar sua regra de correspondência."
+          }
+        ]
+      },
+      "planning": {
+        "eyebrow": "ETAPA 05 · CARTAS E PLANO DE VOO",
+        "title": "Planeje antes de ligar os motores.",
+        "lead": "Consulte as cartas oficiais do Brasil no AISWEB, confira a meteorologia na REDEMET e envie seu plano de voo na VATSIM para que o controle conheça sua rota.",
+        "tools": {
+          "charts": "Cartas no AISWEB",
+          "weather": "METAR na REDEMET",
+          "prefile": "Enviar plano de voo"
+        },
+        "exampleTitle": "Exemplo de plano de voo",
+        "labels": {
+          "callsign": "Indicativo",
+          "aircraft": "Aeronave",
+          "altitude": "Altitude",
+          "route": "Rota",
+          "remarks": "Observações"
+        },
+        "modes": [
+          {
+            "id": "vfr",
+            "tab": "VFR · Visual",
+            "routeTitle": "SBMT → SBJD",
+            "callsign": "PR-BRZ",
+            "aircraft": "C172 / L",
+            "altitude": "4.500 ft",
+            "route": "DCT REA ECHO DCT",
+            "remarks": "RMK/FIRST FLIGHT ON VATSIM /V/",
+            "metar": "METAR SBMT 011800Z 14008KT 9999 FEW035 26/15 Q1018",
+            "summary": "Ótima escolha para o primeiro voo: aeronave leve, percurso curto e comunicação direta."
+          },
+          {
+            "id": "ifr",
+            "tab": "IFR · Instrumentos",
+            "routeTitle": "SBSP → SBRJ",
+            "callsign": "GLO1234",
+            "aircraft": "B738 / M",
+            "altitude": "FL290",
+            "route": "SCB1A SCB UZ45 RDE RDE1A",
+            "remarks": "PBN/A1B1C1D1L1O1S1 DOF/261201 /V/",
+            "metar": "METAR SBSP 011800Z 16010KT 9999 SCT030 24/16 Q1019",
+            "summary": "Ponte aérea clássica. Tenha as cartas de saída (SID), chegada (STAR) e aproximação abertas."
+          }
+        ]
+      },
+      "connect": {
+        "eyebrow": "ETAPA 06 · PÁTIO E RADAR",
+        "title": "Conecte no pátio e confira o radar.",
+        "lead": "Antes de apertar Connect no cliente, abra o VATSIM Radar para ver quais posições de controle estão online no Brasil e confirme se a aeronave está estacionada corretamente.",
+        "rules": [
+          {
+            "title": "Sempre em um gate ou pátio",
+            "description": "Nunca conecte em cima da pista ou taxiway. Escolha uma posição de estacionamento no menu do simulador."
+          },
+          {
+            "title": "Desative o tráfego IA e colisões",
+            "description": "Desligue aviões gerados pelo simulador e a detecção de colisão para voar sem interferências."
+          },
+          {
+            "title": "Escolha voz (/V/) ou texto (/R/)",
+            "description": "Selecione voz completa se estiver com microfone, ou recepção por voz e resposta em texto se preferir começar digitando."
+          }
+        ],
+        "primaryCta": "Abrir VATSIM Radar",
+        "secondaryCta": "Ver eventos ativos"
+      },
+      "radio": {
+        "eyebrow": "ETAPA 07 · FREQUÊNCIAS NO BRASIL",
+        "title": "Quem chamar em cada fase do voo.",
+        "lead": "Escute alguns segundos antes de transmitir para não cortar ninguém. Fale de forma objetiva dizendo quem você chama, seu indicativo e o que precisa.",
+        "consoleHeader": "SELECIONE UMA POSIÇÃO PARA VER UM EXEMPLO",
+        "pilotLabel": "Você",
+        "atcLabel": "Controle",
+        "positions": [
+          {
+            "code": "DEL",
+            "name": "Autorização",
+            "callsign": "SBGR_DEL",
+            "freq": "121.000",
+            "role": "Autoriza o plano de voo IFR, saída padrão (SID), nível inicial e código transponder.",
+            "pilotSay": "Tráfego Guarulhos, GLO1234 no gate 204, informação Bravo, solicita autorização IFR para o Rio de Janeiro, FL290.",
+            "atcSay": "GLO1234, autorizado Santos Dumont conforme plano, saída SCB1A, suba e mantenha FL070, acione transponder 4215."
+          },
+          {
+            "code": "GND",
+            "name": "Solo",
+            "callsign": "SBGR_GND",
+            "freq": "121.700",
+            "role": "Coordena pushback, acionamento de motores e o táxi até o ponto de espera da pista.",
+            "pilotSay": "Solo Guarulhos, GLO1234 no gate 204, pronto para pushback e acionamento.",
+            "atcSay": "GLO1234, pushback e acionamento aprovados, frente para leste, reporte pronto para o táxi."
+          },
+          {
+            "code": "TWR",
+            "name": "Torre",
+            "callsign": "SBSP_TWR",
+            "freq": "118.400",
+            "role": "Controla as pistas, autoriza decolagens, pousos e circuitos de tráfego ao redor do aeroporto.",
+            "pilotSay": "Torre Congonhas, PR-BRZ no ponto de espera da pista 17R, pronto para decolagem.",
+            "atcSay": "PR-BRZ, vento 160 graus com 8 nós, pista 17R, autorizado decolagem."
+          },
+          {
+            "code": "APP",
+            "name": "Controle / Centro",
+            "callsign": "SBSP_APP",
+            "freq": "129.950",
+            "role": "Gerencia subidas, descidas e vetores de radar na terminal (APP) e durante a etapa em rota (CTR).",
+            "pilotSay": "Controle São Paulo, GLO1234 passando 4.200 pés para FL070 na saída SCB1A.",
+            "atcSay": "GLO1234, contato radar, suba e mantenha FL190, reporte nivelado."
+          },
+          {
+            "code": "UNICOM",
+            "name": "Sem ATC online",
+            "callsign": "UNICOM",
+            "freq": "122.800",
+            "role": "Frequência usada para coordenar suas intenções com outros pilotos quando não houver controlador cobrindo seu setor.",
+            "pilotSay": "Tráfego SBSP, GLO1234 alinhando e decolando da pista 17R, curva à esquerda proa de SCB.",
+            "atcSay": "Sem controlador na área: acompanhe o tráfego próximo e informe táxi, decolagem, aproximação e pouso."
+          }
+        ]
+      },
+      "conduct": {
+        "eyebrow": "ETAPA 08 · CÓDIGO DE CONDUTA",
+        "title": "Boas práticas para voar tranquilo.",
+        "lead": "A VATSIM funciona bem porque todo mundo coopera. Estes cuidados simples mantêm a comunicação clara e deixam a sessão agradável para pilotos e controladores.",
+        "principles": [
+          {
+            "title": "Sempre verifique se há ATC online",
+            "description": "Confira a lista de controladores no cliente ou no VATSIM Radar antes e durante o voo. Havendo ATC cobrindo seu setor, chame a frequência assim que possível."
+          },
+          {
+            "title": "Use a UNICOM (122.800) sem controle",
+            "description": "Quando não houver ATC online na sua região, sintonize 122.800 e informe táxi, decolagem, aproximação e pouso para coordenar com quem voa por perto."
+          },
+          {
+            "title": "Atenção no cockpit",
+            "description": "Não deixe a aeronave voando sem supervisão por mais de 30 minutos sem combinar com o controle."
+          },
+          {
+            "title": "Domine o básico do avião",
+            "description": "Saiba manter altitude e proa, ir direto a um fixo e cumprir velocidades antes de voar em áreas movimentadas."
+          },
+          {
+            "title": "Transponder em Modo C",
+            "description": "Acione o código recebido e ligue o Modo C (ALT) ao alinhar na pista e durante todo o voo."
+          },
+          {
+            "title": "Peça para repetir sem receio",
+            "description": "Não entendeu alguma instrução? Peça para repetir e adicione RMK/NEW PILOT no plano se for sua primeira vez."
+          }
+        ],
+        "cta": "Ler Código de Conduta VATSIM"
+      },
+      "ready": {
+        "eyebrow": "ETAPA 09 · PRONTO PARA DECOLAR",
+        "title": "Tudo pronto para a sua primeira frequência.",
+        "lead": "Você já passou por todas as etapas do briefing. Agora é só abrir o simulador, conferir as posições ativas no espaço aéreo brasileiro e aproveitar o voo.",
+        "contactCta": "Falar com a equipe",
+        "linksTitle": "Próximos passos",
+        "cards": [
+          {
+            "id": "prefile",
+            "title": "Enviar plano de voo",
+            "description": "Preencha sua rota na VATSIM antes de conectar o simulador."
+          },
+          {
+            "id": "radar",
+            "title": "Abrir VATSIM Radar",
+            "description": "Veja pilotos e posições de controle online no Brasil agora."
+          },
+          {
+            "id": "events",
+            "title": "Agenda de eventos",
+            "description": "Participe dos voos em grupo e aeroportos com controle completo."
+          },
+          {
+            "id": "resources",
+            "title": "Central de recursos",
+            "description": "Cartas, meteorologia, hub e ferramentas úteis em um só lugar."
+          }
+        ]
+      }
+    }
+  },
+  "atcBriefing": {
+    "page": {
+      "label": "Área do controlador",
+      "eyebrow": "ATC OPERATIONS",
+      "title": "Operação e treinamento ATC na VATBRZ"
+    },
+    "controls": {
+      "stepPrefix": "Etapa",
+      "stepOf": "de",
+      "prev": "Anterior",
+      "next": "Avançar",
+      "start": "Iniciar briefing",
+      "finish": "Abrir Portal ATC",
+      "progressAria": "Progresso do briefing ATC"
+    },
+    "steps": {
+      "welcome": {
+        "eyebrow": "ETAPA 01 · BOAS-VINDAS",
+        "title": "Bem-vindo à posição de controle.",
+        "lead": "Na VATBRZ você controla o espaço aéreo brasileiro em tempo real usando cartas e procedimentos do DECEA, com formação gratuita e apoio de mentores.",
+        "highlights": [
+          {
+            "title": "Treinamento estruturado",
+            "description": "Formação gratuita com estudo teórico, sessões práticas monitoradas e evolução por ratings."
+          },
+          {
+            "title": "Procedimentos reais do Brasil",
+            "description": "Cartas DECEA, setores reais de aeródromo, terminal e centro, em português e inglês."
+          },
+          {
+            "title": "Estação ATC completa",
+            "description": "Radar EuroScope, voz TrackAudio, vATIS, atualização AIRAC e painel operacional IDS."
+          }
+        ],
+        "imageAlt": "Estação de controle ATC com radar de solo no EuroScope, cartas operacionais e tablet com strips de voo"
+      },
+      "ratings": {
+        "eyebrow": "ETAPA 02 · FORMAÇÃO E RATINGS",
+        "title": "Da primeira autorização ao controle de área.",
+        "lead": "Todo controlador começa com uma conta VATSIM vinculada à divisão Brasil (VATBRZ) e avança por etapas, combinando estudo no Portal ATC com sessões práticas monitoradas.",
+        "pickerLabel": "Selecione um rating para ver o escopo de controle:",
+        "primaryCta": "Acessar Portal ATC",
+        "secondaryCta": "Abrir VATBRZ Hub",
+        "badgeLabel": "TRILHA DE CONTROLADOR · VATBRZ",
+        "positionsLabel": "POSIÇÕES LIBERADAS",
+        "examplesLabel": "EXEMPLOS NO BRASIL",
+        "focusLabel": "FOCO OPERACIONAL",
+        "note": "Para ingressar na formação S1, mantenha sua conta VATSIM vinculada à região Americas e à divisão Brasil (VATBRZ).",
+        "tiers": [
+          {
+            "code": "S1",
+            "name": "Tower Trainee",
+            "positions": "DEL · GND",
+            "examples": "SBSP_DEL · SBGR_GND",
+            "focus": "Autorizações de plano de voo, acionamento, pushback, táxi até o ponto de espera e coordenação inicial de solo."
+          },
+          {
+            "code": "S2",
+            "name": "Tower Controller",
+            "positions": "DEL · GND · TWR",
+            "examples": "SBSP_TWR · SBRJ_TWR",
+            "focus": "Controle de pistas ativas, pousos, decolagens, circuitos visuais, cruzamento de pistas e transferência para o controle de aproximação."
+          },
+          {
+            "code": "S3",
+            "name": "TMA Controller",
+            "positions": "TWR · APP (TMA)",
+            "examples": "SBSP_APP · SBRJ_APP",
+            "focus": "Controle de área terminal, vetorização radar, sequenciamento de chegadas, saídas SID/STAR e cobertura top-down da terminal."
+          },
+          {
+            "code": "C1",
+            "name": "Enroute Controller",
+            "positions": "ACC · OCA (FIR)",
+            "examples": "SBCW_CTR · SBBS_CTR · SBAO_FSS",
+            "focus": "Controle de área nas FIRs continentais brasileiras e na FIR Atlântico, separação em rota e coordenação entre centros adjacentes."
+          }
+        ]
+      },
+      "software": {
+        "eyebrow": "ETAPA 03 · SOFTWARES DA ESTAÇÃO",
+        "title": "Os programas essenciais para controlar.",
+        "lead": "Sua estação de controle reúne três softwares principais: o cliente radar para acompanhar o espaço aéreo, o cliente de voz para a fonia VHF e o gerador de ATIS.",
+        "pickerLabel": "Selecione um software para ver detalhes e download:",
+        "downloadLabel": "Baixar versão oficial",
+        "tipLabel": "Dica rápida",
+        "tools": [
+          {
+            "id": "euroscope",
+            "roleLabel": "Radar",
+            "name": "EuroScope",
+            "platform": "Windows",
+            "summary": "Tela radar, etiquetas de tráfego, coordenação entre setores e plugins.",
+            "description": "Principal cliente radar utilizado na VATBRZ. Permite controlar solo, torre, terminal e centro usando os arquivos de setor e perfis oficiais da divisão.",
+            "tip": "Siga o guia do Portal ATC para configurar listas, atalhos e plugins padrão da VATBRZ."
+          },
+          {
+            "id": "trackaudio",
+            "roleLabel": "Voz VHF",
+            "name": "TrackAudio",
+            "platform": "Windows · macOS · Linux",
+            "summary": "Áudio VHF na rede, múltiplas frequências e cross-coupling.",
+            "description": "Cliente oficial de áudio para controladores no Audio for VATSIM. Gerencia recepção e transmissão em VHF, seleção de antenas e calibração do microfone.",
+            "tip": "Configure o Push-to-Talk (PTT) e valide o nível de áudio antes de assumir a frequência."
+          },
+          {
+            "id": "vatis",
+            "roleLabel": "ATIS",
+            "name": "vATIS",
+            "platform": "Windows · macOS · Linux",
+            "summary": "Publicação automática de ATIS por texto e voz a partir do METAR.",
+            "description": "Gera e transmite o ATIS digital e por voz do seu aeródromo usando o METAR em tempo real, informando pistas ativas, aproximações e avisos locais.",
+            "tip": "Importe os perfis brasileiros do Portal ATC para manter a fraseologia e o formato padronizados."
+          }
+        ]
+      },
+      "airac": {
+        "eyebrow": "ETAPA 04 · ATUALIZAÇÃO DE AIRAC",
+        "title": "Mantenha seu EuroScope no ciclo AIRAC atual.",
+        "lead": "Cartas, fixos, aerovias, SIDs, STARs e limites de setor mudam a cada 28 dias conforme o calendário AIRAC da OACI. Na VATBRZ, a atualização dos arquivos de setor é feita com o EuroScope Sector File Manager.",
+        "steps": [
+          "Baixe o EuroScope Sector File Manager (v1.2.0) diretamente no repositório oficial do VectorsATCGroup.",
+          "Aponte o aplicativo para a pasta do EuroScope e conecte as fontes oficiais de arquivos de setor (AeroNav / VATSIM).",
+          "A cada novo ciclo AIRAC (28 dias), aplique a atualização antes de abrir frequência para manter fixos, pistas e setores sincronizados."
+        ],
+        "primaryCta": "Baixar Sector File Manager",
+        "secondaryCta": "Documentação no Portal ATC",
+        "cardBadge": "EUROSCOPE SECTOR FILE MANAGER",
+        "version": "v1.2.0",
+        "cycleLabel": "CICLO DE ATUALIZAÇÃO",
+        "cycleValue": "AIRAC · 28 dias",
+        "sourceLabel": "FONTES SUPORTADAS",
+        "sourceValue": "AeroNav · VATSIM · Navigraph",
+        "specs": [
+          {
+            "title": "Backup automático",
+            "description": "Salva os arquivos atuais antes de atualizar e restaura em caso de falha."
+          },
+          {
+            "title": "Login isolado",
+            "description": "Usa um perfil independente de navegador para autenticar, sem armazenar senhas."
+          },
+          {
+            "title": "Código aberto e sem telemetria",
+            "description": "Mantido pelo VectorsATCGroup, sem rastreamento ou envio de dados externos."
+          }
+        ]
+      },
+      "ids": {
+        "eyebrow": "ETAPA 05 · STEPCLIMB IDS",
+        "title": "Dados da posição em tempo real com o IDS.",
+        "lead": "O StepClimb IDS (Information Display System) reúne meteorologia, pistas ativas, nível de transição e frequências em uma tela de apoio, evitando trocas constantes de janela durante o controle.",
+        "highlights": [
+          {
+            "title": "METAR, TAF e pistas em uso",
+            "description": "Acompanhe vento, QNH, visibilidade, teto e configuração de pistas atualizados continuamente."
+          },
+          {
+            "title": "Nível de transição e coordenação",
+            "description": "Consulte rapidamente o nível de transição calculado pelo QNH e as frequências dos setores vizinhos."
+          },
+          {
+            "title": "Pronto para segunda tela ou tablet",
+            "description": "Roda direto no navegador ao lado do EuroScope para manter seu foco no radar em momentos de pico."
+          }
+        ],
+        "primaryCta": "Abrir StepClimb IDS",
+        "secondaryCta": "Ver no Portal ATC",
+        "consoleTitle": "PRÉVIA OPERACIONAL · IDS",
+        "fields": {
+          "rwy": "Pistas ativas",
+          "qnh": "Ajuste QNH",
+          "wind": "Vento",
+          "tl": "Nível de transição",
+          "coord": "Coordenação"
+        },
+        "airports": [
+          {
+            "icao": "SBGR",
+            "name": "Guarulhos",
+            "rwy": "10L / 10R",
+            "qnh": "1018 hPa",
+            "wind": "110° · 09 kt",
+            "tl": "FL075",
+            "atis": "INFO K",
+            "coord": "SBSP_APP 129.950 · SBBS_CTR 125.750",
+            "metar": "METAR SBGR 011800Z 11009KT 9999 FEW035 24/15 Q1018",
+            "note": "Exemplo ilustrativo de consulta rápida em painel IDS durante a operação em Guarulhos."
+          },
+          {
+            "icao": "SBSP",
+            "name": "Congonhas",
+            "rwy": "17R / 17L",
+            "qnh": "1017 hPa",
+            "wind": "150° · 11 kt",
+            "tl": "FL075",
+            "atis": "INFO M",
+            "coord": "SBSP_APP 129.950 · SBGR_TWR 132.750",
+            "metar": "METAR SBSP 011800Z 15011KT 9999 SCT030 23/15 Q1017",
+            "note": "Exemplo ilustrativo de acompanhamento meteorológico e pistas ativas em Congonhas."
+          },
+          {
+            "icao": "SBRJ",
+            "name": "Santos Dumont",
+            "rwy": "02R / 02L",
+            "qnh": "1014 hPa",
+            "wind": "040° · 08 kt",
+            "tl": "FL065",
+            "atis": "INFO B",
+            "coord": "SBRJ_APP 119.350 · SBGL_TWR 118.000",
+            "metar": "METAR SBRJ 011800Z 04008KT 9999 FEW025 27/19 Q1014",
+            "note": "Exemplo ilustrativo de operação na Terminal Rio com QNH, vento e setores adjacentes à vista."
+          }
+        ]
+      },
+      "docs": {
+        "eyebrow": "ETAPA 06 · DOCUMENTAÇÃO",
+        "title": "Documentação oficial por setor no Portal ATC.",
+        "lead": "O Portal ATC (atc.vatsim.com.br) centraliza manuais operacionais, procedimentos locais e referências técnicas para todas as posições da divisão brasileira.",
+        "cta": "Acessar Portal ATC",
+        "sections": [
+          {
+            "title": "Fundamentos",
+            "description": "Passo a passo de ingresso, estrutura dos órgãos ATC, primeira sessão e guias do EuroScope, TrackAudio e vATIS."
+          },
+          {
+            "title": "Aeródromos (DEL / GND / TWR)",
+            "description": "Regras locais por aeroporto, frequências, pistas preferenciais, táxi, pontos de espera e operação de torre."
+          },
+          {
+            "title": "Terminais (APP / TMA)",
+            "description": "Setorização das áreas terminais, cobertura top-down, sequenciamento de tráfego e cartas de saída e chegada."
+          },
+          {
+            "title": "Centros e Oceânico (ACC / OCA)",
+            "description": "Diretrizes das FIRs continentais brasileiras e da FIR Atlântico, níveis de voo e coordenação entre centros."
+          },
+          {
+            "title": "Manuais técnicos",
+            "description": "Fraseologia aeronáutica, leitura de plano de voo (FPL), meteorologia, separação, esteira de turbulência e AFIS."
+          },
+          {
+            "title": "Cartas e NOTAM (DECEA)",
+            "description": "Complemente os manuais da divisão com consultas diretas ao AISWEB e ao REDEMET antes de abrir frequência."
+          }
+        ]
+      },
+      "conduct": {
+        "eyebrow": "ETAPA 07 · BOAS PRÁTICAS",
+        "title": "Padrão operacional em cada frequência.",
+        "lead": "Preparo antes de conectar e coordenação clara com os setores vizinhos garantem uma operação fluida para pilotos e controladores.",
+        "cta": "Ler Código de Conduta VATSIM",
+        "principles": [
+          {
+            "title": "Revise o manual da posição",
+            "description": "Consulte o procedimento local no Portal ATC, pistas em uso, METAR/TAF e NOTAM aplicáveis antes de abrir frequência."
+          },
+          {
+            "title": "AIRAC e perfis em dia",
+            "description": "Confirme se os arquivos de setor no EuroScope e os perfis do vATIS estão atualizados para o ciclo AIRAC vigente."
+          },
+          {
+            "title": "Coordene com setores vizinhos",
+            "description": "Alinhe pistas ativas, pontos de transferência e cobertura top-down com posições de TWR, APP e ACC adjacentes."
+          },
+          {
+            "title": "Fraseologia clara e bilíngue",
+            "description": "Mantenha padrão claro em português e inglês, ajustando o ritmo quando identificar pilotos em adaptação na rede."
+          },
+          {
+            "title": "Áudio e ATIS verificados",
+            "description": "Teste microfone e frequência no TrackAudio e publique o ATIS no vATIS para reduzir a carga de fonia no solo e na torre."
+          },
+          {
+            "title": "Encerramento organizado",
+            "description": "Avise setores adjacentes e pilotos antes de desconectar, transferindo os tráfegos em progresso com antecedência."
+          }
+        ]
+      },
+      "ready": {
+        "eyebrow": "ETAPA 08 · PRONTO PARA CONTROLAR",
+        "title": "Tudo pronto para abrir frequência.",
+        "lead": "Com o EuroScope atualizado, o IDS aberto e a documentação do Portal ATC revisada, você já tem tudo o que precisa para operar ou iniciar sua formação na VATBRZ.",
+        "contactCta": "Falar com a instrução",
+        "linksTitle": "Acesso rápido para operar",
+        "cards": [
+          {
+            "id": "atc",
+            "title": "Portal ATC",
+            "description": "Manuais de aeródromos, terminais, centros, fundamentos e guias oficiais."
+          },
+          {
+            "id": "ids",
+            "title": "StepClimb IDS",
+            "description": "Painel operacional em tempo real com meteorologia e informações do setor."
+          },
+          {
+            "id": "sfm",
+            "title": "Sector File Manager",
+            "description": "Baixe a versão v1.2.0 para manter o EuroScope atualizado a cada AIRAC."
+          },
+          {
+            "id": "radar",
+            "title": "VATSIM Radar",
+            "description": "Acompanhe tráfego e posições ATC abertas no Brasil em tempo real."
+          }
+        ]
+      }
     }
   }
 }

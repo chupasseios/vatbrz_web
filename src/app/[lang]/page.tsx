@@ -118,7 +118,7 @@ export default async function Home({
       <section className="home-hero">
         <div className="hero-photo">
           <Image
-            src={assetPath("/assets/pilot_home.webp")}
+            src={assetPath("/assets/home_hero.webp")}
             alt={hero.imageAlt}
             fill
             preload
@@ -180,15 +180,11 @@ export default async function Home({
             >
               <div className="journey-visual">
                 <Image
-                  src={assetPath("/assets/pilot_home.webp")}
+                  src={assetPath("/assets/pilot_briefing_room.webp")}
                   alt=""
                   fill
                   sizes="(max-width: 800px) 100vw, 50vw"
                 />
-                <span className="visual-tag">
-                  <Icon name="plane" size={15} />
-                  {start.pilot.tag}
-                </span>
               </div>
               <div className="journey-copy">
                 <span className="eyebrow">{start.pilot.eyebrow}</span>
@@ -216,10 +212,6 @@ export default async function Home({
                   fill
                   sizes="(max-width: 800px) 100vw, 50vw"
                 />
-                <span className="visual-tag">
-                  <Icon name="tower" size={15} />
-                  {start.atc.tag}
-                </span>
               </div>
               <div className="journey-copy">
                 <span className="eyebrow">{start.atc.eyebrow}</span>

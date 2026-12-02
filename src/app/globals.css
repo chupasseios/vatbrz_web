@@ -863,26 +863,6 @@ html[data-theme="dark"] .home-hero::before {
     rgba(8, 28, 46, 0.72) 100%
   );
 }
-.visual-tag {
-  position: absolute;
-  bottom: 16px;
-  left: 20px;
-  z-index: 1;
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(8, 28, 46, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  white-space: nowrap;
-}
 .journey-copy {
   padding: 26px 28px 24px;
   display: flex;
@@ -1768,150 +1748,8 @@ html[data-theme="dark"] .favorite-button.is-favorite {
   max-width: 520px;
   margin: 0 auto 22px;
 }
-.career-intro {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 24px;
-}
-.career-photo {
-  position: relative;
-  min-height: 465px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  color: white;
-}
-.career-photo > img {
-  object-fit: cover;
-}
-.career-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #08283ff2, rgba(8, 40, 63, 0.05));
-}
-.career-photo > div {
-  position: absolute;
-  z-index: 1;
-  bottom: 32px;
-  left: 32px;
-  right: 32px;
-}
-.career-photo h2 {
-  font-size: 36px;
-  max-width: 340px;
-  margin: 13px 0 25px;
-}
-.career-photo .button {
-  background: #f4c65b;
-  color: #153148;
-}
-.checklist {
-  padding: 28px;
-}
-.checklist .card-top {
-  margin-bottom: 20px;
-}
-.checklist h2 {
-  font-size: 28px;
-}
-.checklist > p {
-  font-size: 12px;
-  margin-top: 12px;
-}
-.progress-track {
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--line);
-  overflow: hidden;
-  margin: 23px 0 14px;
-}
-.progress-track span {
-  display: block;
-  height: 100%;
-  background: var(--teal);
-  transition: width 160ms ease;
-}
-.checklist-items label {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
-  font-size: 13px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-}
-.checklist-items input {
-  accent-color: var(--teal);
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  flex-shrink: 0;
-}
-.checklist-items label:has(input:checked) span {
-  color: var(--muted);
-  text-decoration: line-through;
-}
-.checklist-footer {
-  margin-top: 17px;
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  align-items: center;
-  font-size: 10px;
-  color: var(--muted);
-}
-.checklist-footer button {
-  font-size: 11px;
-}
 .content-section {
   margin-top: 54px;
-}
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-.step-card {
-  position: relative;
-  border-top: 1px solid var(--line);
-  padding-top: 23px;
-}
-.step-number {
-  font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--teal);
-}
-.step-card h3 {
-  margin-top: 15px;
-  font-size: 17px;
-}
-.step-card p {
-  margin: 12px 0 18px;
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 310px;
-}
-.operations-note {
-  margin-top: 40px;
-  padding: 28px;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.operations-note > svg {
-  color: var(--blue);
-}
-.operations-note h3 {
-  font-size: 16px;
-}
-.operations-note p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
-}
-.operations-note .button {
-  flex-shrink: 0;
 }
 .notice {
   border: 1px solid #dcb76988;
@@ -2417,7 +2255,6 @@ html[data-theme="dark"] .notice {
     transform: translateY(-1px);
   }
   .hero-actions .button:hover,
-  .career-photo .button:hover,
   .contact-feature .button:hover {
     background: #ffda81;
     box-shadow: 0 8px 22px rgba(244, 198, 91, 0.3);
@@ -2615,9 +2452,6 @@ html[data-theme="dark"] .notice {
   .tools-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .career-intro {
-    grid-template-columns: 1fr 1fr;
-  }
   .staff-layout {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 24px;
@@ -2693,17 +2527,8 @@ html[data-theme="dark"] .notice {
     flex-wrap: wrap;
     gap: 14px;
   }
-  .career-intro {
-    grid-template-columns: 1fr;
-  }
-  .career-photo {
-    min-height: 330px;
-  }
   .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .steps-grid {
-    gap: 20px;
   }
   .directory-toolbar {
     align-items: stretch;
@@ -2786,12 +2611,6 @@ html[data-theme="dark"] .notice {
   }
   .event-content h2 {
     font-size: 19px;
-  }
-  .operations-note {
-    flex-wrap: wrap;
-  }
-  .operations-note > div {
-    flex: 1;
   }
 }
 @media (max-width: 560px) {
@@ -2884,11 +2703,6 @@ html[data-theme="dark"] .notice {
   .journey-steps li {
     font-size: 13px;
   }
-  .visual-tag {
-    left: 14px;
-    bottom: 14px;
-    font-size: 9px;
-  }
   .journey-help-strip {
     padding: 14px 16px;
   }
@@ -2970,48 +2784,6 @@ html[data-theme="dark"] .notice {
   }
   .help-banner h3 {
     font-size: 17px;
-  }
-  .career-photo {
-    min-height: 315px;
-  }
-  .career-photo > div {
-    left: 25px;
-    right: 25px;
-    bottom: 26px;
-  }
-  .career-photo h2 {
-    font-size: 30px;
-  }
-  .checklist {
-    padding: 23px;
-  }
-  .checklist h2 {
-    font-size: 26px;
-  }
-  .checklist-items label {
-    font-size: 12px;
-  }
-  .checklist-footer {
-    flex-wrap: wrap;
-  }
-  .steps-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .step-card {
-    padding-left: 49px;
-    padding-top: 22px;
-  }
-  .step-number {
-    position: absolute;
-    left: 0;
-    top: 20px;
-  }
-  .step-card h3 {
-    margin-top: 0;
-  }
-  .step-card p {
-    max-width: none;
   }
   .content-section {
     margin-top: 40px;

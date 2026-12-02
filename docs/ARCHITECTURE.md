@@ -14,29 +14,29 @@ src/
     [lang]/
       layout.tsx            Layout aninhado por idioma (NavBar, Footer, HtmlLangSync e metadados)
       page.tsx              Página inicial (capa, caminhos piloto/ATC, atividade ao vivo e ferramentas do dia a dia)
-      piloto/page.tsx       Área do piloto (usa CareerPage)
-      atc/page.tsx          Área do controlador (usa CareerPage com prop atc)
+      piloto/page.tsx       Área do piloto / Pilot Briefing interativo em 9 etapas (PilotBriefing)
+      atc/page.tsx          Área do controlador / ATC Operations interativo em 8 etapas (AtcBriefing)
       events/               Agenda de eventos ao vivo (page.tsx + EventsClient.tsx)
       resources/            Central de recursos e subrota atc-report/
       staff/                Estrutura da equipe (page.tsx + StaffClient.tsx)
       contact/page.tsx      Canais de contato por departamento
       branding/page.tsx     Downloads de logotipos (SVG/PNG) e paleta institucional
-      loading.tsx           Estado de carregamento
       not-found.tsx         404 no segmento [lang]
       error.tsx             Boundary de erro por idioma
   components/
     ui/date-time/           DatePicker, TimePicker e PickerField reutilizáveis
+    AtcBriefing.tsx         Guia interativo de ATC Operations em 8 etapas (?step=1..8)
     AtcReportForm.tsx       Formulário de reporte ATC com validação e etapa de revisão
     BrandPalette.tsx        Paleta copiável da marca
-    CareerPage.tsx          Template compartilhado de /piloto e /atc
+    BriefingShell.tsx       Estrutura compartilhada (useBriefingStep, BriefingPageFrame, BriefingStage)
     FavoritesMenu.tsx       Dropdown de recursos favoritados no cabeçalho e menu móvel
-    FlightChecklist.tsx     Checklists salvos em sessionStorage
     Footer.tsx              Rodapé institucional e canais oficiais
     HeroStartLink.tsx       Rolagem suave e destaque na seção #comecar
     HtmlLangSync.tsx        Mantém documentElement.lang atualizado na troca PT/EN
     Icon.tsx                Ícones SVG tipados
     LiveActivity.tsx        Próximos eventos e tráfego/posições ATC da VATSIM ao vivo
     NavBar.tsx              Navegação principal, tema, idioma e menu móvel
+    PilotBriefing.tsx       Guia interativo em 9 etapas (?step=1..9) com softwares, MTL, plano VFR/IFR e fonia
     PortalUI.tsx            PageHeading, SectionHeading, ActionLink e HelpBanner
     ResourceDirectory.tsx   Busca, filtros em pílula e favoritos em localStorage
     ThemeToggle.tsx         Alternância entre tema claro e escuro
@@ -64,7 +64,7 @@ O portal usa Next.js App Router com `output: "export"` e `trailingSlash: true` e
 
 ## Dados locais e limites de segurança
 
-- **Persistência no navegador**: `localStorage` (`vatbrz-theme`, `vatbrz-favorites`) e `sessionStorage` (`vatbrz-checklist-pilot`, `vatbrz-checklist-atc`). O reporte ATC fica apenas em memória até sair da página.
+- **Persistência no navegador**: `localStorage` (`vatbrz-theme`, `vatbrz-favorites`). O reporte ATC fica apenas em memória até sair da página.
 - **Sanitização**: briefings externos passam por DOMPurify (`FORBID_TAGS: style, iframe, form, input, button`), links de briefing recebem `rel="noopener noreferrer"` e URLs externas são validadas com `safeExternalUrl()` (somente HTTPS).
 - **Limite do `no-cors`**: como o Google Forms não expõe cabeçalhos CORS, o navegador recebe resposta opaca e não consegue inspecionar o HTML retornado. Qualquer alteração de campos no formulário oficial deve ser conferida com `npm test`.
 

@@ -39,9 +39,9 @@ export async function generateMetadata({
       locale: isEn ? "en_US" : "pt_BR",
       images: [
         {
-          url: assetPath("/assets/og-home.jpg"),
-          width: 1200,
-          height: 630,
+          url: assetPath("/assets/home_hero.webp"),
+          width: 1920,
+          height: 1080,
           alt: dict.meta.ogAlt,
         },
       ],

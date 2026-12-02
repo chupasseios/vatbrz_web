@@ -26,6 +26,8 @@ export type IconName =
   | "chart"
   | "monitor"
   | "bookmark"
+  | "radio"
+  | "shield"
   | "refresh";
 const paths: Record<IconName, React.ReactNode> = {
   arrow: (
@@ -135,6 +137,15 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   bookmark: (
     <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z" />
+  ),
+  radio: (
+    <>
+      <circle cx="12" cy="12" r="2" />
+      <path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8m12.8-12.8a9 9 0 0 1 0 12.8" />
+    </>
+  ),
+  shield: (
+    <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z" />
   ),
   refresh: (
     <>

@@ -16,6 +16,18 @@ export const links = {
   community: "https://community.vatsim.net/",
   learning: "https://my.vatsim.net/learn",
   prefile: "https://my.vatsim.net/pilots/flightplan",
+  vpilot: "https://vpilot.rosscarlson.dev/",
+  xpilot: "https://xpilot.app/",
+  swift: "https://swift-project.org/",
+  fsltl: "https://www.fslivetrafficliveries.com/",
+  aig: "https://www.alpha-india.net/ai-manager/",
+  xpilotDocs: "https://docs.xpilot-project.org/",
+  euroscope: "https://euroscope.hu/",
+  trackAudio: "https://github.com/pierr3/TrackAudio/releases",
+  vatis: "https://vatis.app/",
+  sectorFileManager:
+    "https://github.com/VectorsATCGroup/euroscope-sector-file-manager/releases/tag/v1.2.0",
+  codeOfConduct: "https://vatsim.net/docs/policy/code-of-conduct",
 } as const;
 
 export type ResourceId = keyof Dictionary["resources"]["items"];

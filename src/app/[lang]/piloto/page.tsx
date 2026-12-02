@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import CareerPage from "@/components/CareerPage";
+import { BriefingPageFrame } from "@/components/BriefingShell";
+import PilotBriefing from "@/components/PilotBriefing";
 import { getDictionary } from "@/getDictionary";
 
 export async function generateMetadata({
@@ -19,5 +20,14 @@ export default async function PilotPage({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang);
-  return <CareerPage lang={lang} dict={dict} />;
+
+  return (
+    <BriefingPageFrame
+      lang={lang}
+      homeLabel={dict.common.breadcrumbHome}
+      page={dict.pilotBriefing.page}
+    >
+      <PilotBriefing lang={lang} dict={dict.pilotBriefing} />
+    </BriefingPageFrame>
+  );
 }

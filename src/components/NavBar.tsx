@@ -88,7 +88,7 @@ export default function NavBar({
           onClick={() => setOpen(false)}
         >
           <Image
-            src={assetPath("/logos/vatbrz_logodark.svg")}
+            src={assetPath("/logos/vatbrz_logoblue.svg")}
             alt="VATBRZ"
             width={128}
             height={43}
