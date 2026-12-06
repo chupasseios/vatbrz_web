@@ -31,7 +31,7 @@
 .progressFill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--blue) 100%);
+  background: linear-gradient(90deg, var(--vat-green) 0%, var(--vat-blue-electric) 100%);
   transition: width 260ms var(--ease-out);
 }
 
@@ -167,7 +167,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
-  background: #0b2c43;
+  background: var(--vat-navy);
   overflow: hidden;
 }
 
@@ -225,10 +225,14 @@
 .credentialCard {
   position: relative;
   border-radius: var(--radius);
-  background: linear-gradient(155deg, #0d3552 0%, #082236 100%);
-  color: #fff;
+  background: radial-gradient(
+    120% 130% at 85% 20%,
+    var(--navy-800) 0%,
+    var(--vat-navy) 62%
+  );
+  color: var(--vat-white);
   padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
   box-shadow: var(--shadow-popover);
   overflow: hidden;
 }
@@ -240,7 +244,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #10c658 0%, #eac315 100%);
+  background: linear-gradient(90deg, var(--vat-green) 0%, var(--vat-blue-electric) 100%);
 }
 
 .credentialTop {
@@ -258,7 +262,7 @@
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #9ed1ee;
+  color: var(--vat-green);
 }
 
 .credentialCid {
@@ -273,7 +277,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-  color: #93b7cc;
+  color: var(--navy-300);
 }
 
 .credentialCid strong {
@@ -282,7 +286,7 @@
   font-size: 38px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #f4c65b;
+  color: var(--vat-green);
   margin-top: 6px;
   line-height: 1.1;
 }
@@ -299,7 +303,7 @@
   font-size: 16px;
   font-weight: 700;
   margin-top: 5px;
-  color: #fff;
+  color: var(--vat-white);
 }
 
 .credentialNote {
@@ -308,7 +312,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 14px;
   line-height: 1.6;
-  color: #bed6e4;
+  color: var(--navy-300);
 }
 
 .selectorLabel,
@@ -333,29 +337,30 @@
 }
 
 .pillToggle {
-  padding: 9px 15px;
-  min-height: 42px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  padding: 9px 18px;
+  min-height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--muted);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    transform 150ms var(--ease-out);
+    background-color 120ms var(--ease-out),
+    border-color 120ms var(--ease-out),
+    color 120ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 
 .pillToggle:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
 }
 
 .pillToggleActive {
-  background: var(--foreground);
-  border-color: var(--foreground);
-  color: var(--surface);
+  background: var(--vat-blue-electric);
+  border-color: var(--vat-blue-electric);
+  color: var(--vat-white);
+  box-shadow: var(--shadow-control-hover);
 }
 
 .clientDetailCard {
@@ -542,12 +547,8 @@
 }
 
 .modeButtonActive {
-  background: var(--blue);
-  color: var(--surface);
-}
-
-:global(html[data-theme="dark"]) .modeButtonActive {
-  color: #0b2c43;
+  background: var(--vat-blue-electric);
+  color: var(--vat-white);
 }
 
 .planRouteBanner {
@@ -603,8 +604,8 @@
 .metarStrip {
   padding: 12px 15px;
   border-radius: var(--radius-sm);
-  background: #0b2c43;
-  color: #9be5d6;
+  background: var(--vat-navy);
+  color: var(--vat-green);
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.5;
@@ -718,12 +719,8 @@
 }
 
 .radioTabActive .radioTabCode {
-  background: var(--blue);
-  color: var(--surface);
-}
-
-:global(html[data-theme="dark"]) .radioTabActive .radioTabCode {
-  color: #0b2c43;
+  background: var(--vat-blue-electric);
+  color: var(--vat-white);
 }
 
 .radioConsole {
@@ -741,8 +738,8 @@
   gap: 16px;
   padding: 16px 18px;
   border-radius: var(--radius-control);
-  background: #0b2c43;
-  color: #fff;
+  background: var(--vat-navy);
+  color: var(--vat-white);
 }
 
 .radioCallsign {
@@ -750,13 +747,13 @@
   font-family: var(--font-mono);
   font-size: 17px;
   font-weight: 700;
-  color: #fff;
+  color: var(--vat-white);
 }
 
 .radioRoleName {
   display: block;
   font-size: 13px;
-  color: #9ec0d4;
+  color: var(--navy-300);
   margin-top: 2px;
 }
 
@@ -764,7 +761,7 @@
   font-family: var(--font-mono);
   font-size: 25px;
   font-weight: 700;
-  color: #76d0bf;
+  color: var(--vat-green);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -772,7 +769,7 @@
 .radioFreq span {
   font-size: 12px;
   font-weight: 600;
-  color: #9ec0d4;
+  color: var(--navy-300);
   margin-left: 5px;
 }
 
@@ -1038,9 +1035,9 @@
   height: 52px;
   padding: 0 14px;
   border-radius: var(--radius-control);
-  background: rgba(244, 198, 91, 0.16);
-  border: 1px solid rgba(244, 198, 91, 0.35);
-  color: #f4c65b;
+  background: rgba(13, 219, 110, 0.14);
+  border: 1px solid rgba(13, 219, 110, 0.35);
+  color: var(--vat-green);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1051,14 +1048,14 @@
   font-family: var(--font-display), var(--font-body), sans-serif;
   font-size: 23px;
   font-weight: 700;
-  color: #fff;
+  color: var(--vat-white);
   line-height: 1.2;
 }
 
 .ratingTitleRow p {
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: #76d0bf;
+  color: var(--vat-green);
   margin-top: 3px;
   letter-spacing: 0.04em;
 }
@@ -1074,13 +1071,13 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-  color: #93b7cc;
+  color: var(--navy-300);
 }
 
 .ratingFocusBox p {
   font-size: 14px;
   line-height: 1.6;
-  color: #e4f0f8;
+  color: var(--vat-white);
   margin-top: 6px;
 }
 
@@ -1131,12 +1128,8 @@
 }
 
 .stackCardActive .stackIcon {
-  background: var(--blue);
-  color: var(--surface);
-}
-
-:global(html[data-theme="dark"]) .stackCardActive .stackIcon {
-  color: #0b2c43;
+  background: var(--vat-blue-electric);
+  color: var(--vat-white);
 }
 
 .stackBody {
@@ -1185,9 +1178,9 @@
   font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(118, 208, 191, 0.16);
-  border: 1px solid rgba(118, 208, 191, 0.32);
-  color: #76d0bf;
+  background: rgba(13, 219, 110, 0.16);
+  border: 1px solid rgba(13, 219, 110, 0.32);
+  color: var(--vat-green);
 }
 
 .airacSpecList {
@@ -1209,8 +1202,8 @@
   width: 24px;
   height: 24px;
   border-radius: var(--radius-xs);
-  background: rgba(118, 208, 191, 0.16);
-  color: #76d0bf;
+  background: rgba(13, 219, 110, 0.16);
+  color: var(--vat-green);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1222,14 +1215,14 @@
   display: block;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: var(--vat-white);
   line-height: 1.3;
 }
 
 .airacSpecItem p {
   font-size: 13px;
   line-height: 1.52;
-  color: #b8d3e3;
+  color: var(--navy-300);
   margin-top: 2px;
 }
 

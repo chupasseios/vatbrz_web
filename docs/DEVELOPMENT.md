@@ -18,7 +18,7 @@ Não é necessário criar arquivo `.env` local. O build precisa de acesso à int
 ## Design e componentes
 
 - **Tipografia**: configurada em `src/lib/fonts.ts` com **Ubuntu** (`--font-display`), **Ubuntu Sans** (`--font-body`) e **Ubuntu Sans Mono** (`--font-mono-face`).
-- **Temas e tokens**: definidos em `src/app/globals.css` (`:root` para claro e `html[data-theme="dark"]` para escuro). Os acentos principais são `--blue` (pilotos), `--teal` (ATC) e `#b7791f` / `#f4c65b` (comunidade/destaques).
+- **Temas e tokens**: definidos em `src/app/globals.css` alinhados ao **VATBRZ Design System** (`--vat-navy` `#050a2d`, `--vat-blue-electric` `#010edb`, `--vat-blue` `#0054db`, `--vat-green` `#0ddb6e`, `--vat-yellow` `#fedf00`, rampa azulada `--navy-50..950` e `--dept-*` por departamento em claro/escuro).
 - **Base compartilhada**: reutilize `PageHeading`, `SectionHeading`, `ActionLink` e `HelpBanner` (`src/components/PortalUI.tsx`), `Icon` (`src/components/Icon.tsx`) e `BriefingShell` (`src/components/BriefingShell.tsx`).
 - **Seletores de data e hora**: importe `DatePicker` e `TimePicker` de `@/components/ui/date-time`. Eles operam com valores controlados ISO (`YYYY-MM-DD` e `HH:mm`), suporte a teclado (setas, Home/End, Page Up/Down, Esc) e fuso explícito (UTC por padrão).
 

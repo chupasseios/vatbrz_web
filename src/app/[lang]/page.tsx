@@ -8,6 +8,15 @@ import { getDictionary } from "@/getDictionary";
 import { assetPath } from "@/lib/base-path";
 import { links } from "@/lib/portal";
 
+const HERO_SPARKLES = [
+  { left: "78%", top: "18%", size: 16 },
+  { left: "88%", top: "30%", size: 22 },
+  { left: "71%", top: "42%", size: 11 },
+  { left: "84%", top: "55%", size: 14 },
+  { left: "92%", top: "67%", size: 18 },
+  { left: "75%", top: "73%", size: 10 },
+];
+
 export default async function Home({
   params,
 }: {
@@ -125,6 +134,30 @@ export default async function Home({
             loading="eager"
             sizes="100vw"
           />
+        </div>
+        <div className="hero-radar" aria-hidden="true">
+          <div className="hero-radar-center">
+            {[160, 300, 460, 640].map((size) => (
+              <div
+                key={size}
+                className="hero-radar-ring"
+                style={{ width: size, height: size }}
+              />
+            ))}
+          </div>
+          {HERO_SPARKLES.map((sparkle, index) => (
+            <svg
+              key={index}
+              className="hero-sparkle"
+              width={sparkle.size}
+              height={sparkle.size}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              style={{ left: sparkle.left, top: sparkle.top }}
+            >
+              <path d="M12 0 14.9 9.1 24 12 14.9 14.9 12 24 9.1 14.9 0 12 9.1 9.1Z" />
+            </svg>
+          ))}
         </div>
         <div className="container hero-inner">
           <div className="hero-copy">

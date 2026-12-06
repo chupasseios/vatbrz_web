@@ -21,7 +21,7 @@ export default function Footer({
           <div className="footer-brand">
             <div className="footer-brand-mark">
               <Image
-                src={assetPath("/logos/vatbrz_logoblue.svg")}
+                src={assetPath("/logos/vatbrz_logowhite.svg")}
                 alt="VATBRZ"
                 width={136}
                 height={46}

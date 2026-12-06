@@ -194,9 +194,12 @@ export default function StaffClient({
               !normalizedQuery ||
               normalizeText(deptText).includes(normalizedQuery);
             return (
-              <section key={d.id} className="staff-section">
+              <section key={d.id} className="staff-section" data-dept={d.id}>
                 <div className="department-heading">
-                  <h2>{meta?.name || d.name}</h2>
+                  <h2>
+                    <span className="dept-dot" aria-hidden="true" />
+                    {meta?.name || d.name}
+                  </h2>
                   <span>
                     {departmentCount(d)} {positionsLabel}
                   </span>
